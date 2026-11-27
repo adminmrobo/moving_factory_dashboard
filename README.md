@@ -28,6 +28,9 @@
 2. **프롬프트로 대시보드** — AI 에 붙여 넣으면 HTML 파일 하나짜리 대시보드가 나오는 프롬프트. 예시 결과는 `dashboards/`
 3. **프롬프트로 파이썬 코드** — AI 에게 시각화 코드를 받고 점검표로 확인
 
+## 그림
+표지(`img/cover.jpg`)·대체 표지·썸네일과 카드마다 하나씩 붙는 장면 그림 11장(`assets/scenes/card_NN.webp`)은 Genspark 로 만들었습니다. 프롬프트는 [`docs/COVER.md`](docs/COVER.md) 에 있습니다. 장면 그림의 빈 말풍선에 들어가는 대사는 `build/template.html` 의 `SCN` 에서 고칩니다.
+
 ## 캐릭터 자료
 [초파리 연구실 캐릭터 표정 라이브러리](https://adminmrobo.github.io/fruitfly-lab-expressions/)의 일곱 가지 자료(표정 · 동작 프레임 · 3D 설정 · 헤어 어레인지 · 공장 복장·동작 · 시리즈 장면 · 캐릭터 DB)를 씁니다. 페이지 아래 '연구실 식구 앨범'에서 모아 볼 수 있습니다. 미공개 X1~X3 는 이번 편에서 처음으로 이름 없이 말도 합니다.
 

@@ -7,11 +7,21 @@
   "i18n": {"langs": ["ko"], "pages": {"ko": 12}, "readme_langs": ["ko"]},
   "languages": ["ko"],
   "items": [
-    {"id": "cover", "role": "cover", "path": "img/cover.jpg", "size": [1600, 1067],
-     "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"], "robot": "jupanbot-v2",
-     "prompt_en": "see docs/COVER.md", "source_of": null, "status": "todo"},
-    {"id": "hero", "role": "scene", "embedded_in": "index.html", "key": ".hero .scene img", "path": "assets/scenes/fs_cover_01.webp",
-     "characters": ["sia", "asst", "moa"], "robot": null, "prompt_en": null, "source_of": "fruitfly-lab-expressions/scenes/optimization_first_step", "status": "ok"}
+    {"id": "cover", "role": "cover", "path": "img/cover.jpg", "size": [1600, 1067], "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"], "robot": "jupanbot-v2", "prompt_en": "docs/COVER.md#3", "source_of": null, "status": "ok"},
+    {"id": "hero", "role": "scene", "embedded_in": "index.html", "key": ".hero .scene img", "path": "assets/scenes/mf_cover.webp", "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"], "robot": "jupanbot-v2", "prompt_en": "docs/COVER.md#3", "source_of": "img/cover.jpg", "status": "ok"},
+    {"id": "cover_alt", "role": "cover_alt", "path": "img/cover_alt.jpg", "size": [1600, 1067], "characters": ["asst", "sia", "moa"], "robot": null, "prompt_en": "docs/COVER.md#3-1", "source_of": null, "status": "ok"},
+    {"id": "thumb", "role": "thumbnail", "path": "img/thumb.jpg", "size": [640, 640], "characters": ["jupanbot"], "robot": "jupanbot-v2", "prompt_en": "docs/COVER.md#3-2", "source_of": null, "status": "ok"},
+    {"id": "card_01", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_01.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_02", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_02.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_03", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_03.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "redo"},
+    {"id": "card_04", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_04.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_05", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_05.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_06", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_06.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_07", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_07.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_08", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_08.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_09", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_09.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_10", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_10.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"},
+    {"id": "card_11", "role": "scene", "embedded_in": "index.html", "key": "#cscene img", "path": "assets/scenes/card_11.webp", "size": [1280, 720], "prompt_en": "docs/COVER.md#4", "source_of": null, "status": "ok"}
   ],
-  "updated": "2026-11-19"
+  "updated": "2026-11-27"
 }
