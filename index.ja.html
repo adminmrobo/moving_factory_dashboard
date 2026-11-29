@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "moving_factory_dashboard_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta property="og:title" content="動く工場ダッシュボード — matplotlib アニメーション実習">
+<meta property="og:description" content="4つの工場の事例で学ぶ matplotlib アニメーションのカード10枚＋総合実習">
+<meta property="og:image" content="https://adminmrobo.github.io/moving_factory_dashboard/img/cover.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/moving_factory_dashboard/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>動く工場ダッシュボード — matplotlib アニメーション実習</title>
+<meta name="description" content="スマートファクトリー・セメント工程・魚選別・スマート製造の4つの工場の事例で学ぶ matplotlib アニメーション。研究室の仲間9人が1枚ずつ説明し、Pythonの穴埋め・プロンプトによるダッシュボード作り・プロンプトによるPythonコード作りを実習します。">
+<meta name="author" content="安相善（Ahn, Sang-Sun）, sangsun.ahn@gmail.com">
+<meta name="copyright" content="© 2026 安相善（Ahn, Sang-Sun）. All rights reserved.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --soft:#F5F7F8; --ink:#1C2620; --ink-2:#56625B; --rule:#DCE2DE; --nav:#F7F9F8; --nav-on:#E9EFF0;
+  --teal:#0b7a86; --teal-soft:#DCEFF1; --red:#c93030; --amber:#D98E22; --good:#DDF3E3; --good-ink:#17633A; --bad-ink:#A3271B;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#3d4451; --c-moa:#a8743a; --c-x1:#c2417f; --c-x2:#0f8a8a; --c-x3:#a77a06;
+  --code-bg:#11201A; --code-ink:#DCEAE1; --code-dim:#86AE97; --code-str:#F2C46D; --code-kw:#8FC7FF; --code-num:#F79E86;
+  --sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; --mono:"Nanum Gothic Coding","D2Coding",Consolas,"Courier New",monospace;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+a{color:var(--teal)} code{font-family:var(--mono);font-size:.92em;background:#F1F4F2;border-radius:4px;padding:0 4px}
+.frame{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);border-right:1px solid var(--rule);position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 40px}
+.brand{padding:0 8px 10px}
+.brand h1{font-size:1.14rem;line-height:1.4;margin:0 0 6px;font-weight:800}
+.brand p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.55}
+.prog{margin:8px 8px 14px;font-size:.8rem;color:var(--ink-2)}
+.prog .bar{height:6px;background:#E3E8E5;border-radius:4px;overflow:hidden;margin-top:4px}
+.prog .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:8px;cursor:pointer;line-height:1.35}
+nav button:hover{background:var(--nav-on)}
+nav button[aria-current="true"]{background:#fff;box-shadow:inset 3px 0 0 var(--teal),0 1px 2px rgba(0,0,0,.06)}
+nav .n{font-family:var(--mono);font-size:.74rem;color:var(--teal);width:1.6em;flex:0 0 auto}
+nav img{width:30px;height:30px;object-fit:contain;flex:0 0 auto}
+nav .t{font-size:.85rem;flex:1}
+nav .cs{font-size:.7rem;display:block;color:var(--ink-2)}
+nav .ok{color:var(--good-ink);font-size:.8rem;visibility:hidden}
+nav .ok.on{visibility:visible}
+.side-btn{display:block;width:100%;margin:8px 0 0;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+.credit{font-size:.76rem;color:var(--ink-2);margin:16px 8px 0;line-height:1.55}
+.mob{display:none}
+main{padding:24px 34px 80px;min-width:0;max-width:1200px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--rule);border-radius:16px;padding:16px;margin:0 0 26px;background:#fff}
+.scene{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#f3f3f3}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .bb{position:absolute;font-weight:800;font-size:clamp(.62rem,1.15vw,.9rem);line-height:1.3;text-align:center;color:#1C2620;display:flex;align-items:center;justify-content:center;padding:0 2%}
+.scene .b1{left:2.6%;top:5.5%;width:18%;height:24%}
+.scene .b2{right:2.6%;top:5.5%;width:18%;height:24%}
+.cscene{max-width:820px;margin:0 0 16px}
+.cscene .bb{font-size:clamp(.58rem,1.25vw,.86rem);word-break:keep-all}
+.hero h2{margin:0 0 6px;font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.25;font-weight:800}
+.hero p{margin:0 0 10px;font-size:.92rem;color:var(--ink-2)}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;color:#fff;background:var(--cc,#555)}
+.tracks{display:grid;gap:6px;font-size:.86rem}
+.tracks div{background:var(--soft);border-radius:8px;padding:6px 10px}
+.tracks b{color:var(--teal)}
+.teachers{display:flex;gap:2px;flex-wrap:wrap;margin-top:10px}
+.teachers figure{margin:0;text-align:center;width:58px}
+.teachers img{width:54px;height:62px;object-fit:contain}
+.teachers figcaption{font-size:.66rem;color:var(--ink-2);line-height:1.2}
+
+/* card head */
+.crumb{font-size:.84rem;color:var(--ink-2);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.head h2{font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.cmd{display:inline-block;font-family:var(--mono);font-size:.92rem;background:#fff;border:1.5px solid #1C2620;border-radius:6px;padding:3px 10px;margin:0 0 14px;word-break:break-all}
+.host{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:0 0 16px;background:linear-gradient(180deg,#fff, #fafcfb)}
+.host .who{display:flex;align-items:flex-end;gap:6px}
+.host .big{height:150px;width:auto;object-fit:contain}
+.sprite{background-repeat:no-repeat;image-rendering:auto;flex:0 0 auto}
+.host .hb{border:2px solid var(--c);border-radius:14px;padding:10px 14px;background:#fff;position:relative}
+.host .hb b{display:block;color:var(--c);font-size:.82rem}
+.host .memo{font-size:.84rem;color:var(--ink-2);margin-top:8px}
+.host .memo span{font-weight:700;color:var(--cc)}
+.teamrow{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
+.teamrow img{height:96px;width:auto;object-fit:contain}
+.turn{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--ink-2)}
+.turn img{height:84px;width:auto}
+.desc{max-width:76ch;margin:0 0 12px}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.points li{background:var(--teal-soft);color:#0a4f57;border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:600}
+.points li::before{content:"✓ "}
+.words{border:1px dashed #c9d3cd;border-radius:10px;padding:8px 14px;margin:0 0 16px;font-size:.88rem;max-width:820px}
+.words b{color:var(--teal)}
+.words dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.words dt{font-weight:700} .words dd{margin:0;color:var(--ink-2)}
+.talk{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;max-width:800px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:50px;height:50px;object-fit:contain;flex:0 0 auto;border-radius:10px;background:#fff}
+.say .bub{border:1.5px solid var(--c,#999);border-radius:12px;padding:6px 12px;background:#fff;font-size:.93rem;line-height:1.55}
+.say .bub b{display:block;font-size:.76rem;color:var(--c)}
+
+/* lab */
+h3.sec{font-size:1.08rem;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h3.sec .num{background:var(--teal);color:#fff;border-radius:999px;width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.lab{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.labhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--soft);font-size:.88rem}
+.cvwrap{padding:8px 10px 0}
+canvas.cv{display:block;width:100%;height:auto}
+.transport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px 4px}
+.btn{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.88rem;font-weight:600;line-height:1.2;text-decoration:none;color:inherit;display:inline-block}
+.btn:hover{border-color:#9fb0a8}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.warn{color:var(--bad-ink);border-color:#e6b4ad}
+.fr{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px;font-family:var(--mono);font-size:.82rem;color:var(--ink-2)}
+.fr input{flex:1}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;padding:8px 14px 10px;border-top:1px dashed var(--rule);margin-top:6px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:.86rem}
+.ctl label{font-weight:600}
+.ctl output{font-family:var(--mono);font-size:.82rem;min-width:3.6em;color:var(--teal)}
+.ctl input[type=range]{width:150px}
+.ctl select{border:1px solid var(--rule);border-radius:7px;padding:3px 6px;background:#fff}
+.tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 6px;cursor:pointer;background:#fff;font-size:.85rem;font-weight:600}
+.tg i{width:30px;height:17px;border-radius:999px;background:#cfd6d2;position:relative;transition:background .2s;flex:0 0 auto}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed="true"] i{background:var(--teal)} .tg[aria-pressed="true"] i::after{left:15px}
+.tg.bad[aria-pressed="true"] i{background:var(--red)}
+.readout{padding:8px 14px;font-family:var(--mono);font-size:.84rem;background:#FBFCFC;border-top:1px solid var(--rule);color:#26332c;line-height:1.6;min-height:2.6em}
+.readout .k{color:var(--ink-2)} .readout .v{color:var(--teal);font-weight:700} .readout .r{color:var(--red);font-weight:700}
+.mission{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--rule);background:#FFFBEF;font-size:.9rem}
+.mission img{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+.mission .tag{font-weight:800;color:var(--amber);margin-right:4px}
+.mission.done{background:var(--good)} .mission.done .tag{color:var(--good-ink)}
+
+/* practice */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--rule);margin:0}
+.tabs button{border:1px solid var(--rule);border-bottom:0;background:var(--soft);border-radius:10px 10px 0 0;padding:8px 14px;cursor:pointer;font-weight:700;font-size:.9rem;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{background:#fff;border-color:var(--teal);border-bottom:2px solid #fff;color:var(--teal)}
+.tabs small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-2)}
+.pane{border:1px solid var(--rule);border-top:0;border-radius:0 0 14px 14px;padding:16px;background:#fff}
+.steps{counter-reset:s;list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.steps li::before{content:counter(s);flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--teal-soft);color:#0a4f57;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:.15em}
+.box{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);font-weight:700;font-size:.9rem;background:var(--soft)}
+.ph small{font-weight:400;color:var(--ink-2);margin-left:6px}
+pre.code{margin:0;padding:14px 16px;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 var(--mono);overflow:auto;max-height:560px;tab-size:4}
+pre.code .cm{color:var(--code-dim)} pre.code .st{color:var(--code-str)} pre.code .kw{color:var(--code-kw)} pre.code .nu{color:var(--code-num)}
+pre.code .blank{background:#F2C46D;color:#11201A;border-radius:3px;padding:0 2px;font-weight:700}
+pre.prompt{margin:0;padding:14px 16px;background:#FFFDF6;font:14px/1.7 var(--sans);white-space:pre-wrap;word-break:keep-all}
+.blanks{display:grid;gap:6px;margin:0 0 14px}
+.blanks details{border:1px solid var(--rule);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.blanks summary{cursor:pointer}
+.blanks summary b{color:#9a6b00;font-family:var(--mono)}
+.blanks code{font-weight:700;color:var(--teal)}
+details.answer{margin:0 0 14px}
+details.answer>summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:6px 0}
+pre.out{margin:0;padding:12px 14px;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;background:#FBFCFC;border-bottom:1px solid var(--rule)}
+.result img{display:block;max-width:100%;height:auto;margin:10px auto}
+.result .cap{font-size:.78rem;color:var(--ink-2);text-align:center;padding:0 10px 10px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;cursor:pointer}
+.checks input{margin-top:.35em;width:18px;height:18px;accent-color:var(--teal)}
+.note{font-size:.84rem;color:var(--ink-2);margin:8px 0 0}
+.ai-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0}
+.pager button{flex:1;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font-size:.88rem}
+.pager button:last-child{text-align:right}
+.pager button[disabled]{visibility:hidden}
+
+/* album */
+details.album{border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:34px 0 0;background:#fff}
+details.album>summary{cursor:pointer;font-weight:800}
+.album h4{margin:16px 0 6px;font-size:.95rem}
+.album h4 small{font-weight:400;color:var(--ink-2);margin-left:6px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.strip img{height:86px;width:auto;object-fit:contain;background:#fafbfa;border-radius:8px}
+.strip.sm img{height:62px}
+.strip.sc img{height:150px}
+.strip figure{margin:0;text-align:center;font-size:.68rem;color:var(--ink-2)}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--ink-2);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1C2620;color:#fff;padding:8px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:980px){
+  .frame{grid-template-columns:1fr} aside{display:none}
+  .mob{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule);padding:8px 12px}
+  .mob strong{font-size:.9rem;white-space:nowrap} .mob select{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;padding:6px;background:#fff}
+  main{padding:16px 12px 60px} .hero{grid-template-columns:1fr}
+  .host{grid-template-columns:1fr} .host .big{height:120px}
+  .ctl input[type=range]{width:120px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="動く工場ダッシュボード — matplotlib アニメーション実習">
+<meta name="dc.title" content="動く工場ダッシュボード — matplotlib アニメーション実習">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="動く工場ダッシュボード — matplotlib アニメーション実習">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="mob"><strong>動く工場ダッシュボード</strong><select id="mobsel" aria-label="カードを選ぶ"></select></div>
+<div class="frame">
+<aside>
+  <div class="brand"><h1>動く工場ダッシュボード</h1>
+    <p>matplotlib アニメーションのカード10枚＋総合実習。4つの工場の事例で、研究室の仲間9人が1枚ずつ説明します。</p></div>
+  <div class="prog">やってみよう完了 <b id="progn">0</b> / 11<div class="bar"><i id="progbar"></i></div></div>
+  <nav id="nav"></nav>
+  <button class="side-btn" id="copyall" type="button">正解コードを一度にコピー</button>
+  <button class="side-btn" id="toalbum" type="button">研究室の仲間のアルバムを見る</button>
+  <div class="credit">文・安相善（(株)M-Robo 代表）<br><a href="mailto:sangsun.ahn@gmail.com">sangsun.ahn@gmail.com</a><br>© 2026 安相善. All rights reserved.</div>
+</aside>
+<main id="main">
+  <section class="hero" aria-label="紹介">
+    <div class="scene"><img src="assets/scenes/mf_cover.webp" alt="管制室の2×2モニターの前に、安全帽をかぶった研究室の仲間9人が集まった場面。窓の外にはロボットアーム・セメントのかま・魚の選別ライン・梱包ラインが見える"></div>
+    <div>
+      <h2>動く工場ダッシュボード</h2>
+      <p>グラフが動く仕組みを、4つの工場で学びましょう。中学生でもついていけるように、まずボタンを押してみて、コードは空欄だけ埋めます。</p>
+      <div class="cases" id="cases"></div>
+      <div class="tracks">
+        <div><b>① Pythonの穴埋め</b> — Colab に貼り付けて ___ だけ埋めて実行</div>
+        <div><b>② プロンプトでダッシュボード</b> — AIに頼んで HTML ファイル1つを作る</div>
+        <div><b>③ プロンプトでPythonコード</b> — AIに可視化コードをもらい、チェック表で確認</div>
+      </div>
+      <div class="teachers" id="teachers"></div>
+    </div>
+  </section>
+
+  <div class="head">
+    <p class="crumb" id="crumb"></p>
+    <h2 id="title"></h2>
+    <div class="cmd" id="cmd"></div>
+  </div>
+  <figure class="scene cscene" id="cscene"></figure>
+  <section class="host" id="host" aria-label="今日の先生"></section>
+  <p class="desc" id="desc"></p>
+  <ul class="points" id="points"></ul>
+  <div class="words" id="words"></div>
+  <div class="talk" id="talk"></div>
+
+  <h3 class="sec"><span class="num">0</span>実験台で先に押してみる</h3>
+  <section class="lab" aria-label="実験台">
+    <div class="labhead"><b>実験台</b><span>ボタンとバーを動かすと絵がすぐ変わります · スペースバー = 再生／一時停止</span></div>
+    <div class="cvwrap"><canvas class="cv" id="cv" aria-label="アニメーション実験台"></canvas></div>
+    <div class="transport">
+      <button class="btn primary" id="play" type="button">▶ 再生</button>
+      <button class="btn" id="step" type="button">1コマ ▶</button>
+      <button class="btn" id="rew" type="button">↺ 最初へ</button>
+      <div class="fr">frame <input type="range" id="fslider" min="0" max="1" value="0" aria-label="コマ番号"><span id="fnum">0</span></div>
+    </div>
+    <div class="ctrls" id="ctrls"></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="mission" id="mission"><img id="misimg" alt=""><div><span class="tag" id="mistag">やってみよう</span><span id="mistext"></span></div></div>
+  </section>
+
+  <h3 class="sec"><span class="num">✎</span>実習3つ</h3>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" type="button">① Pythonの穴埋め<small>Colab 専用</small></button>
+    <button role="tab" id="t2" aria-selected="false" type="button">② プロンプトでダッシュボード<small>HTML ファイル1つ</small></button>
+    <button role="tab" id="t3" aria-selected="false" type="button">③ プロンプトでPythonコード<small>AIコードの点検</small></button>
+  </div>
+  <div class="pane" id="p1">
+    <ol class="steps">
+      <li><span><a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">Colab の新規ノート</a>を開きます（Googleアカウントがあれば無料、インストール不要）。</span></li>
+      <li><span>下の<b>空欄コード</b>をコピーして、最初のセルに貼り付けます。</span></li>
+      <li><span>黄色い<b>___①</b>の場所を、ヒントを見て埋めます。詰まったら「答えを見る」。</span></li>
+      <li><span>Shift + Enter で実行！ 再生ボタン付きのアニメーションが出たら成功です。</span></li>
+    </ol>
+    <div class="blanks" id="blanks"></div>
+    <div class="box"><div class="ph"><span>空欄コード <small>___ を埋めて実行</small></span><button class="btn" id="copyskel" type="button">空欄コードをコピー</button></div><pre class="code" id="skel"></pre></div>
+    <details class="answer"><summary>正解コード全体を見る（埋めてから比べる）</summary>
+      <div class="box"><div class="ph"><span>正解コード</span><button class="btn" id="copyfull" type="button">正解コードをコピー</button></div><pre class="code" id="full"></pre></div></details>
+    <div class="box result"><div class="ph"><span>実行結果 <small>正解コードを実際に動かして保存したもの</small></span></div><pre class="out" id="out"></pre><div id="resimg"></div></div>
+  </div>
+  <div class="pane" id="p2" hidden>
+    <ol class="steps">
+      <li><span>AIチャットを開きます。どれでもかまいません：Qwen・ChatGPT・Gemini・Claude。</span></li>
+      <li><span>下の<b>プロンプト</b>をコピーして、そのまま貼り付けて送信します。</span></li>
+      <li><span>AIが返したコード（<code>&lt;!DOCTYPE html&gt;</code>で始まる）をメモ帳に貼り付け、<code>dashboard.html</code>という名前で保存します。保存形式は「すべてのファイル」、文字コードはUTF-8です。</span></li>
+      <li><span>ファイルをダブルクリックすると、ブラウザでダッシュボードが開きます。気に入らなければ「ボタンをもっと大きくして」のように、一行ずつ直してほしいと頼みます。</span></li>
+    </ol>
+    <div class="box"><div class="ph"><span>ダッシュボードのプロンプト</span><button class="btn" id="copyph" type="button">プロンプトをコピー</button></div><pre class="prompt" id="ph"></pre></div>
+    <p><a class="btn primary" id="dashlink" href="#" target="_blank" rel="noopener">例の結果を開く（新しいタブ）↗</a></p>
+    <p class="note">例は、このプロンプトが目指す姿をあらかじめ作ってみた、独立した HTML ファイル1つです。AIによって見た目や色は変わることがあります。数字と動きがプロンプト通りかだけ確かめれば大丈夫です。</p>
+  </div>
+  <div class="pane" id="p3" hidden>
+    <ol class="steps">
+      <li><span>AIのチャットに下の<b>プロンプト</b>を貼り付けて送ります。</span></li>
+      <li><span>もらったコードを Colab の新しいセルに貼り付け、Shift + Enter。</span></li>
+      <li><span>そのまま信じず、<b>チェックリスト</b>で一つずつ確かめます。間違っている箇所は「ani変数に入れて」のように直してもらいます。</span></li>
+      <li><span>①の正解コードと並べて比べてみます。</span></li>
+    </ol>
+    <div class="box"><div class="ph"><span>Pythonコードのプロンプト</span><button class="btn" id="copypp" type="button">プロンプトをコピー</button></div><pre class="prompt" id="pp"></pre></div>
+    <div class="box"><div class="ph"><span>AIコードの点検表 <small>すべてにチェックが付けば合格</small></span><span id="chkn"></span></div><div style="padding:12px 14px"><ul class="checks" id="checks"></ul></div></div>
+  </div>
+
+  <div class="pager"><button id="pgprev" type="button"></button><button id="pgnext" type="button"></button></div>
+
+  <details class="album" id="album">
+    <summary>研究室の仲間のアルバム — このページで使ったキャラクター資料7種類</summary>
+    <h4>1. 表情24種 <small>モアE01〜E24 · 全員が同じ24種の体系</small></h4><div class="strip sm" id="al_expr"></div>
+    <h4>2. 動作フレーム <small>8枚ずつめくると歩いて応援します — これもアニメーション！</small></h4><div class="strip" id="al_motion"></div>
+    <h4>3. 3D設定画面 <small>仲間9人の説明ポーズ · シアは8方向回転</small></h4><div class="strip" id="al_3d"></div>
+    <h4>4. ヘアアレンジ20種 <small>ハルの前髪（カード1のパラパラ漫画）</small></h4><div class="strip sm" id="al_hair"></div>
+    <h4>5. 工場の服装8種・動作16種 <small>ハルの服装 / 球算ボットの動作</small></h4><div class="strip" id="al_fac"></div>
+    <h4>6. シリーズの場面絵 <small>最適化はじめの一歩編</small></h4><div class="strip sc" id="al_scene"></div>
+    <h4>7. キャラクターDB <small>表情・動作の仕様はエクセルのDB（db/ フォルダ）で管理しています</small></h4>
+    <p class="note">原本：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/" target="_blank" rel="noopener">ショウジョウバエ研究室のキャラクター表情ライブラリ</a>（表情・動作・3D・ヘア・工場・場面・DB）</p>
+  </details>
+
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、手法、生物への対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を見たり、「解説を見る」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルとしてダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ja": "プロンプト"}, "page": "index", "anchor": "#cases", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ja": "AIに何を作ってほしいかを伝える文章。"}}, {"id": "lab:concept/dashboards", "type": "Concept", "label": {"ko": "대시보드", "en": "Dashboards", "ja": "ダッシュボード"}, "page": "index", "anchor": "#main", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "data"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/attitude", "type": "Concept", "label": {"ko": "자세", "en": "Attitude (orientation)", "ja": "姿勢"}, "page": "index", "anchor": "#al_motion", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 어느 쪽을 보고 얼마나 기울었는지.", "ja": "物体がどちらを向き、どれくらい傾いているか。"}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ja": "プロンプティング"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dashboards", "type": "Topic", "label": {"ko": "대시보드", "en": "Dashboards", "ja": "ダッシュボード"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "ja": "微分積分と最適化の数学"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:concept/dashboards", "p": "lab:broader", "o": "lab:topic/dashboards", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/attitude", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#al_motion", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/12","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"움직이는 공장 대시보드 — matplotlib 애니메이션 실습","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"움직이는 공장 대시보드 — matplotlib 애니메이션 실습","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/dashboards"},{"@id":"lab:concept/attitude"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/dashboards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"대시보드","@language":"ko"},{"@value":"Dashboards","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/dashboards"}],"skos:broader":[{"@id":"lab:topic/dashboards"}]},{"@id":"lab:concept/attitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자세","@language":"ko"},{"@value":"Attitude (orientation)","@language":"en"}],"skos:definition":[{"@value":"물체가 어느 쪽을 보고 얼마나 기울었는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#al_motion","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dashboards","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대시보드","@language":"ko"},{"@value":"Dashboards","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "動く工場ダッシュボード — matplotlib アニメーション実習", "number": "12", "series": "動く工場ダッシュボード — matplotlib アニメーション実習", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/dashboards", "lab:concept/attitude"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/moving_factory_dashboard/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安商善（2026）。動く工場ダッシュボード — matplotlibアニメーション実習。動く工場ダッシュボード — matplotlibアニメーション実習、v1.1。", "title_ko": "움직이는 공장 대시보드 — matplotlib 애니메이션 실습", "series_ko": "움직이는 공장 대시보드 — matplotlib 애니메이션 실습", "suggestedCitation_ko": "안상선 (2026). 움직이는 공장 대시보드 — matplotlib 애니메이션 실습. 움직이는 공장 대시보드 — matplotlib 애니메이션 실습, v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">
+    文・<b>安相善</b>（(株)M-Robo 代表）· <a href="mailto:sangsun.ahn@gmail.com">sangsun.ahn@gmail.com</a><br>
+    © 2026 安相善（Ahn, Sang-Sun）. All rights reserved. 無断での複製・配布を禁じます。<br>
+    カード10枚は @eeanimation の「Animation with Matplotlib」のカード構成を参考に、工場の事例で新たに書き直しました。工場の数字（振動・温度・重さ・生産量）はすべて練習用に作った値です。
+    球算ボットは研究室のキャラクターで、劇中のセリフは比喩であり、投資の勧誘ではありません。
+  </footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script id="data" type="application/json">[{"id": "repeat", "src": "01/10", "case": "sf", "host": "doc", "pose": "factory/doc_U01", "motion": "D1", "cmd": "FuncAnimation(fig, update, frames=N)", "title": "アニメーションは、同じ絵を少しずつ描き直すこと", "hello": "今日の最初の時間は私が担当しますね。動くグラフの秘密はひとつだけです！", "desc": "漫画のパラパラ本を思い浮かべてください。紙ごとに絵が少しずつ違っていて、速くめくると動いて見えますよね。コンピューターも同じです。グラフの枠(figure)は一度だけ作り、場面(frame)ごとに線の数字だけを少し変えて表示し直します。スマートファクトリーのコンベアモーターに付いた振動センサーのグラフで試してみましょう。場面がひとつ進むたびに、波がΔだけ横にずれます。", "points": ["グラフの枠は一度だけ作る", "update(k) で線の数字だけを変える", "FuncAnimation が場面番号を 0, 1, 2 … と順に渡してくれる"], "words": [["frame（フレーム）", "パラパラ本の紙1枚。場面ひとつ分です。"], ["update", "場面番号を受け取り、その場面の姿に書き換える関数です。"], ["振動センサー", "モーターの震えの大きさを数値で送る装置です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\n# コンベアモーターの振動センサー（練習用に作った波の信号）\nt = np.linspace(0, 2*np.pi, 200)                      # 横軸: 時間\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)  # グラフの枠は一度だけ作る\nax.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Conveyor vibration sensor\",\n       xlabel=\"time\", ylabel=\"vibration\")\n\nN = 40                                 # 場面の数\ndelta = 2*np.pi / N                    # 1場面で動く量\ndef update(k):                         # k 番目の場面\n    line.set_ydata(np.sin(t - k*delta))   # 線の数字(y)だけを変える\n    return line,\n\nani = FuncAnimation(fig, update, frames=N, interval=50, blit=True)\nprint(\"frames:\", N, \"| delta:\", round(delta, 4), \"| one cycle =\", round(N*delta, 4), \"rad\")\n\nplt.close()            # Colab で止まった図が余分に1枚出ないよう閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["既にある線の y の数字だけを変える命令（set_ で始まる）", "場面を順に呼び出してくれる道具の名前（一番上の import の行にあります）", "場面の数を入れた変数の名前（大文字1文字）"], "lab": "repeat", "mission": "Δ のバーを0.30以上に上げてみてください。波が何コマで一周するか、シアが数えます。", "talk": [["doc", "doc_front", "下の「ハルの髪型」20枚も場面です。1枚ずつめくると髪型が変わるアニメーションになります。"], ["sia", "sia_explain", "図を1回、場面番号、数字を変える。順番を書いておきました。"], ["moa", "moa_sparkle", "センサーの波が本当に流れていきます！"]], "prompt_html": "あなたは親切なWeb開発の先生です。以下の条件でHTMLファイルを1つ作ってください。\n- テーマ：スマートファクトリーのコンベアモーターの「振動センサー」リアルタイムグラフ\n- 画面：白い背景、上部にタイトル、中央にcanvasの線グラフ1つ、下に[再生/停止]ボタンと「押し出し量Δ」スライダー（0.05〜0.6）\n- 動き：グラフの枠は一度だけ描き、0.05秒ごとに場面番号kを1ずつ増やして y = sin(x − k·Δ) で線だけを描き直す\n- グラフの右上に現在の場面番号kを大きく表示する\n- 外部ライブラリを使わず、HTML・CSS・JavaScriptだけで1ファイルにまとめる\n- 中学生が読めるように、コードには日本語のコメントを付ける", "prompt_py": "Google Colabでそのまま実行できるPythonコードを書いてください。\n- テーマ：スマートファクトリーのコンベアモーターの振動センサーのグラフが横に流れていくアニメーション\n- matplotlib の FuncAnimation を使い、グラフの枠（fig, ax, line）は一度だけ作る\n- update(k) 関数では line.set_ydata で y の値だけを変える。場面は40個、y = sin(t − k·2π/40)\n- 結果は ani 変数に入れ、最後の2行は plt.close() と HTML(ani.to_jshtml()) にする\n- グラフのタイトルと軸の文字は英語、コードのコメントはやさしい日本語で", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "場面数 40 と、1場面で動く量 2π/40 が入っていますか？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\n# コンベアモーターの振動センサー（練習用に作った波の信号）\nt = np.linspace(0, 2*np.pi, 200)                      # 横軸: 時間\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)  # グラフの枠は一度だけ作る\nax.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Conveyor vibration sensor\",\n       xlabel=\"time\", ylabel=\"vibration\")\n\nN = 40                                 # 場面の数\ndelta = 2*np.pi / N                    # 1場面で動く量\ndef update(k):                         # k 番目の場面\n    line.___①(np.sin(t - k*delta))   # 線の数字(y)だけを変える\n    return line,\n\nani = ___②(fig, update, frames=___③, interval=50, blit=True)\nprint(\"frames:\", N, \"| delta:\", round(delta, 4), \"| one cycle =\", round(N*delta, 4), \"rad\")\n\nplt.close()            # Colab で止まった図が余分に1枚出ないよう閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "answers": ["set_ydata", "FuncAnimation", "N"], "output": "frames: 40 | delta: 0.1571 | one cycle = 6.2832 rad", "img": "assets/img/repeat.gif", "data": {}}, {"id": "scene", "src": "02/10", "case": "cement", "host": "asst", "pose": "factory/asst_U03", "motion": "A1", "cmd": "fig, ax = plt.subplots() · line, = ax.plot(…)", "title": "舞台は一度だけ：Figure・Axes・Line2D", "hello": "セメントの窯の前です。熱いので耐熱服を着てきました！グラフの3つの部分から見ていきましょう。", "desc": "グラフを演劇の舞台だと思ってください。Figure は劇場全体、Axes は目盛りのある舞台、Line2D は舞台の上で動く役者です。セメントの窯（キルン）は長さが60 mほどあり、内側の温度は場所によって違います。最も熱い場所は1,450 ℃近くまで上がります。ax.plot() は役者を「リスト」に入れて返すので、line, = のようにカンマで1人だけ取り出します。舞台の大きさ（軸の範囲）は最初に決めておくと揺れません。", "points": ["Figure = 劇場、Axes = 舞台、Line2D = 役者", "カンマ（line, =）はリストから役者を1人取り出す", "軸の範囲を決めておくと画面が揺れない"], "words": [["キルン", "セメントの原料を焼く長い円筒形の窯。ゆっくり回ります。"], ["軸の範囲（xlim・ylim）", "グラフに見える横と縦の数字の始まりと終わりです。"], ["リスト（list）", "複数のものを順に入れておく箱です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)                           # キルンの長さ 0〜60 m\ntemp = 200 + 1250*np.exp(-((x - 45)/10)**2)           # 練習用の温度の形（最も熱い場所 45 m）\n\nfig, ax = plt.subplots(figsize=(6, 3))                # Figure（劇場）と Axes（舞台）\nresult = ax.plot(x, temp, color=\"#c2410c\", lw=2)      # 役者がリストに入って返ってくる\nprint(\"ax.plot ->\", type(result).__name__, \"of\", len(result))\nline, = result                                       # カンマで役者を1人取り出す\nprint(\"line    ->\", type(line).__name__)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\",\n       ylabel=\"temperature (C)\", title=\"Cement kiln temperature\")\nprint(\"hottest:\", round(x[temp.argmax()], 1), \"m,\", round(temp.max()), \"C\")\nplt.show()", "blanks": ["リストから1つ取り出す記号（1文字）", "温度軸の始まりの数字（0 ℃から見えるように）"], "lab": "scene", "mission": "「範囲固定」をオフにしたまま再生してみてください。目盛りが踊って見えたら、オンに戻して止めてみます。", "talk": [["asst", "asst_report", "最も熱い場所は 45 m 付近（44.9 m）、1,450 ℃です。下の実行結果にも同じ値が出ます。"], ["moa", "moa_think", "line の後ろのカンマは誤字ではないですか？"], ["asst", "asst_smile", "誤字ではありません。役者がリストに入って返ってくるので、カンマで1人取り出しているのです。"]], "prompt_html": "HTMLファイル1つで「セメントキルンの温度グラフ」画面を作ってください。\n- 白い背景、タイトル「セメント窯の温度」\n- canvasに、横軸 0〜60 m（窯の位置）、縦軸 0〜1600 ℃ の線グラフを描く。温度 = 200 + 1250 × exp(−((x−45)/10)²)\n- ボタン3つでグラフの3つの部分を強調する：[Figure] を押すと画面全体が、[Axes] は目盛りのあるグラフ枠が、[Line] は線にオレンジの枠線と名札が光る\n- 「燃料量」スライダー（0.3〜3）で温度の高さを変え、「軸の範囲を固定」チェックボックスを外すと縦軸が毎回自動で合うようにする\n- 外部ライブラリを使わず、日本語のコメント、中学生にわかる言葉で", "prompt_py": "Colabでそのまま実行できる matplotlib のコードを書いてください。\n- セメントキルン（長さ 0〜60 m）の温度グラフ。温度 = 200 + 1250*exp(-((x-45)/10)**2)\n- fig, ax = plt.subplots() で作り、ax.plot が返す値の種類と長さを print する\n- line, = のようにカンマで線を1本取り出し、その種類も print する\n- 軸の範囲は x 0〜60、y 0〜1600 に固定し、軸の名前とタイトルは英語で\n- 最も熱い位置と温度を print する。コメントはやさしい日本語で", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "最も熱い場所は 45 m、1,450 ℃ と出ますか？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)                           # キルンの長さ 0〜60 m\ntemp = 200 + 1250*np.exp(-((x - 45)/10)**2)           # 練習用の温度の形（最も熱い場所 45 m）\n\nfig, ax = plt.subplots(figsize=(6, 3))                # Figure（劇場）と Axes（舞台）\nresult = ax.plot(x, temp, color=\"#c2410c\", lw=2)      # 役者がリストに入って返ってくる\nprint(\"ax.plot ->\", type(result).__name__, \"of\", len(result))\nline___① = result                                       # カンマで役者を1人取り出す\nprint(\"line    ->\", type(line).__name__)\nax.set(xlim=(0, 60), ylim=(___②, 1600), xlabel=\"kiln position (m)\",\n       ylabel=\"temperature (C)\", title=\"Cement kiln temperature\")\nprint(\"hottest:\", round(x[temp.argmax()], 1), \"m,\", round(temp.max()), \"C\")\nplt.show()", "answers": [",", "0"], "output": "ax.plot -> list of 1\nline    -> Line2D\nhottest: 44.9 m, 1450 C", "img": "assets/img/scene.png", "data": {}}, {"id": "update", "src": "03/10", "case": "cement", "host": "fly", "pose": "factory/fly_U04", "motion": "F1", "cmd": "def update(frame): line.set_ydata(…)", "title": "update 関数：役者はそのまま、数字だけ変える", "hello": "作業服を着て来ました。窯の中で最も熱い場所が行ったり来たりするところを描きますよ。", "desc": "原料の投入速度が変わると、窯の中で最も熱い場所が少しずつ前後に動きます。update(frame) は場面番号を受け取り、その場面の「熱い場所」を計算して、set_ydata で既にある線の数字だけを変えます。場面ごとに ax.plot を呼ぶと、線が消えずにどんどん重なっていきます。return line, は「この役者が変わりました」と知らせる言葉です。", "points": ["frame 番号 → その場面の状態（熱い場所）", "set_ydata は既にある線を直す（新しい線は作らない）", "変わった役者は return で知らせる"], "words": [["set_ydata", "線の縦（y）の数字だけを新しいものに変える命令です。"], ["return", "関数が仕事を終えて結果を返すときの言葉です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)\ndef kiln(peak):                                       # 最も熱い場所が peak(m) の温度\n    return 200 + 1250*np.exp(-((x - peak)/10)**2)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(x, kiln(45), color=\"#c2410c\", lw=2.5)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\", ylabel=\"temperature (C)\",\n       title=\"Kiln hot zone moving\")\n\ndef update(frame):\n    peak = 45 + 6*np.sin(2*np.pi*frame/120)           # 熱い場所が 39〜51 m を行き来する\n    line.set_ydata(kiln(peak))                       # 既にある線の数字だけを変える\n    return line,\n\nfor f in (0, 30, 60, 90):\n    print(f\"frame {f:3d} -> hot zone at {45 + 6*np.sin(2*np.pi*f/120):.1f} m\")\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=True)\nprint(\"lines in ax:\", len(ax.lines))\n\nplt.close()            # Colab で止まった図が余分に1枚出ないよう閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["線の y の数字だけを変える命令", "変わった役者（線）の変数名", "場面の数（熱い場所が一往復する場面数）"], "lab": "update", "mission": "「毎回 ax.plot（誤り）」に変えて3秒再生してみてください。線が何本まで積み重なるか、ハルが読み上げます。", "talk": [["fly", "fly_point", "場面ごとに ax.plot を呼んだら？ 消さずに上塗りされ続けます。3秒で90本の線です。"], ["sia", "sia_think", "frame はただの数字なのに、どうして場面になるんですか？"], ["fly", "fly_type", "update の中に、数字を「熱い場所」に変える式があるからです。数字 → 状態 → 絵。"]], "prompt_html": "HTMLファイル1つで「窯の中の熱い場所」が動くグラフを作ってください。\n- 白い背景、canvasの線グラフ（横 0〜60 m、縦 0〜1600 ℃）\n- 場面番号 frame が 0〜119 をまわる。熱い場所 peak = 45 + 6·sin(2π·frame/120)、温度 = 200 + 1250·exp(−((x−peak)/10)²)\n- 選択肢2つ：「線を直す（正しい）」は線を1本だけ描き直し、「毎回新しく描く（誤り）」は前の線を消さずに薄く重ね、画面に線の本数を表示する\n- [再生/停止]、[1場面進める] ボタンと場面番号のバー\n- 外部ライブラリを使わず、日本語のコメント付き", "prompt_py": "Colab用の matplotlib アニメーションのコードを書いてください。\n- セメントキルンの温度グラフ（横 0〜60 m、縦 0〜1600 C）で、最も熱い場所 peak が 45 + 6*sin(2*pi*frame/120) で動くように\n- 線は一度だけ作り、update の中では line.set_ydata だけを使い、return line, で返す\n- frames=120、interval=33、blit=True。場面 0, 30, 60, 90 の peak の位置を print する\n- 最後の2行は plt.close() と HTML(ani.to_jshtml())。軸の文字は英語、コメントはやさしい日本語で", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "update の中に ax.plot はありませんか？（あると線が重なります）"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)\ndef kiln(peak):                                       # 最も熱い場所が peak(m) の温度\n    return 200 + 1250*np.exp(-((x - peak)/10)**2)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(x, kiln(45), color=\"#c2410c\", lw=2.5)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\", ylabel=\"temperature (C)\",\n       title=\"Kiln hot zone moving\")\n\ndef update(frame):\n    peak = 45 + 6*np.sin(2*np.pi*frame/120)           # 熱い場所が 39〜51 m を行き来する\n    line.___①(kiln(peak))                       # 既にある線の数字だけを変える\n    return ___②,\n\nfor f in (0, 30, 60, 90):\n    print(f\"frame {f:3d} -> hot zone at {45 + 6*np.sin(2*np.pi*f/120):.1f} m\")\nani = FuncAnimation(fig, update, frames=___③, interval=33, blit=True)\nprint(\"lines in ax:\", len(ax.lines))\n\nplt.close()            # Colab で止まった図が余分に1枚出ないよう閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "answers": ["set_ydata", "line", "120"], "output": "frame   0 -> hot zone at 45.0 m\nframe  30 -> hot zone at 51.0 m\nframe  60 -> hot zone at 45.0 m\nframe  90 -> hot zone at 39.0 m\nlines in ax: 1", "img": "assets/img/update.gif", "data": {}}, {"id": "funcanim", "src": "04/10", "case": "mfg", "host": "robo", "pose": "factory/robo_U06", "motion": "R1", "cmd": "ani = FuncAnimation(fig, update, frames=240, interval=33, blit=True)", "title": "FuncAnimation でつなぎ、ani を必ず掴む", "hello": "ピピッ。今日は生産管理の制服です。梱包ラインの箱を、1場面に1マスずつ数えますね。", "desc": "FuncAnimation は、グラフの枠と update 関数をつなぐ「監督」です。frames=240 なら、場面 0 から 239 まで順に撮ります。interval=33 は、場面の間を 33 ミリ秒（0.033秒）休むという意味なので、1秒に約30場面（30 fps）を頼んでいることになります。blit=True は変わった部分だけを描き直すので速くなります。そして結果は必ず ani のような変数に入れておきます。入れないとPythonが「使われていないもの」として片付けてしまい、絵が止まります。", "points": ["frames=240 → update には 0〜239 が渡される", "interval=33 → 1秒に約30場面を頼む", "ani = … で受け止めておくと動き続ける"], "words": [["fps", "1秒に表示する場面の数（frames per second）です。"], ["ミリ秒（ms）", "1秒の1000分の1です。33 ms ≈ 0.033秒。"], ["blit", "変わった部分だけを描き直す速い方法です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nspacing, speed = 1.5, 0.05                            # 箱の間隔(m)、1場面で動く距離(m)\nstart = np.arange(8)*spacing                          # 箱8個の最初の位置\nfig, ax = plt.subplots(figsize=(6, 2.6))\nax.plot([0, 12], [0, 0], color=\"#555\", lw=8)          # コンベアベルト\nboxes = ax.scatter(start, np.full(8, 0.4), marker=\"s\", s=300, color=\"#d98e22\")\ncount = ax.text(0.02, 0.85, \"\", transform=ax.transAxes, fontsize=12)\nax.set(xlim=(0, 12), ylim=(-1, 1.6), yticks=[], xlabel=\"line position (m)\", title=\"Packing line\")\n\ndef update(frame):\n    pos = start + frame*speed                         # 場面ごとに右へ\n    boxes.set_offsets(np.c_[pos % 12, np.full(8, 0.4)])\n    count.set_text(f\"packed: {int((pos // 12).sum())}\")    # 終わり（12 m）を過ぎた箱の数\n    return boxes, count\n\nani = FuncAnimation(fig, update, frames=240, interval=33, blit=True)   # ani に入れる！\nprint(\"frames 0 ..\", 239, \"| requested fps =\", round(1000/33, 1))\nprint(\"one loop =\", round(240*33/1000, 2), \"s | packed after 240 frames:\", int(((start + 239*speed)//12).sum()))\n\nplt.close()            # Colab で止まった図が余分に1枚出ないよう閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["update とグラフをつなぐ監督の名前", "場面の数（0〜239 まで）", "場面の間の休み時間（ms、約30 fps）"], "lab": "funcanim", "mission": "interval を 100 ms に変えて「実際の fps」を見てください。その後「aniを捨てる」を押して、何が起きるか確かめます。", "talk": [["robo", "robo_calc", "ピピッ。1000 ÷ 33 = 30.3。1秒に箱の絵30枚を依頼しました。"], ["moa", "moa_report", "ani = を付けずに、ただ FuncAnimation(…) とだけ書いたら？"], ["robo", "robo_blush", "……誰も持っていないと、掃除係が片付けてしまいます。箱がその場で止まってしまうんです。"]], "prompt_html": "Create a single HTML file for a \"packing line box counting\" screen.\n- On a white background, a gray conveyor belt (0–12 m) with 8 orange boxes spaced 1.5 m apart. Each frame, they move 0.05 m to the right. When they pass 12 m, they return to 0 m and the 'packed complete' count increases by 1.\n- Two sliders: frames (30–240), interval (10–200 ms). Show \"requested fps = 1000 / interval\" and the actually measured fps together on screen.\n- Below, draw a frame-number strip (frames cells) and make the current frame's cell red.\n- Pressing the [discard ani] button stops the drawing and displays \"Paused: nothing is holding it\". [re-pack] brings it back to life.\n- No external libraries; Korean comments.", "prompt_py": "Write matplotlib animation code for Colab.\n- Packing line: 8 orange square boxes (spacing 1.5 m) on a gray belt (0–12 m) move 0.05 m to the right each frame; when they pass 12 m they wrap back to the start (using the % remainder operator).\n- Create the boxes once with ax.scatter, and in update only change their positions with set_offsets.\n- Show the number of boxes that have passed 12 m (packed) as text in the upper left.\n- ani = FuncAnimation(fig, update, frames=240, interval=33, blit=True). Print the requested fps.\n- The last two lines are plt.close() and HTML(ani.to_jshtml()). Axis labels in English, comments in simple Korean.", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "Do you create the boxes once with scatter and move them with set_offsets?"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nspacing, speed = 1.5, 0.05                            # spacing between boxes (m), distance moved per frame (m)\nstart = np.arange(8)*spacing                          # starting positions of the 8 boxes\nfig, ax = plt.subplots(figsize=(6, 2.6))\nax.plot([0, 12], [0, 0], color=\"#555\", lw=8)          # conveyor belt\nboxes = ax.scatter(start, np.full(8, 0.4), marker=\"s\", s=300, color=\"#d98e22\")\ncount = ax.text(0.02, 0.85, \"\", transform=ax.transAxes, fontsize=12)\nax.set(xlim=(0, 12), ylim=(-1, 1.6), yticks=[], xlabel=\"line position (m)\", title=\"Packing line\")\n\ndef update(frame):\n    pos = start + frame*speed                         # move right each frame\n    boxes.set_offsets(np.c_[pos % 12, np.full(8, 0.4)])\n    count.set_text(f\"packed: {int((pos // 12).sum())}\")    # number of boxes past the end (12 m)\n    return boxes, count\n\nani = ___①(fig, update, frames=___②, interval=___③, blit=True)   # store it in ani!\nprint(\"frames 0 ..\", 239, \"| requested fps =\", round(1000/33, 1))\nprint(\"one loop =\", round(240*33/1000, 2), \"s | packed after 240 frames:\", int(((start + 239*speed)//12).sum()))\n\nplt.close()            # close it so Colab doesn't show one extra stopped figure\nHTML(ani.to_jshtml())  # show it as an animation with a play button", "answers": ["FuncAnimation", "240", "33"], "output": "frames 0 .. 239 | requested fps = 30.3\none loop = 7.92 s | packed after 240 frames: 7", "img": "assets/img/funcanim.gif", "data": {}}, {"id": "loop", "src": "05/10", "case": "sf", "host": "sia", "pose": "factory/sia_U02", "motion": "S1", "cmd": "phase = 2*np.pi*np.arange(N)/N", "title": "時間と繰り返し：途切れず一周まわす", "hello": "I came in wearing a clean room suit. Let me walk you through, in order, what one full rotation of the robot arm motor looks like.", "desc": "The length of the saved video is the number of frames ÷ fps. Showing 120 frames at 30 per second gives 4 seconds. If you divide the motor angles with np.arange(N)/N, you get 120 steps from 0° up to just before 360°. Even if 0° comes right after the last frame, the loop joins smoothly. np.linspace(0, 2π, N) includes the endpoint (360°), so 0° and 360° (the same position) appear back to back, causing a little 'hitch'. My 3D model rotating in 8 directions (upper right) follows the same principle: 8 pictures → back to the 1st.", "points": ["Video length = number of frames ÷ fps = 120 ÷ 30 = 4 seconds", "The endpoint (360°) must be excluded for a smooth loop", "Target screen interval = 1000 ÷ fps ms"], "words": [["Phase", "The angle showing where we are in one rotation. 2π = 360°."], ["np.arange(N)", "Creates 0, 1, 2, …, N−1. N itself is not included."], ["np.linspace(a, b, N)", "Divides the range from a to b (including b) into N points."]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nfps, N = 30, 120\nphase = 2*np.pi*np.arange(N) / N                   # exclude the endpoint (2π), 120 steps\nbad = np.linspace(0, 2*np.pi, N)                      # what if we include the endpoint?\nprint(\"duration =\", N/fps, \"s\")\nprint(\"good: last angle =\", round(np.degrees(phase[-1]), 1), \"deg\")\nprint(\"bad : last angle =\", round(np.degrees(bad[-1]), 1), \"deg -> same picture as frame 0\")\n\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 3.2))\nth = np.linspace(0, 2*np.pi, 100)\na1.plot(np.cos(th), np.sin(th), color=\"#0b7a86\")\narm, = a1.plot([], [], lw=4, color=\"#1C2620\")\ntip, = a1.plot([], [], \"o\", ms=10, color=\"#c93030\")\na1.set(xlim=(-1.3, 1.3), ylim=(-1.3, 1.3), aspect=\"equal\", title=\"Robot arm motor\")\nt = np.linspace(0, 2*np.pi, 200)\nwave, = a2.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\na2.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Position sensor\")\nfig.tight_layout()\n\ndef update(frame):\n    p = phase[frame]                               # angle for this frame\n    arm.set_data([0, np.cos(p)], [0, np.sin(p)])\n    tip.set_data([np.cos(p)], [np.sin(p)])\n    wave.set_ydata(np.sin(t - p))\n    return arm, tip, wave\n\nani = FuncAnimation(fig, update, frames=N, interval=1000/fps, blit=True)\n\nplt.close()            # close it so Colab doesn't show one extra stopped figure\nHTML(ani.to_jshtml())  # show it as an animation with a play button", "blanks": ["Divisor: total number of frames (should it be N−1 instead to exclude the endpoint?)", "The frame number received by update", "Turn fps into the interval between frames (ms)"], "lab": "loop", "mission": "「終点を含む（linspace）」をオンにして再生してみてください。最後のコマと最初のコマが同じ絵なので、赤く表示されるのを見届けます。", "talk": [["sia", "sia_explain", "With 120 steps, each step is 3°, and the last step is 357°."], ["sia", "sia_doze", "Since I keep looping a 4-second clip… I'm getting a little sleepy…"], ["moa", "moa_cheer", "Shia, look, it hitches once there! The endpoint is the cause, apparently."]], "prompt_html": "Create a single HTML file for a \"robot arm motor one rotation\" screen.\n- White background. Left: a robot arm rotating on a circle (a line from the center to a red dot at the outer edge). Right: a position sensor wave sin(x − angle).\n- Sliders: fps (10–60), N frame count (60–240). Show \"video length = N ÷ fps seconds\" on screen.\n- When the checkbox \"include endpoint\" is on, put the angles in as linspace(0, 2π, N) up to 360°, and in the frame strip below, color the first and last cells red to say they are the \"same picture\". When it's off, use 2π·i/N.\n- [play/pause] button, no external libraries, Korean comments.", "prompt_py": "Write matplotlib animation code for Colab.\n- fps=30, N=120. Build the angles as phase = 2*pi*np.arange(N)/N. Also print the last angle in degrees when using linspace(0, 2*pi, N) so the two can be compared.\n- Two plot panels: the left shows a robot arm rotating on a circle (line + end dot, aspect='equal'); the right shows the wave sin(t - angle).\n- In update(frame), use phase[frame] and change things only with set_data / set_ydata. interval=1000/fps.\n- Print the video length N/fps. The last two lines are plt.close() and HTML(ani.to_jshtml()). Axis labels in English.", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "Did you make the angles with np.arange(N)/N? (With linspace the endpoints overlap.)"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nfps, N = 30, 120\nphase = 2*np.pi*np.arange(N) / ___①                   # exclude the endpoint (2π), 120 steps\nbad = np.linspace(0, 2*np.pi, N)                      # what if we include the endpoint?\nprint(\"duration =\", N/fps, \"s\")\nprint(\"good: last angle =\", round(np.degrees(phase[-1]), 1), \"deg\")\nprint(\"bad : last angle =\", round(np.degrees(bad[-1]), 1), \"deg -> same picture as frame 0\")\n\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 3.2))\nth = np.linspace(0, 2*np.pi, 100)\na1.plot(np.cos(th), np.sin(th), color=\"#0b7a86\")\narm, = a1.plot([], [], lw=4, color=\"#1C2620\")\ntip, = a1.plot([], [], \"o\", ms=10, color=\"#c93030\")\na1.set(xlim=(-1.3, 1.3), ylim=(-1.3, 1.3), aspect=\"equal\", title=\"Robot arm motor\")\nt = np.linspace(0, 2*np.pi, 200)\nwave, = a2.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\na2.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Position sensor\")\nfig.tight_layout()\n\ndef update(frame):\n    p = phase[___②]                               # angle for this frame\n    arm.set_data([0, np.cos(p)], [0, np.sin(p)])\n    tip.set_data([np.cos(p)], [np.sin(p)])\n    wave.set_ydata(np.sin(t - p))\n    return arm, tip, wave\n\nani = FuncAnimation(fig, update, frames=N, interval=___③, blit=True)\n\nplt.close()            # close it so Colab doesn't show one extra stopped figure\nHTML(ani.to_jshtml())  # show it as an animation with a play button", "answers": ["N", "frame", "1000/fps"], "output": "duration = 4.0 s\ngood: last angle = 357.0 deg\nbad : last angle = 360.0 deg -> same picture as frame 0", "img": "assets/img/loop.gif", "data": {}}, {"id": "trail", "src": "06/10", "case": "fish", "host": "moa", "pose": "factory/moa_U07", "motion": "M1", "cmd": "trail.set_data(px[:i+1], py[:i+1]) · fish.set_data([px[i]], [py[i]])", "title": "点1つとしっぽ：魚が通った道を残す", "hello": "I came in wearing a hygienic outfit to the fish sorting yard! Let's draw the path one fish takes down the belt and into its bin.", "desc": "The fish moves along the belt, then down a slide into bin B. The position (px, py) for each frame is computed in advance, and frames=len(px) runs through all of them. The tail (the path traveled so far) is px[:i+1] from the start up to now, and the fish is just the current position px[i]. Even for a single fish, set_data needs the coordinates as bracketed lists like [x], [y]. Aspect ratio should be set equal (aspect='equal') so the slide's shape isn't distorted.", "points": ["Compute positions in advance → frames=len(px)", "Tail = start to i, fish = just i", "Even one item must be passed as a [x], [y] list"], "words": [["Slice px[:i+1]", "It takes the list from the start through the i-th element."], ["aspect='equal'", "This setting makes the length of 1 unit on the x-axis equal to 1 unit on the y-axis."]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\ns = np.linspace(0, 1, 120)                            # progress from 0 → 1 (120 frames)\npx = np.where(s < 0.6, s/0.6*6, 6 + (s - 0.6)/0.4*1.5)          # belt up to 6 m, then the slide\npy = np.where(s < 0.6, 2.0, 2.0 - ((s - 0.6)/0.4)**2*2.0)       # from belt height 2 m down to 0 m\n\nfig, ax = plt.subplots(figsize=(5.4, 3.4))\nax.plot([0, 6], [2, 2], color=\"#888\", lw=8, alpha=.5)            # belt\nfor x0, name in [(3.2, \"A\"), (6.8, \"B\")]:\n    ax.add_patch(plt.Rectangle((x0, -0.5), 1.4, 0.6, color=\"#cfe0f7\"))\n    ax.text(x0 + 0.7, -0.25, name, ha=\"center\", fontsize=12)\ntrail, = ax.plot([], [], lw=2.5, color=\"#1f6fd6\", label=\"trail\")\nfish,  = ax.plot([], [], \"o\", ms=12, color=\"#f28c28\", label=\"fish\")\nax.set(xlim=(0, 9), ylim=(-0.6, 3), aspect=\"equal\", title=\"Fish sorting line\")\nax.legend(loc=\"upper right\", fontsize=8)\n\ndef update(i):\n    trail.set_data(px[:i+1], py[:i+1])                # from the start up to i\n    fish.set_data([px[i]], [py[i]])                 # pass even one item as a list\n    return trail, fish\n\nani = FuncAnimation(fig, update, frames=len(px), interval=33, blit=True)\nprint(\"frames =\", len(px), f\"| fish at frame 60 = ({px[60]:.2f}, {py[60]:.2f}) m | end = ({px[-1]:.1f}, {py[-1]:.1f}) m\")\n\nplt.close()            # close it so Colab doesn't show one extra stopped figure\nHTML(ani.to_jshtml())  # show it as an animation with a play button", "blanks": ["The value that keeps the aspect ratio equal (including quotes)", "The fish's current x position as a list", "Number of frames = number of pre-computed positions"], "lab": "trail", "mission": "しっぽを「最近20コマ」に変えて「比率を同じに」をオフにしてみてください。すべり台がどう変わるか、シアが確かめます。", "talk": [["moa", "moa_report", "I gathered the positions of one fish for all 120 frames ahead of time. That's why frames=len(px)."], ["fly", "fly_point", "Why wrap a single fish in brackets? What if I just pass the number?"], ["moa", "moa_smile", "set_data is a function that takes a list of several points, so even for one point you have to give it as a single list."]], "prompt_html": "Create a single HTML file for a \"fish sorting line\" animation.\n- White background, horizontal 0–9 m, vertical −0.6–3 m. A gray belt (height 2 m, 0–6 m), with three bins A, B, C (light blue squares) below.\n- An orange circular fish travels along the belt for 120 frames up to 6 m, then goes down a parabolic slide into the chosen bin. The path it has traveled is shown as a blue line (the tail).\n- Selection boxes: tail length (all / last 20 steps / none), destination bin (A/B/C). When the checkbox \"equal aspect\" is turned off, the picture stretches horizontally and looks distorted.\n- [play/pause]. Show the fish's current coordinates as text below. No external libraries, Korean comments.", "prompt_py": "Write matplotlib animation code for Colab.\n- A single fish goes along the belt (height 2 m, 0–6 m), then down a slide into bin B (x 6.8–8.2 m, bottom at 0 m). Precompute this path in 120 frames (px, py).\n- Bins A and B are Rectangles, the tail is a line (trail), and the fish is an orange dot (fish). Create both once as empty lists.\n- update(i): trail.set_data(px[:i+1], py[:i+1]), fish.set_data([px[i]], [py[i]])\n- aspect='equal', frames=len(px). The last two lines are plt.close() and HTML(ani.to_jshtml()). Axis labels in English.", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "Did you pass the fish as a list like [px[i]], [py[i]]?"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\ns = np.linspace(0, 1, 120)                            # progress from 0 → 1 (120 frames)\npx = np.where(s < 0.6, s/0.6*6, 6 + (s - 0.6)/0.4*1.5)          # belt up to 6 m, then the slide\npy = np.where(s < 0.6, 2.0, 2.0 - ((s - 0.6)/0.4)**2*2.0)       # from belt height 2 m down to 0 m\n\nfig, ax = plt.subplots(figsize=(5.4, 3.4))\nax.plot([0, 6], [2, 2], color=\"#888\", lw=8, alpha=.5)            # belt\nfor x0, name in [(3.2, \"A\"), (6.8, \"B\")]:\n    ax.add_patch(plt.Rectangle((x0, -0.5), 1.4, 0.6, color=\"#cfe0f7\"))\n    ax.text(x0 + 0.7, -0.25, name, ha=\"center\", fontsize=12)\ntrail, = ax.plot([], [], lw=2.5, color=\"#1f6fd6\", label=\"trail\")\nfish,  = ax.plot([], [], \"o\", ms=12, color=\"#f28c28\", label=\"fish\")\nax.set(xlim=(0, 9), ylim=(-0.6, 3), aspect=___①, title=\"Fish sorting line\")\nax.legend(loc=\"upper right\", fontsize=8)\n\ndef update(i):\n    trail.set_data(px[:i+1], py[:i+1])                # from the start up to i\n    fish.set_data(___②, [py[i]])                 # pass even one item as a list\n    return trail, fish\n\nani = FuncAnimation(fig, update, frames=___③, interval=33, blit=True)\nprint(\"frames =\", len(px), f\"| fish at frame 60 = ({px[60]:.2f}, {py[60]:.2f}) m | end = ({px[-1]:.1f}, {py[-1]:.1f}) m\")\n\nplt.close()            # close it so Colab doesn't show one extra stopped figure\nHTML(ani.to_jshtml())  # show it as an animation with a play button", "answers": ["\"equal\"", "[px[i]]", "len(px)"], "output": "frames = 120 | fish at frame 60 = (5.04, 2.00) m | end = (7.5, 0.0) m", "img": "assets/img/trail.gif", "data": {}}, {"id": "multi", "src": "07/10", "case": "fish", "host": "x1", "pose": "3d/x1_explain", "motion": "X1A", "cmd": "label = ax.text(…, transform=ax.transAxes) · init_func=init", "title": "役者が複数：重さのグラフと等級の文字を一緒に", "hello": "(sparkle) Nice to meet you. My name is still a secret, but today I'll explain things too. The spot in front of the scale is my place.", "desc": "The sorting yard scale weighs 40 fish one after another. At 1.2 kg or more it's grade L, at 0.7 kg or more grade M, and lighter than that grade S. In a single update, I change both the weight line and the text reading 'fish number, kg, grade' together. The text is made with ax.text and given transform=ax.transAxes, so it's fixed at a spot where (0,0) is the bottom-left corner of the graph area and (1,1) is the top-right corner. When blit=True, you must return every changed actor. If you miss even one, that actor freezes on screen.", "points": ["A single update changes both the line and the text", "With blit=True, return ALL changed actors", "Clear the starting screen with init_func"], "words": [["transAxes", "This is a position reference where the graph area runs from (0,0) to (1,1). It's always in the same place, regardless of the data values."], ["init_func", "A 'setup' function called once before the first frame."], ["Grade", "A size category, S·M·L, based on weight."]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(3)\nw = rng.normal(0.9, 0.35, 40).clip(0.2, 1.8).round(2)   # 魚40匹の重さ (kg, 練習用に作った値)\ndef grade(kg):\n    return \"L\" if kg >= 1.2 else (\"M\" if kg >= 0.7 else \"S\")\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.axhline(1.2, color=\"#c93030\", ls=\"--\", lw=1); ax.axhline(0.7, color=\"#d98e22\", ls=\"--\", lw=1)\nline, = ax.plot([], [], \"o-\", ms=4, color=\"#1f6fd6\")\nlabel = ax.text(0.02, 0.88, \"\", transform=ax.transAxes, fontsize=12, color=\"#c93030\")\nax.set(xlim=(0, 40), ylim=(0, 2), xlabel=\"fish #\", ylabel=\"weight (kg)\", title=\"Fish grading scale\")\n\ndef init():\n    label.set_text(\"\")\n    return line, label\n\ndef update(i):\n    line.set_data(np.arange(i+1), w[:i+1])\n    label.set_text(f\"fish {i}: {w[i]} kg -> grade {grade(w[i])}\")\n    return line, label                               # 変わった俳優を全部返す\n\nani = FuncAnimation(fig, update, frames=40, init_func=init, interval=150, blit=True)\ng = [grade(k) for k in w]\nprint(\"S:\", g.count(\"S\"), \"| M:\", g.count(\"M\"), \"| L:\", g.count(\"L\"), \"| heaviest:\", w.max(), \"kg\")\n\nplt.close()            # Colabで止まった図がもう一枚出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["グラフ枠の基準の位置 (axの何?)", "変わった2番目の俳優 (文字)", "準備関数の名前"], "lab": "multi", "export": ["w"], "mission": "「return から label を外す」をオンにしてみてください。文字が凍りつきますか？ オフに戻すと動くか、モアが確かめます。", "talk": [["x1", "x1_smile", "線と文字、俳優が2人です。どちらも出席名簿(return)に入っていないと舞台に上がれません。"], ["asst", "asst_shock", "あ、labelをreturnから外したら等級の文字がそのままです！"], ["x1", "x1_joy", "(きらり) そのとおりです。名簿にないと描き直してもらえないんです。"]], "prompt_html": "HTMLファイル1つで「魚の等級はかり」ダッシュボードを作ってください。\n- 白い背景、折れ線グラフ(横は魚番号0〜40、縦は重さ0〜2 kg)。1.2 kg(赤)と0.7 kg(オレンジ)に点線の基準線\n- 魚40匹の重さは平均0.9、ばらつき0.35くらいで作り(0.2〜1.8 kg)、場面ごとに1匹ずつ点と線が増えるように\n- グラフの左上に「魚12: 1.31 kg → L等級」のような文字、右側にS・M・Lの匹数の棒グラフ\n- チェックボックス「文字の更新を止める(returnから外す)」をオンにすると、グラフは動くのに文字だけが固まるようにして、blitのミスを見せてください\n- 外部ライブラリなし、日本語のコメント", "prompt_py": "Colab用のmatplotlibアニメーションコードを書いてください。\n- rng = np.random.default_rng(3) で魚40匹の重さを normal(0.9, 0.35) で作り、0.2〜1.8 に切り、小数第2位まで\n- 等級: 1.2以上はL、0.7以上はM、それ以外はS。2つの基準線はaxhlineの点線\n- 線(line)と文字(label = ax.text(..., transform=ax.transAxes))を一度だけ作り、init関数とupdate関数の両方で直したうえで return line, label\n- FuncAnimation(..., frames=40, init_func=init, interval=150, blit=True)。S・M・Lの匹数をprint\n- 最後の2行は plt.close()、HTML(ani.to_jshtml())。グラフの文字は英語", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "updateのreturnにlineとlabelが両方ありますか？"], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(3)\nw = rng.normal(0.9, 0.35, 40).clip(0.2, 1.8).round(2)   # 魚40匹の重さ (kg, 練習用に作った値)\ndef grade(kg):\n    return \"L\" if kg >= 1.2 else (\"M\" if kg >= 0.7 else \"S\")\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.axhline(1.2, color=\"#c93030\", ls=\"--\", lw=1); ax.axhline(0.7, color=\"#d98e22\", ls=\"--\", lw=1)\nline, = ax.plot([], [], \"o-\", ms=4, color=\"#1f6fd6\")\nlabel = ax.text(0.02, 0.88, \"\", transform=___①, fontsize=12, color=\"#c93030\")\nax.set(xlim=(0, 40), ylim=(0, 2), xlabel=\"fish #\", ylabel=\"weight (kg)\", title=\"Fish grading scale\")\n\ndef init():\n    label.set_text(\"\")\n    return line, label\n\ndef update(i):\n    line.set_data(np.arange(i+1), w[:i+1])\n    label.set_text(f\"fish {i}: {w[i]} kg -> grade {grade(w[i])}\")\n    return line, ___②                               # 変わった俳優を全部返す\n\nani = FuncAnimation(fig, update, frames=40, init_func=___③, interval=150, blit=True)\ng = [grade(k) for k in w]\nprint(\"S:\", g.count(\"S\"), \"| M:\", g.count(\"M\"), \"| L:\", g.count(\"L\"), \"| heaviest:\", w.max(), \"kg\")\n\nplt.close()            # Colabで止まった図がもう一枚出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "answers": ["ax.transAxes", "label", "init"], "output": "S: 9 | M: 23 | L: 8 | heaviest: 1.8 kg", "img": "assets/img/multi.gif", "data": {"w": [1.61, 0.2, 1.05, 0.7, 0.74, 0.82, 0.2, 0.82, 0.6, 1.8, 0.98, 0.78, 0.8, 0.67, 0.53, 0.76, 1.07, 0.82, 1.24, 0.83, 0.91, 1.44, 1.09, 0.72, 0.84, 1.09, 1.58, 0.81, 0.81, 1.25, 0.59, 0.8, 1.21, 1.1, 0.93, 1.13, 0.2, 1.26, 0.56, 0.32]}}, {"id": "field", "src": "08/10", "case": "cement", "host": "x2", "pose": "3d/x2_explain", "motion": "X2A", "cmd": "im = ax.imshow(…, vmin=150, vmax=350) · im.set_data(…)", "title": "色の地図を丸ごと動かす：かまの表面の熱画像", "hello": "(…) メガネがきらっと光っているのが私です。サーモカメラでキルン（窯）の表面を見てみますね。", "desc": "キルン（窯）はゆっくり回ります。サーモカメラで表面を撮ると、熱い所は赤、あまり熱くない所は青に見えます。線の代わりに色の地図（imshow）を1つ俳優にして、場面ごとに im.set_data で数字の表だけを変えます。vmin=150、vmax=350 で色の範囲を決めておくと、「赤 = 350 ℃寄り」が場面ごとに同じになります。範囲を決めないと、その場面で一番高い値が毎回一番濃い赤になるので、温度が下がっても色が変わらず、勘違いしやすいです。", "points": ["imshowを1回、set_dataで数字の表だけ差し替え", "窯が回ると熱い帯が横に流れる", "vmin・vmax固定 = 場面同士で色を比べられる"], "words": [["サーモグラフィー", "温度を色で見せる写真のことです。"], ["imshow", "数字の表（2次元配列）を色のマスとして描く命令です。"], ["vmin·vmax", "一番青い色と一番赤い色に当たる数字です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nu = np.linspace(0, 2*np.pi, 100)\nX, Y = np.meshgrid(u, u)                              # 横: 窯の長さ方向、縦: 周り方向\ndef shell(i):                                         # 表面温度 (C, 練習用の形)\n    return 250 + 100*np.sin(X - 0.1*i)*np.cos(Y)\n\nfig, ax = plt.subplots(figsize=(4.6, 4))\nim = ax.imshow(shell(0), origin=\"lower\", cmap=\"coolwarm\", vmin=150, vmax=350,\n               extent=(0, 60, 0, 360))\nfig.colorbar(im, ax=ax, shrink=.8, label=\"C\")\nax.set(xlabel=\"kiln length (m)\", ylabel=\"around the shell (deg)\", title=\"Kiln shell thermal camera\")\nax.set_aspect(\"auto\")\n\ndef update(i):\n    im.set_data(shell(i))                            # 数字の表だけを変える\n    return im,\n\nani = FuncAnimation(fig, update, frames=63, interval=40, blit=True)\nprint(\"grid:\", X.shape, \"| frame 0 min/max:\", round(shell(0).min()), round(shell(0).max()), \"C\")\n\nplt.close()            # Colabで止まった図がもう一枚出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["一番青い色に当たる温度", "一番赤い色に当たる温度", "色の地図の数字の表を変える命令"], "lab": "field", "gif_dpi": 32, "mission": "「色の範囲を固定」をオフにし、熱の強さを0.3に下げてみてください。温度は下がったのに色は濃いままですよね？ 初ハエがその理由を尋ねます。", "talk": [["x2", "x2_think", "(…) 火力を下げたのに色が同じなら、範囲の固定をオフにしたままですね。"], ["fly", "fly_magnify", "温度が100度も下がったのに赤のまま？それ、勘違いしやすいやつですね。"], ["robo", "robo_smile", "ピピッ。色の目盛り150〜350 ℃の固定、完了です。"]], "prompt_html": "HTMLファイル1つで「セメント窯のサーモグラフィー」画面を作ってください。\n- 白い背景、正方形のcanvasに60×60マスの色の地図。値 = 250 + 火力の強さ×100×sin(x − 速さ·場面)×cos(y)  (xとyは0〜2π)\n- 色は青（低い）–灰色–赤（高い）。右側に色の帯と数字の目盛り\n- スライダー: 速さ(0.03〜0.3)、火力の強さ(0.2〜1)。チェックボックス「色の範囲を固定（150〜350 ℃）」をオフにすると、その場面の最低・最高の値で色の範囲を取り直してください\n- 今の最低・最高温度を文字で。[再生/停止]。外部ライブラリなし、日本語のコメント", "prompt_py": "Colab用のmatplotlibアニメーションコードを書いてください。\n- meshgridで100×100の格子を作り、表面温度 shell(i) = 250 + 100*sin(X - 0.1*i)*cos(Y)\n- imshow(cmap='coolwarm', vmin=150, vmax=350, origin='lower', extent=(0, 60, 0, 360)) を1回だけ、カラーバーのラベルは 'C'\n- update(i) では im.set_data(shell(i)) だけをして return im,\n- frames=63, interval=40, blit=True。最初の場面の最低・最高温度をprint\n- 最後の2行は plt.close()、HTML(ani.to_jshtml())。グラフの文字は英語", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "imshowにvmin・vmaxを入れていますか？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nu = np.linspace(0, 2*np.pi, 100)\nX, Y = np.meshgrid(u, u)                              # 横: 窯の長さ方向、縦: 周り方向\ndef shell(i):                                         # 表面温度 (C, 練習用の形)\n    return 250 + 100*np.sin(X - 0.1*i)*np.cos(Y)\n\nfig, ax = plt.subplots(figsize=(4.6, 4))\nim = ax.imshow(shell(0), origin=\"lower\", cmap=\"coolwarm\", vmin=___①, vmax=___②,\n               extent=(0, 60, 0, 360))\nfig.colorbar(im, ax=ax, shrink=.8, label=\"C\")\nax.set(xlabel=\"kiln length (m)\", ylabel=\"around the shell (deg)\", title=\"Kiln shell thermal camera\")\nax.set_aspect(\"auto\")\n\ndef update(i):\n    im.___③(shell(i))                            # 数字の表だけを変える\n    return im,\n\nani = FuncAnimation(fig, update, frames=63, interval=40, blit=True)\nprint(\"grid:\", X.shape, \"| frame 0 min/max:\", round(shell(0).min()), round(shell(0).max()), \"C\")\n\nplt.close()            # Colabで止まった図がもう一枚出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "answers": ["150", "350", "set_data"], "output": "grid: (100, 100) | frame 0 min/max: 150 350 C", "img": "assets/img/field.gif", "data": {}}, {"id": "save", "src": "09/10", "case": "mfg", "host": "x3", "pose": "3d/x3_explain", "motion": "X3A", "cmd": "ani.save('report.gif', writer=PillowWriter(fps=30))", "title": "GIF・MP4 で保存して、生産日報に貼る", "hello": "(チリン) 黄色いベルが私です。動くグラフをファイルに保存して、報告書に貼ってみますね。", "desc": "交代勤務8時間の時間ごとの生産数を棒で満たしていき、それをGIFファイルに保存します。GIFはメッセージアプリや報告書にすぐ貼れます。GIFはPillow、MP4動画はFFmpegというソフトで作ります（Colabには両方入っています）。ファイル内の再生速度はintervalではなく、保存するときのfpsで決まります。120場面 ÷ 30 fps = 4秒です。", "points": ["GIF = Pillow, MP4 = FFmpeg", "ファイル内の速さは保存fpsが決める（120 ÷ 30 = 4秒）", "plt.show()より先に保存"], "words": [["GIF", "動く図のファイル。音はなく、どこにでも貼りやすいです。"], ["MP4", "動画ファイル。GIFよりずっと小さいです。"], ["生産日報", "1日の生産量を書く報告書です。"]], "code": "import os\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib import animation\nfrom matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter\n\nhours = np.arange(1, 9)                               # 1〜8時間目\nactual = np.array([95, 118, 125, 110, 80, 122, 128, 119])   # 時間あたりの生産量 (練習用の数字)\nfig, ax = plt.subplots(figsize=(5, 2.8))\nbars = ax.bar(hours, np.zeros(8), color=\"#7a3fd6\")\nax.axhline(120, color=\"#c93030\", ls=\"--\", lw=1, label=\"plan 120 / h\")\nax.set(ylim=(0, 150), xlabel=\"hour\", ylabel=\"units\", title=\"Shift production report\")\nax.legend(loc=\"upper left\", fontsize=8)\n\ndef update(frame):                                    # 15場面ごとに1時間ずつ満たされる\n    for k, b in enumerate(bars):\n        b.set_height(actual[k]*np.clip((frame - k*15)/15, 0, 1))\n    return bars\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=False)\n\nani.save(\"report.gif\", writer=PillowWriter(fps=30), dpi=60)          # GIF保存\nprint(\"report.gif:\", round(os.path.getsize(\"report.gif\")/1024), \"KB\")\nif animation.writers.is_available(\"ffmpeg\"):                             # MP4保存\n    ani.save(\"report.mp4\", writer=FFMpegWriter(fps=30), dpi=60)\n    print(\"report.mp4:\", round(os.path.getsize(\"report.mp4\")/1024), \"KB\")\nprint(\"duration =\", 120/30, \"s | total =\", actual.sum(), \"units | plan =\", 120*8)\nplt.close()\n# Colabの左のフォルダアイコン（ファイルの窓）からreport.gifをダウンロードします", "blanks": ["GIFを作る保存ツールの名前（一番上のimportにあります）", "保存fps（4秒の長さにするには120 ÷ ? = 4）"], "lab": "save", "mission": "保存 fps を15に変えてみてください。interval はそのままでも、ファイルの長さが何秒になるかを球算ボットが計算します。", "talk": [["x3", "x3_proud", "(チリン) 保存が先で、画面で見るのは後です。ファイル名はreport.gifです。"], ["robo", "robo_calc", "ピピッ。120 ÷ 30 = 4秒。120 ÷ 15 = 8秒。合計897個、計画960個。"], ["moa", "moa_ok", "GIFはグループチャットにすぐ上げられるので便利です。"]], "prompt_html": "HTMLファイル1つで「交代生産日報プレビュー」画面を作ってください。\n- 白い背景、棒グラフ2つを横に並べる: 左は「画面の再生（interval）」、右は「保存ファイル（fps）」\n- 8時間の生産量 [95, 118, 125, 110, 80, 122, 128, 119] が120場面のあいだ、15場面ごとに1時間ずつ満たされていき、120に赤い点線（計画）\n- スライダー: frames(60〜240)、interval(10〜200 ms)、保存fps(5〜60)。2つの枠が別々の速さで動くようにし、「ファイルの長さ = frames ÷ fps 秒」「画面の1周 = frames × interval ÷ 1000 秒」を文字で示してください\n- 外部ライブラリなし、日本語のコメント", "prompt_py": "Colab用のmatplotlibコードを書いてください。\n- 8時間の生産量 [95, 118, 125, 110, 80, 122, 128, 119] の棒が120場面のあいだ、15場面ごとに1時間ずつ満たされるアニメーション。計画120は赤い点線\n- 棒はax.barで一度だけ作り、updateではset_heightだけ\n- ani.save('report.gif', writer=PillowWriter(fps=30), dpi=60) で保存し、ファイルサイズ(KB)をprint。FFmpegがあればreport.mp4も\n- 動画の長さ(120/30)、総生産量、計画量(960)をprint。グラフの文字は英語\n- 最後に「左のファイルの窓からダウンロード」という案内のコメント", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "ani.saveをplt.showやHTML(…)より先にしていますか？"], "export": [], "skel": "import os\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib import animation\nfrom matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter\n\nhours = np.arange(1, 9)                               # 1〜8時間目\nactual = np.array([95, 118, 125, 110, 80, 122, 128, 119])   # 時間あたりの生産量 (練習用の数字)\nfig, ax = plt.subplots(figsize=(5, 2.8))\nbars = ax.bar(hours, np.zeros(8), color=\"#7a3fd6\")\nax.axhline(120, color=\"#c93030\", ls=\"--\", lw=1, label=\"plan 120 / h\")\nax.set(ylim=(0, 150), xlabel=\"hour\", ylabel=\"units\", title=\"Shift production report\")\nax.legend(loc=\"upper left\", fontsize=8)\n\ndef update(frame):                                    # 15場面ごとに1時間ずつ満たされる\n    for k, b in enumerate(bars):\n        b.set_height(actual[k]*np.clip((frame - k*15)/15, 0, 1))\n    return bars\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=False)\n\nani.save(\"report.gif\", writer=___①(fps=___②), dpi=60)          # GIF保存\nprint(\"report.gif:\", round(os.path.getsize(\"report.gif\")/1024), \"KB\")\nif animation.writers.is_available(\"ffmpeg\"):                             # MP4保存\n    ani.save(\"report.mp4\", writer=FFMpegWriter(fps=30), dpi=60)\n    print(\"report.mp4:\", round(os.path.getsize(\"report.mp4\")/1024), \"KB\")\nprint(\"duration =\", 120/30, \"s | total =\", actual.sum(), \"units | plan =\", 120*8)\nplt.close()\n# Colabの左のフォルダアイコン（ファイルの窓）からreport.gifをダウンロードします", "answers": ["PillowWriter", "30"], "output": "report.gif: 98 KB\nreport.mp4: 12 KB\nduration = 4.0 s | total = 897 units | plan = 960", "img": "assets/img/save.gif", "data": {}}, {"id": "fix", "src": "10/10", "case": "all", "host": "team", "pose": "factory/doc_P01", "motion": "S14", "cmd": "ani = … · set_data · return · set_xlim/ylim · to_jshtml()", "title": "4つの工場の画面の故障5つを、まとめて直す", "hello": "今回は全員そろいました。作業開始前の安全ミーティング（TBM）のように、故障のサインを1つずつ確認しましょう！", "desc": "① 画面が白いか止まる → aniに入れて掴んでおく。② 線がどんどん積もる → 俳優は1回作って、set_dataで直す。③ 一部しか変わらない → 変わった俳優を全部returnするかblit=False。④ 軸がふらつく → 軸の範囲を固定する。⑤ Colabで1場面しか見えない → HTML(ani.to_jshtml())で表示する（ファイルが大きくなることがあります）。下のコードは②を数字で確かめます。", "points": ["止まる → aniを掴む · 積もる → set_data", "変わらない → 全部returnかblit=False", "ふらつく → 範囲を固定 · 1場面だけ → to_jshtml"], "words": [["TBM", "Tool Box Meeting。作業開始前に短く危険を確認する工場のミーティングです。"], ["症状", "目に見える故障の様子です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nt = np.linspace(0, 6, 300)\n\n# ② 誤り：場面ごとに ax.plot → 線が積み重なる\nfig, ax = plt.subplots()\nfor i in range(30):\n    ax.plot(t, np.sin(t - 0.1*i), color=\"#c93030\", alpha=.3)\nprint(\"bad  : lines in ax =\", len(ax.lines))\nplt.close(fig)\n\n# 直した版：役者は一つ + set_data + 範囲固定 + return + ani に保持\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\nax.set_xlim(0, 6); ax.set_ylim(-1.2, 1.2)                     # ④ 範囲を固定\nax.set_title(\"Vibration sensor (fixed)\")\ndef update(i):\n    line.set_data(t, np.sin(t - 0.1*i))                      # ② 書き換える\n    return line,                                              # ③ 変わった役者を返す\nani = FuncAnimation(fig, update, frames=63, interval=33, blit=True)   # ① 捕まえる\nfor i in range(30): update(i)\nprint(\"good : lines in ax =\", len(ax.lines))\n\nplt.close()            # Colab で止まった図がもう一枚出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションとして表示します", "blanks": ["縦軸の下端（−1.2）", "線のxとyを同時に変える命令", "返す役者の名前", "つかまえておく変数の名前"], "lab": "fix", "mission": "問題を5つ一つずつ点けて症状を見て、「すべて直す」を押して5つとも青信号にしてください。", "talk": [["doc", "doc_judge", "症状 → 原因 → 処方。今日学んだことを五行でまとめるとこれです。"], ["sia", "sia_shock", "管制画面が真っ白です… 何を間違えたのでしょう？"], ["fly", "fly_point", "白い画面なら ani をつかまえていないんです。①番の処方。"], ["x1", "x1_joy", "（きらっ）軸が踊ったら④番！"], ["x2", "x2_proud", "（…）線が積もったら②番。"], ["x3", "x3_joy", "（ちりん）一場面しか見えないなら⑤番ですよ。"], ["moa", "moa_cheer", "五つとも青信号にできたら、今日の実習は完了です！"]], "prompt_html": "HTML ファイル一つで「アニメーション故障診断の練習盤」を作ってください。\n- 白い背景、左に波線グラフのアニメーション、右に信号機5つ（① 画面が止まる ② 線が積もる ③ 一部だけ更新される ④ 軸が揺れる ⑤ 一場面だけ）\n- 問題スイッチ5つ：入れるとその故障を再現する（① 絵が止まる ② 過去の線を消さずに積む ③ 線の右半分がグレーの点線のまま変わらない ④ 縦軸の範囲が場面ごとに変わる ⑤ 「静止画1枚」表示とともに止まる）— 入っている問題は信号機が赤\n- [すべて直す] ボタン。五つすべて一度ずつ入れて、今すべて切れていたら「診断完了！」メッセージ\n- 外部ライブラリなし、日本語のコメント", "prompt_py": "Colab 用の matplotlib コードを書いてください。アニメーションの間違い五つを見せる教育用です。\n- まず「間違った」例：場面ごとに ax.plot を30回呼び、線がいくつ積もるか print\n- 次に「直した」例：線一本（line,）、軸範囲固定（set_xlim 0〜6、set_ylim −1.2〜1.2）、update で line.set_data と return line,、ani 変数に格納\n- update を30回呼んでも線が1本か print\n- 各行に ①〜⑤ のどの間違いを防ぐか日本語コメント。最後の二行は plt.close()、HTML(ani.to_jshtml())", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "間違った例は30本、直した例は1本で出ますか？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nt = np.linspace(0, 6, 300)\n\n# ② 間違い：場面ごとに ax.plot → 線が積もる\nfig, ax = plt.subplots()\nfor i in range(30):\n    ax.plot(t, np.sin(t - 0.1*i), color=\"#c93030\", alpha=.3)\nprint(\"bad  : lines in ax =\", len(ax.lines))\nplt.close(fig)\n\n# 直した版：役者一人 + set_data + 範囲固定 + return + ani に格納\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\nax.set_xlim(0, 6); ax.set_ylim(___①, 1.2)                     # ④ 範囲固定\nax.set_title(\"Vibration sensor (fixed)\")\ndef update(i):\n    line.___②(t, np.sin(t - 0.1*i))                      # ② 直す\n    return ___③,                                              # ③ 変わった役者を返す\n___④ = FuncAnimation(fig, update, frames=63, interval=33, blit=True)   # ① つかまえる\nfor i in range(30): update(i)\nprint(\"good : lines in ax =\", len(ax.lines))\n\nplt.close()            # Colab で止まった図が一枚余分に出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションで見せます", "answers": ["-1.2", "set_data", "line", "ani"], "output": "bad  : lines in ax = 30\ngood : lines in ax = 1", "img": "assets/img/fix.gif", "data": {}}, {"id": "control", "src": "総合", "case": "all", "host": "team", "pose": "factory/asst_P09", "motion": "M14", "cmd": "fig, axs = plt.subplots(2, 2) · update 一つで四つの工場", "title": "総合実習：4つの工場の管制室ダッシュボード", "hello": "最後は管制室です。四つの工場の画面を一枚にまとめて、一緒に動かしてみましょう！", "desc": "今まで学んだことを集めて 2×2 のダッシュボードを作ります。120分の間、1分が一場面です（数字はすべて練習用に作った値）。左上：スマートファクトリーの振動センサー（直近30分）、右上：セメントのキルン出口温度、左下：魚のS・M・L累計匹数、右下：梱包ラインの累計生産量と計画線。振動が1.0を超えると警報の文字が赤く点灯します。update 一つで四つのマスの役者をすべて直し、軸範囲は最初に固定します。棒や文字が多いので blit=False にしておきます。", "points": ["subplots(2, 2) → 四マス、役者はマスごとに一度", "update 一つで線・棒・文字をすべて直す", "範囲固定 + blit=False で安定させる"], "words": [["管制室", "複数の工場の画面を一か所で見守る部屋です。"], ["警報 (alarm)", "決めた値を超えると点くお知らせです。"], ["累計", "最初から今までを足し合わせた値です。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(11)                       # 練習用に作った120分のデータ\nM = 120\nm = np.arange(M)\nvib = 0.5*np.sin(2*np.pi*m/12) + rng.normal(0, 0.15, M)\nvib[80:86] += 1.3                                     # 80〜85分：振動が急に大きくなる\nkiln = 1450 + 15*np.sin(2*np.pi*m/60) + rng.normal(0, 5, M)\nfish = np.array([rng.multinomial(5, [.3, .5, .2]) for _ in m]).cumsum(axis=0)   # S, M, L の累計\nprod = rng.poisson(10, M).cumsum()                    # 梱包ラインの累計生産量\nplan = 10*(m + 1)\n\nfig, axs = plt.subplots(2, 2, figsize=(9, 5.6))\n(a1, a2), (a3, a4) = axs\nv_line, = a1.plot([], [], color=\"#0b7a86\")\nalarm = a1.text(0.02, 0.85, \"\", transform=a1.transAxes, color=\"#c93030\", fontsize=11)\na1.axhline(1.0, color=\"#c93030\", ls=\"--\", lw=1)\na1.set(xlim=(0, 30), ylim=(-1.5, 2.2), title=\"Smart factory: vibration (last 30 min)\")\nk_line, = a2.plot([], [], color=\"#c2410c\")\na2.set(xlim=(0, M), ylim=(1380, 1520), title=\"Cement: kiln outlet temp (C)\")\nbars = a3.bar([\"S\", \"M\", \"L\"], [0, 0, 0], color=[\"#9cc3f5\", \"#1f6fd6\", \"#0b3d91\"])\na3.set(ylim=(0, fish[-1].max()*1.15), title=\"Fish sorting: count by grade\")\np_line, = a4.plot([], [], color=\"#7a3fd6\", label=\"actual\")\na4.plot(m, plan, \"--\", color=\"#c93030\", lw=1, label=\"plan\")\na4.set(xlim=(0, M), ylim=(0, max(prod[-1], plan[-1])*1.1), title=\"Packing line: cumulative units\")\na4.legend(loc=\"upper left\", fontsize=8)\nfig.tight_layout()\n\ndef update(i):\n    lo = max(0, i - 29)\n    v_line.set_data(m[lo:i+1] - lo, vib[lo:i+1])\n    alarm.set_text(\"ALARM: vibration > 1.0\" if vib[i] > 1.0 else \"\")\n    k_line.set_data(m[:i+1], kiln[:i+1])\n    for b, h in zip(bars, fish[i]):\n        b.set_height(h)\n    p_line.set_data(m[:i+1], prod[:i+1])\n    return [v_line, alarm, k_line, p_line, *bars]\n\nani = FuncAnimation(fig, update, frames=M, interval=80, blit=False)\nprint(\"alarm minutes:\", [int(k) for k in m[vib > 1.0]])\nprint(\"kiln min/max:\", round(kiln.min()), round(kiln.max()), \"C | fish S/M/L:\", fish[-1].tolist())\nprint(\"units:\", prod[-1], \"| plan:\", plan[-1])\n\nplt.close()            # Colab で止まった図が一枚余分に出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションで見せます", "blanks": ["場面数 = 120分を入れた変数", "棒や文字が多いときに安定する blit の値"], "lab": "control", "export": ["vib", "kiln", "fish", "prod", "plan"], "mission": "再生中に振動の警報（ALARM）が点いた瞬間に「一時停止」を押して捕まえてみてください。その時が何分かを、ハルが読み上げます。", "talk": [["asst", "asst_report", "警報は83〜85分に点きます。下の実行結果の alarm minutes と同じです。"], ["doc", "doc_magic", "四マスでも原理は同じです。舞台は一度、update は一つ。"], ["x3", "x3_joy", "（ちりん）この画面も9番のカードのように GIF で保存できますよ。"]], "prompt_html": "HTML ファイル一つで「四つの工場の管制室」ダッシュボードを作ってください。数字はすべて練習用に作ったもので、画面に「練習用データ」と書いてください。\n- 白い背景、2×2 マスの canvas、120分を1分ずつ再生（1分 = 一場面）\n  1) スマートファクトリーの振動センサー：直近30分の線、1.0 に赤い点線。80〜85分に振動が大きく跳ねる。1.0 を超えるとマスの枠が赤くなり「警報！」の文字\n  2) セメントのキルン出口温度：1450 ℃ 付近を上下する線（縦 1380〜1520）\n  3) 魚の選別：S・M・L の累計匹数の棒グラフ（1分に5匹、比率 3:5:2）\n  4) 梱包ライン：累計生産量の線と計画（毎分10個）の赤い点線\n- 上部に時刻（10:00 開始）、警報回数、計画比の % を数字カードで\n- [再生/停止]、速度選択（ゆっくり/ふつう/はやく）。外部ライブラリなし、日本語のコメント、中学生の目線で", "prompt_py": "Colab 用の matplotlib アニメーションコードを書いてください。数字は練習用に np.random.default_rng(11) で作ってください。\n- 120分、2×2 subplots：① 振動センサー（直近30分の窓、80〜85分に +1.0 の跳ね、1.0 を超えたら 'ALARM' の文字）② セメントのキルン出口温度（1450 付近）③ 魚の S・M・L 累計の棒（毎分5匹、比率 .3/.5/.2）④ 梱包ラインの累計生産量（poisson 10）と計画線（毎分10）\n- すべての線・棒・文字は一度だけ作り、update(i) 一つで set_data / set_height / set_text により直してください\n- 軸範囲は最初に固定、FuncAnimation(frames=120, interval=80, blit=False)\n- 警報が出た分、キルン温度の最低・最高、最終生産量を print。最後の二行は plt.close()、HTML(ani.to_jshtml())。グラフの文字は英語", "check": ["結果を ani = FuncAnimation(…) のように変数に入れましたか？（入れないと止まります）", "場面ごとに ax.plot で新しい線を描かず、set_… で変えていますか？", "xlim・ylim（軸の範囲）を最初に固定しましたか？", "最後の行は HTML(ani.to_jshtml()) ですか？（Colabで動かすため）", "グラフのタイトルと軸の文字は英語ですか？（日本語はColabで文字化けするため）", "四マスすべて update 一つの中で直すのですか？"], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(11)                       # 練習用に作った120分のデータ\nM = 120\nm = np.arange(M)\nvib = 0.5*np.sin(2*np.pi*m/12) + rng.normal(0, 0.15, M)\nvib[80:86] += 1.3                                     # 80〜85分：振動が急に大きくなる\nkiln = 1450 + 15*np.sin(2*np.pi*m/60) + rng.normal(0, 5, M)\nfish = np.array([rng.multinomial(5, [.3, .5, .2]) for _ in m]).cumsum(axis=0)   # S, M, L の累計\nprod = rng.poisson(10, M).cumsum()                    # 梱包ラインの累計生産量\nplan = 10*(m + 1)\n\nfig, axs = plt.subplots(2, 2, figsize=(9, 5.6))\n(a1, a2), (a3, a4) = axs\nv_line, = a1.plot([], [], color=\"#0b7a86\")\nalarm = a1.text(0.02, 0.85, \"\", transform=a1.transAxes, color=\"#c93030\", fontsize=11)\na1.axhline(1.0, color=\"#c93030\", ls=\"--\", lw=1)\na1.set(xlim=(0, 30), ylim=(-1.5, 2.2), title=\"Smart factory: vibration (last 30 min)\")\nk_line, = a2.plot([], [], color=\"#c2410c\")\na2.set(xlim=(0, M), ylim=(1380, 1520), title=\"Cement: kiln outlet temp (C)\")\nbars = a3.bar([\"S\", \"M\", \"L\"], [0, 0, 0], color=[\"#9cc3f5\", \"#1f6fd6\", \"#0b3d91\"])\na3.set(ylim=(0, fish[-1].max()*1.15), title=\"Fish sorting: count by grade\")\np_line, = a4.plot([], [], color=\"#7a3fd6\", label=\"actual\")\na4.plot(m, plan, \"--\", color=\"#c93030\", lw=1, label=\"plan\")\na4.set(xlim=(0, M), ylim=(0, max(prod[-1], plan[-1])*1.1), title=\"Packing line: cumulative units\")\na4.legend(loc=\"upper left\", fontsize=8)\nfig.tight_layout()\n\ndef update(i):\n    lo = max(0, i - 29)\n    v_line.set_data(m[lo:i+1] - lo, vib[lo:i+1])\n    alarm.set_text(\"ALARM: vibration > 1.0\" if vib[i] > 1.0 else \"\")\n    k_line.set_data(m[:i+1], kiln[:i+1])\n    for b, h in zip(bars, fish[i]):\n        b.set_height(h)\n    p_line.set_data(m[:i+1], prod[:i+1])\n    return [v_line, alarm, k_line, p_line, *bars]\n\nani = FuncAnimation(fig, update, frames=___①, interval=80, blit=___②)\nprint(\"alarm minutes:\", [int(k) for k in m[vib > 1.0]])\nprint(\"kiln min/max:\", round(kiln.min()), round(kiln.max()), \"C | fish S/M/L:\", fish[-1].tolist())\nprint(\"units:\", prod[-1], \"| plan:\", plan[-1])\n\nplt.close()            # Colab で止まった図が一枚余分に出ないように閉じます\nHTML(ani.to_jshtml())  # 再生ボタン付きのアニメーションで見せます", "answers": ["M", "False"], "output": "alarm minutes: [83, 84, 85]\nkiln min/max: 1424 1474 C | fish S/M/L: [180, 302, 118]\nunits: 1079 | plan: 1200", "img": "assets/img/control.gif", "data": {"vib": [0.0051, 0.454, 0.6167, 0.4235, 0.3883, 0.1709, 0.0855, -0.2584, -0.321, -0.7771, -0.198, -0.2645, 0.1021, 0.2295, 0.3761, 0.5695, 0.5567, 0.2196, -0.0229, -0.1471, -0.5636, -0.7272, -0.3738, -0.3506, -0.2881, 0.1279, 0.3629, 0.321, 0.2091, 0.2555, 0.1346, -0.285, -0.5446, -0.4423, -0.3254, -0.295, 0.0817, 0.4064, 0.402, 0.378, 0.4852, 0.2871, 0.1648, -0.4427, -0.5323, -0.6257, -0.6931, -0.231, 0.0792, 0.1392, 0.6409, 0.6233, 0.5271, 0.3103, 0.1434, -0.4498, -0.3409, -0.4096, -0.6982, -0.1979, -0.0376, 0.3672, 0.3672, 0.4973, 0.4844, 0.1186, 0.0898, -0.2657, -0.3591, -0.5783, -0.2701, -0.1592, -0.0267, 0.3448, 0.622, 0.7687, 0.197, 0.3825, 0.0698, -0.2641, 0.716, 0.9886, 0.6777, 1.135, 1.4953, 1.31, 0.3876, 0.3036, 0.4696, 0.4772, 0.3035, -0.5167, -0.5193, -0.3945, -0.1961, -0.1868, -0.1119, 0.2946, 0.4305, 0.4694, 0.3228, 0.3081, 0.0462, -0.2639, -0.4663, -0.6927, -0.5059, -0.069, -0.0286, 0.034, 0.6332, 0.5795, 0.7492, 0.2594, -0.0692, -0.4671, -0.2344, -0.1146, -0.5562, -0.3471], "kiln": [1452.9809, 1447.4162, 1451.7659, 1452.8861, 1457.0608, 1462.9741, 1458.9271, 1464.6315, 1459.0477, 1463.7742, 1452.2993, 1456.4534, 1468.2454, 1461.7215, 1467.8174, 1467.7117, 1471.5292, 1468.7315, 1469.3508, 1463.1448, 1459.499, 1458.4775, 1458.707, 1454.3878, 1456.0796, 1457.0372, 1457.3591, 1452.9408, 1443.5003, 1451.2065, 1451.1267, 1453.8545, 1449.7706, 1442.1469, 1440.2801, 1452.553, 1444.9664, 1449.1202, 1449.5001, 1433.7743, 1438.936, 1438.5877, 1438.5322, 1438.0373, 1436.0924, 1435.8706, 1427.5697, 1434.5008, 1431.9961, 1436.9273, 1434.6719, 1440.9573, 1442.9482, 1441.5065, 1442.7641, 1442.9647, 1441.66, 1444.5422, 1444.4031, 1450.372, 1450.0706, 1454.4744, 1446.4754, 1459.0741, 1452.2876, 1453.8286, 1457.8296, 1457.22, 1462.6028, 1459.2644, 1457.643, 1459.4742, 1470.8258, 1464.8935, 1459.0802, 1465.0419, 1457.1381, 1473.62, 1456.6435, 1466.0969, 1465.7085, 1454.8852, 1462.6486, 1465.0228, 1461.1547, 1458.8051, 1460.8465, 1455.4398, 1454.8008, 1450.9344, 1453.159, 1443.7252, 1450.8401, 1442.8382, 1438.4457, 1444.3262, 1449.648, 1444.7714, 1436.2746, 1441.355, 1434.7386, 1435.6767, 1436.1818, 1423.7417, 1436.0402, 1429.852, 1431.5952, 1427.9558, 1428.1514, 1431.5805, 1441.1376, 1446.195, 1438.7268, 1445.422, 1439.8633, 1432.9401, 1444.6485, 1447.593, 1444.7382, 1449.9432], "fish": [[0, 4, 1], [3, 5, 2], [4, 7, 4], [7, 9, 4], [9, 11, 5], [9, 14, 7], [9, 17, 9], [11, 18, 11], [12, 22, 11], [15, 23, 12], [18, 24, 13], [20, 26, 14], [21, 29, 15], [23, 32, 15], [25, 34, 16], [26, 35, 19], [26, 39, 20], [26, 41, 23], [27, 44, 24], [28, 47, 25], [29, 51, 25], [29, 55, 26], [31, 57, 27], [34, 58, 28], [37, 59, 29], [38, 62, 30], [39, 65, 31], [39, 68, 33], [40, 72, 33], [41, 74, 35], [42, 77, 36], [44, 80, 36], [44, 83, 38], [46, 84, 40], [47, 86, 42], [47, 91, 42], [49, 94, 42], [49, 99, 42], [50, 102, 43], [52, 103, 45], [53, 107, 45], [55, 110, 45], [56, 113, 46], [57, 117, 46], [59, 119, 47], [61, 120, 49], [62, 123, 50], [63, 127, 50], [66, 128, 51], [69, 129, 52], [72, 131, 52], [72, 135, 53], [73, 137, 55], [74, 140, 56], [76, 143, 56], [78, 146, 56], [79, 148, 58], [81, 150, 59], [82, 152, 61], [83, 156, 61], [84, 160, 61], [86, 163, 61], [90, 164, 61], [91, 167, 62], [92, 170, 63], [92, 174, 64], [92, 178, 65], [95, 180, 65], [96, 182, 67], [99, 184, 67], [100, 186, 69], [102, 188, 70], [103, 192, 70], [105, 194, 71], [108, 195, 72], [109, 199, 72], [112, 200, 73], [114, 202, 74], [115, 205, 75], [117, 207, 76], [119, 208, 78], [122, 210, 78], [123, 211, 81], [124, 213, 83], [124, 217, 84], [125, 219, 86], [128, 221, 86], [130, 223, 87], [130, 226, 89], [132, 227, 91], [133, 230, 92], [134, 233, 93], [136, 235, 94], [137, 238, 95], [138, 240, 97], [139, 243, 98], [140, 247, 98], [143, 249, 98], [146, 250, 99], [150, 251, 99], [153, 252, 100], [155, 254, 101], [157, 256, 102], [159, 259, 102], [159, 262, 104], [160, 264, 106], [161, 266, 108], [165, 266, 109], [168, 268, 109], [168, 272, 110], [169, 276, 110], [169, 281, 110], [172, 283, 110], [174, 285, 111], [176, 286, 113], [177, 289, 114], [177, 293, 115], [178, 296, 116], [179, 299, 117], [180, 302, 118]], "prod": [14, 28, 35, 42, 45, 56, 71, 77, 88, 100, 110, 119, 127, 132, 144, 149, 159, 170, 184, 189, 205, 213, 221, 228, 238, 252, 260, 261, 269, 280, 291, 298, 308, 319, 323, 331, 343, 352, 369, 373, 380, 384, 391, 402, 408, 416, 426, 438, 440, 449, 461, 468, 479, 494, 501, 507, 515, 521, 534, 543, 554, 561, 567, 572, 582, 590, 600, 605, 614, 628, 636, 645, 657, 671, 676, 685, 693, 701, 707, 715, 729, 740, 753, 764, 772, 779, 793, 806, 813, 825, 833, 840, 853, 859, 871, 879, 888, 894, 900, 911, 922, 927, 931, 935, 940, 953, 965, 973, 977, 988, 999, 1007, 1017, 1024, 1035, 1046, 1054, 1059, 1068, 1079], "plan": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800, 810, 820, 830, 840, 850, 860, 870, 880, 890, 900, 910, 920, 930, 940, 950, 960, 970, 980, 990, 1000, 1010, 1020, 1030, 1040, 1050, 1060, 1070, 1080, 1090, 1100, 1110, 1120, 1130, 1140, 1150, 1160, 1170, 1180, 1190, 1200]}}]</script>
+<script id="meta" type="application/json">{"cases": {"sf": {"name": "スマートファクトリー", "en": "Smart factory", "c": "#0b7a86", "icon": "🤖", "desc": "コンベアとロボットが自分で働く自動化工場。センサーが休まず数字を送ります。"}, "cement": {"name": "セメント工程", "en": "Cement kiln", "c": "#c2410c", "icon": "🔥", "desc": "長さ60 m の回転キルンで原料を1,450 ℃ で焼きます。温度を見守るのが要です。"}, "fish": {"name": "魚の選別", "en": "Fish sorting", "c": "#1f6fd6", "icon": "🐟", "desc": "水産物の選別場。ベルトの上の魚の重さを量って S・M・L の等級レーンへ送ります。"}, "mfg": {"name": "スマート製造", "en": "Smart manufacturing", "c": "#7a3fd6", "icon": "📊", "desc": "生産管理のオフィス。梱包ラインの生産量と生産日報を画面やファイルにまとめます。"}}, "motion": {"D1": {"who": "doc", "title": "基本 A · 書く・歩く", "n": 8, "fw": 57, "fh": 128}, "A1": {"who": "asst", "title": "基本 A · 書く・歩く", "n": 8, "fw": 64, "fh": 128}, "F1": {"who": "fly", "title": "審判 A · 待機・開始の合図", "n": 8, "fw": 111, "fh": 128}, "R1": {"who": "robo", "title": "得点板 A · 待機・そろばん計算", "n": 8, "fw": 82, "fh": 128}, "S1": {"who": "sia", "title": "基本 A · 書く・歩く", "n": 8, "fw": 65, "fh": 128}, "M1": {"who": "moa", "title": "基本 A · 書く・歩く", "n": 8, "fw": 71, "fh": 128}, "X1A": {"who": "x1", "title": "観客 · 待機・声援", "n": 8, "fw": 79, "fh": 128}, "X2A": {"who": "x2", "title": "観客 · 待機・声援", "n": 8, "fw": 100, "fh": 128}, "X3A": {"who": "x3", "title": "観客 · 待機・声援", "n": 8, "fw": 114, "fh": 128}, "S14": {"who": "sia", "title": "観客 A · 待機・拍手", "n": 8, "fw": 65, "fh": 128}, "M14": {"who": "moa", "title": "観客 A · 待機・拍手", "n": 8, "fw": 68, "fh": 128}}}</script>
+<script>
+window.LAB_CARDS=JSON.parse(document.getElementById("data").textContent);
+window.ASSET_BASE="";
+</script>
+<script>
+/* ============ 실험대 엔진: 작은 matplotlib 흉내(캔버스) + 카드별 실험 + 재생기 ============
+   페이지가 먼저 정해 둘 것: window.LAB_CARDS(카드 목록), window.ASSET_BASE(그림 경로 앞부분), window.onLabDone(card, msg)(선택)
+   필요한 요소 id: cv, play, step, rew, fslider, fnum, ctrls, readout, (mission, mistag, mistext, misimg 는 없어도 됨) */
+(function(){
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+var TAU=Math.PI*2, BASE=window.ASSET_BASE||"";
+var CV=$("cv"), G=CV.getContext("2d"), W=800, H=380;
+function sizeCanvas(ratio){
+  var w=Math.max(300,CV.parentNode.clientWidth-20), dpr=Math.min(2,window.devicePixelRatio||1);
+  W=w; H=Math.round(w*ratio); if(W<560) H=Math.round(w*Math.min(ratio*1.4,1.1));
+  CV.width=Math.round(W*dpr); CV.height=Math.round(H*dpr); CV.style.height=H+"px"; G.setTransform(dpr,0,0,dpr,0,0);
+}
+var FONT='"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif', MONO='"Nanum Gothic Coding",Consolas,monospace';
+function niceStep(r,n){ var raw=r/(n||5),p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p; return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p; }
+function fmtT(v,st){ var d=st>=1?0:Math.min(3,Math.ceil(-Math.log10(st))); return (Math.abs(v)<1e-12?0:v).toFixed(d).replace("-","−"); }
+function autoTicks(a,b,n){ var st=niceStep(b-a,n||5),t=[],v=Math.ceil(a/st-1e-9)*st; for(;v<=b+1e-9;v+=st) t.push([+v.toFixed(10),fmtT(v,st)]); return t; }
+var PI_TICKS=[[0,"0"],[Math.PI/2,"π/2"],[Math.PI,"π"],[1.5*Math.PI,"3π/2"],[TAU,"2π"]];
+function Ax(x,y,w,h,o){ this.x=x; this.y=y; this.w=w; this.h=h; this.o=o||{}; this.xl=this.o.xlim||[0,1]; this.yl=this.o.ylim||[0,1]; }
+Ax.prototype.sx=function(v){ return this.x+(v-this.xl[0])/(this.xl[1]-this.xl[0])*this.w; };
+Ax.prototype.sy=function(v){ return this.y+this.h-(v-this.yl[0])/(this.yl[1]-this.yl[0])*this.h; };
+Ax.prototype.frame=function(){
+  var o=this.o,g=G,self=this;
+  if(!o.nofill){ g.fillStyle=o.bg||"#fff"; g.fillRect(this.x,this.y,this.w,this.h); }
+  g.font="11px "+FONT; g.fillStyle="#333"; g.strokeStyle="#333"; g.lineWidth=1;
+  var xt=o.xticks||autoTicks(this.xl[0],this.xl[1],o.nx||5), yt=o.yticks||autoTicks(this.yl[0],this.yl[1],o.ny||4);
+  if(!o.noticks){
+    g.textAlign="center"; g.textBaseline="top";
+    xt.forEach(function(t){ var X=self.sx(t[0]); if(X<self.x-1||X>self.x+self.w+1) return; g.beginPath(); g.moveTo(X,self.y+self.h); g.lineTo(X,self.y+self.h+4); g.stroke(); g.fillText(t[1],X,self.y+self.h+6); });
+    if(!o.noy){ g.textAlign="right"; g.textBaseline="middle";
+      yt.forEach(function(t){ var Y=self.sy(t[0]); if(Y<self.y-1||Y>self.y+self.h+1) return; g.beginPath(); g.moveTo(self.x,Y); g.lineTo(self.x-4,Y); g.stroke(); g.fillText(t[1],self.x-6,Y); }); }
+  }
+  if(o.zero){ g.save(); g.setLineDash([4,4]); g.strokeStyle="#9aa5b1"; var Z=this.sy(0); g.beginPath(); g.moveTo(this.x,Z); g.lineTo(this.x+this.w,Z); g.stroke(); g.restore(); }
+  g.strokeStyle=o.edge||"#222"; g.lineWidth=o.edgew||1.1; g.strokeRect(this.x+.5,this.y+.5,this.w,this.h);
+  if(o.title){ g.font="600 12.5px "+FONT; g.fillStyle="#1C2620"; g.textAlign="center"; g.textBaseline="bottom"; g.fillText(o.title,this.x+this.w/2,this.y-6); }
+  if(o.xlabel){ g.font="12px "+FONT; g.fillStyle="#333"; g.textAlign="center"; g.textBaseline="top"; g.fillText(o.xlabel,this.x+this.w/2,this.y+this.h+21); }
+  if(o.ylabel){ g.save(); g.translate(this.x-44,this.y+this.h/2); g.rotate(-Math.PI/2); g.font="12px "+FONT; g.fillStyle="#333"; g.textAlign="center"; g.textBaseline="middle"; g.fillText(o.ylabel,0,0); g.restore(); }
+};
+Ax.prototype.clip=function(fn){ G.save(); G.beginPath(); G.rect(this.x,this.y,this.w,this.h); G.clip(); fn.call(this); G.restore(); };
+Ax.prototype.line=function(xs,ys,st){
+  st=st||{}; var self=this;
+  this.clip(function(){
+    G.strokeStyle=st.c||"#0b7a86"; G.lineWidth=st.lw||2; G.globalAlpha=st.a==null?1:st.a; G.setLineDash(st.dash||[]); G.lineJoin="round";
+    G.beginPath(); var pen=false;
+    for(var i=0;i<xs.length;i++){ var v=ys[i]; if(v==null||isNaN(v)){ pen=false; continue; } var X=self.sx(xs[i]),Y=self.sy(v); if(pen) G.lineTo(X,Y); else { G.moveTo(X,Y); pen=true; } }
+    G.stroke(); G.globalAlpha=1; G.setLineDash([]);
+  });
+};
+Ax.prototype.dots=function(xs,ys,st){ st=st||{}; var self=this; this.clip(function(){ G.fillStyle=st.c||"#c93030"; for(var i=0;i<xs.length;i++){ if(ys[i]==null) continue; G.beginPath(); G.arc(self.sx(xs[i]),self.sy(ys[i]),st.r||5,0,TAU); G.fill(); } }); };
+Ax.prototype.rect=function(x0,y0,x1,y1,c){ G.fillStyle=c; var X=this.sx(x0),Y=this.sy(y1); G.fillRect(X,Y,this.sx(x1)-X,this.sy(y0)-Y); };
+Ax.prototype.text=function(fx,fy,s,st){ st=st||{}; G.font=(st.w||"")+" "+(st.size||13)+"px "+(st.mono?MONO:FONT); G.fillStyle=st.c||"#1C2620"; G.textAlign=st.align||"left"; G.textBaseline=st.base||"top"; var X=this.x+fx*this.w,Y=this.y+(1-fy)*this.h; String(s).split("\n").forEach(function(l,i){ G.fillText(l,X,Y+i*(st.lh||(st.size||13)*1.35)); }); };
+Ax.prototype.hline=function(y,st){ st=st||{}; this.line([this.xl[0],this.xl[1]],[y,y],{c:st.c||"#c93030",lw:st.lw||1.2,dash:st.dash||[6,4]}); };
+var CW=[[59,76,192],[98,130,234],[141,176,254],[184,208,249],[221,221,221],[245,196,173],[244,154,123],[222,96,77],[180,4,38]];
+function coolwarm(t){ t=Math.max(0,Math.min(1,t)); var p=t*(CW.length-1),i=Math.min(CW.length-2,Math.floor(p)),f=p-i,a=CW[i],b=CW[i+1]; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+var OFF=document.createElement("canvas"), OG=OFF.getContext("2d");
+Ax.prototype.image=function(n,fn,vmin,vmax){
+  OFF.width=n; OFF.height=n; var im=OG.createImageData(n,n);
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){ var v=fn(c/(n-1),r/(n-1)),col=coolwarm((v-vmin)/(vmax-vmin)),k=((n-1-r)*n+c)*4; im.data[k]=col[0]; im.data[k+1]=col[1]; im.data[k+2]=col[2]; im.data[k+3]=255; }
+  OG.putImageData(im,0,0); G.imageSmoothingEnabled=true; G.drawImage(OFF,this.x,this.y,this.w,this.h);
+};
+function tag(x,y,s,c){ G.font="700 12px "+FONT; var w=G.measureText(s).width+14; G.fillStyle=c; G.beginPath(); if(G.roundRect) G.roundRect(x,y,w,22,6); else G.rect(x,y,w,22); G.fill(); G.fillStyle="#fff"; G.textAlign="left"; G.textBaseline="middle"; G.fillText(s,x+7,y+11); return w; }
+function clear(){ G.fillStyle="#fff"; G.fillRect(0,0,W,H); }
+function lin(a,b,n,end){ var r=[],d=end===false?n:n-1; for(var i=0;i<n;i++) r.push(a+(b-a)*i/d); return r; }
+function f2(v,d){ return (+v).toFixed(d==null?2:d); }
+function R(k,v,cls){ return '<span class="k">'+k+'</span> <span class="'+(cls||"v")+'">'+v+'</span>'; }
+function sep(){ return " &nbsp;·&nbsp; "; }
+var IMGS={}; function img(src){ if(!IMGS[src]){ var im=new Image(); im.onload=function(){ if(window.LabEngine) LabEngine.render(); }; im.src=BASE+src; IMGS[src]=im; } return IMGS[src]; }
+function drawImg(src,x,y,h){ var im=img(src); if(!im.complete||!im.naturalWidth){ G.strokeStyle="#cfd6d2"; G.strokeRect(x,y,h*.8,h); return h*.8; } var w=im.naturalWidth*h/im.naturalHeight; G.drawImage(im,x,y,w,h); return w; }
+var X200=lin(0,TAU,200), KX=lin(0,60,240);
+function sinArr(xs,ph,amp){ amp=amp==null?1:amp; return xs.map(function(x){ return amp*Math.sin(x-ph); }); }
+function kiln(peak,fuel){ fuel=fuel==null?1:fuel; return KX.map(function(x){ return 200+1250*fuel*Math.exp(-Math.pow((x-peak)/10,2)); }); }
+function DATA(){ return (window.LAB_CARDS[STATE.idx]||{}).data||{}; }
+
+var LABS={};
+/* 1 · 진동 센서 + 헤어 플립북 */
+LABS.repeat={ratio:.6,
+  controls:[{k:"delta",t:"range",label:"Δ（1コマに進む量）",min:.05,max:.6,step:.01,v:+(TAU/40).toFixed(4),fmt:function(v){return f2(v,2)+" rad";}}],
+  frames:function(s){ return Math.max(2,Math.ceil(TAU/s.delta-1e-9)); }, interval:function(){ return 50; },
+  draw:function(s,f){
+    clear(); var top=H*.56, ax=new Ax(56,26,W-84,top-50,{xlim:[0,TAU],ylim:[-1.2,1.2],xticks:PI_TICKS,yticks:[[-1,"−1"],[0,"0"],[1,"1"]],zero:true,title:"Conveyor vibration sensor   y = sin(x − k·Δ)   k = "+f});
+    ax.frame(); ax.line(X200,sinArr(X200,f*s.delta),{c:"#0b7a86",lw:2.6});
+    var y0=top+18, h=H-y0-10, n=20;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText("パラパラ漫画：ハルの髪型20枚（コマ＝絵1枚）",56,y0-2);
+    var x=56; for(var j=-2;j<=2;j++){ var k=((f+j)%n+n)%n, hh=h-30; G.globalAlpha=j===0?1:.35; var w=drawImg("assets/hair/H"+(k<10?"0":"")+k+".webp",x,y0+24,hh); G.globalAlpha=1;
+      if(j===0){ G.strokeStyle="#0b7a86"; G.lineWidth=3; G.strokeRect(x-3,y0+21,w+6,hh+6); }
+      G.font=(j===0?"700 ":"")+"11px "+MONO; G.fillStyle=j===0?"#0b7a86":"#9aa5b1"; G.textAlign="center"; G.fillText("Frame "+k,x+w/2,y0+24+hh+2); x+=w+18; }
+  },
+  readout:function(s,f){ return R("frame k",f)+sep()+R("y =","sin(x − "+f+"×"+f2(s.delta,2)+")")+sep()+R("一周 =",this.frames(s)+" コマ")+sep()+R("グラフの枠",1+" 個"); },
+  check:function(s){ return s.delta>=.3; },
+  doneMsg:function(s){ return "Δ = "+f2(s.delta,2)+" のとき "+this.frames(s)+" コマで一周。大きく進めると速くなりますが、カクカクして見えます。"; }
+};
+/* 2 · 킬른 온도 무대 */
+LABS.scene={ratio:.52,
+  controls:[{k:"hl",t:"select",label:"指すもの",opts:[["none","なし"],["fig","Figure（劇場）"],["ax","Axes（舞台）"],["line","Line2D（役者）"]],v:"none"},
+            {k:"fixed",t:"toggle",label:"範囲固定（ylim 0〜1600）",v:true},
+            {k:"fuel",t:"range",label:"燃料量",min:.3,max:1.2,step:.05,v:1,fmt:function(v){return f2(v,2);}}],
+  frames:function(){ return 120; }, interval:function(){ return 40; },
+  amp:function(s,f){ return s.fuel*(0.75+0.25*Math.sin(TAU*f/120)); },
+  ylim:function(s,f){ if(s.fixed) return [0,1600]; var m=200+1250*this.amp(s,f); return [150,m*1.05]; },
+  draw:function(s,f,rt){
+    clear(); var yl=this.ylim(s,f), ax=new Ax(76,28,W-104,H-72,{xlim:[0,60],ylim:yl,ny:4,xlabel:"kiln position (m)",ylabel:"temperature (C)"});
+    ax.frame(); var y=kiln(45,this.amp(s,f)); ax.line(KX,y,{c:"#c2410c",lw:2.8});
+    if(!s.fixed) rt.sawUnfixed=rt.sawUnfixed||rt.playing;
+    if(s.hl==="fig"){ G.strokeStyle="#D98E22"; G.lineWidth=4; G.strokeRect(4,4,W-8,H-8); tag(12,8,"Figure — 劇場全体（キャンバス）","#D98E22"); }
+    if(s.hl==="ax"){ G.strokeStyle="#0b7a86"; G.lineWidth=4; G.strokeRect(ax.x-2,ax.y-2,ax.w+4,ax.h+4); tag(ax.x+8,ax.y+8,"Axes — 目盛りのある舞台","#0b7a86"); }
+    if(s.hl==="line"){ var X=ax.sx(30),Y=ax.sy(y[120]); G.strokeStyle="#c93030"; G.lineWidth=2; G.beginPath(); G.moveTo(X,Y); G.lineTo(X-60,Y-40); G.stroke(); tag(Math.max(ax.x+4,X-250),Y-62,"Line2D — 動く役者（line）","#c93030"); }
+  },
+  readout:function(s,f){ var yl=this.ylim(s,f), mx=200+1250*this.amp(s,f); return R("最高温度",Math.round(mx)+" ℃")+sep()+R("ylim =","("+Math.round(yl[0])+", "+Math.round(yl[1])+")",s.fixed?"v":"r")+sep()+R("範囲",s.fixed?"固定 — 目盛りはそのまま":"自動 — コマごとに合わせ直す",s.fixed?"v":"r"); },
+  check:function(s,f,rt){ return rt.sawUnfixed&&s.fixed; },
+  doneMsg:function(){ return "自動の範囲では目盛りがコマごとに変わり、固定すると止まりました。動くグラフは、まず範囲を決めます。"; }
+};
+/* 3 · 뜨거운 자리 update */
+LABS.update={ratio:.5,
+  controls:[{k:"mode",t:"select",label:"update の中で",opts:[["set","line.set_ydata（正しい）"],["plot","毎回 ax.plot（誤り）"]],v:"set"}],
+  frames:function(){ return 120; }, interval:function(){ return 33; },
+  reset:function(s,rt){ rt.pile=[]; },
+  onTick:function(s,f,rt){ if(s.mode==="plot"){ rt.pile=rt.pile||[]; rt.pile.push(45+6*Math.sin(TAU*f/120)); } },
+  draw:function(s,f,rt){
+    clear(); var ax=new Ax(76,24,W-104,H-66,{xlim:[0,60],ylim:[0,1600],ny:4,xlabel:"kiln position (m)",ylabel:"temperature (C)"}), pk=45+6*Math.sin(TAU*f/120);
+    ax.frame(); ax.rect(39,0,51,1600,"rgba(194,65,12,.06)");
+    if(s.mode==="plot") (rt.pile||[]).forEach(function(p){ ax.line(KX,kiln(p),{c:"#c93030",a:.14,lw:1.1}); });
+    ax.line(KX,kiln(pk),{c:"#c2410c",lw:2.8}); ax.line([pk,pk],[0,1450],{c:"#c2410c",lw:1,dash:[3,3]});
+    ax.text(.985,.97,"hot zone "+f2(pk,1)+" m",{align:"right",c:"#c2410c",w:"700",mono:true});
+  },
+  readout:function(s,f,rt){ var n=s.mode==="plot"?(rt.pile||[]).length+1:1; return R("frame",f)+sep()+R("熱い場所 = 45 + 6·sin(2π·"+f+"/120) =",f2(45+6*Math.sin(TAU*f/120),1)+" m")+sep()+R("線の数",n,n>1?"r":"v")+(n>1?' <span class="r">（どんどん積み重なります）</span>':""); },
+  check:function(s,f,rt){ return s.mode==="plot"&&(rt.pile||[]).length>=90; },
+  doneMsg:function(s,f,rt){ return "3秒で線が "+((rt.pile||[]).length+1)+"本。set_ydata で直すと、いつも1本です。"; }
+};
+/* 4 · 포장 라인 FuncAnimation */
+LABS.funcanim={ratio:.56,
+  controls:[{k:"frames",t:"range",label:"frames",min:30,max:240,step:10,v:240,fmt:function(v){return v;}},
+            {k:"interval",t:"range",label:"interval",min:10,max:200,step:1,v:33,fmt:function(v){return v+" ms";}},
+            {k:"blit",t:"toggle",label:"blit=True",v:true},
+            {k:"kill",t:"button",label:"aniを捨てる",cls:"warn"},{k:"revive",t:"button",label:"ani = FuncAnimation(…) を入れ直す"}],
+  frames:function(s){ return s.frames; }, interval:function(s){ return s.interval; },
+  onButton:function(k,s,rt){ if(k==="kill"){ rt.killed=true; rt.everKilled=true; } if(k==="revive") rt.killed=false; },
+  packed:function(f){ var n=0; for(var b=0;b<8;b++) n+=Math.floor((b*1.5+f*.05)/12); return n; },
+  draw:function(s,f,rt){
+    clear(); var top=H*.6, ax=new Ax(40,30,W-68,top-56,{xlim:[0,12],ylim:[-1,1.6],noy:true,xlabel:"line position (m)",title:"Packing line"});
+    ax.frame(); ax.rect(0,-.12,12,.12,"#777");
+    for(var b=0;b<8;b++){ var x=(b*1.5+f*.05)%12; ax.rect(x-.35,.12,x+.35,.82,"#d98e22"); G.strokeStyle="#8a5212"; G.lineWidth=1; var X=ax.sx(x-.35),Y=ax.sy(.82); G.strokeRect(X,Y,ax.sx(x+.35)-X,ax.sy(.12)-Y); }
+    ax.text(.02,.95,"packed: "+this.packed(f),{size:14,w:"700",mono:true});
+    if(rt.playing&&!rt.killed){ G.save(); G.setLineDash([5,4]); G.strokeStyle="#D98E22"; G.lineWidth=2; if(s.blit) G.strokeRect(ax.x+3,ax.y+3,ax.w-6,ax.h-6); else G.strokeRect(3,3,W-6,top-6); G.restore();
+      tag(s.blit?ax.x+ax.w-200:W-240,s.blit?ax.y+8:8,s.blit?"blit: 変わった部分だけ描き直す":"blit オフ: すべて描き直す","#D98E22"); }
+    if(rt.killed){ G.fillStyle="rgba(255,255,255,.72)"; G.fillRect(ax.x,ax.y,ax.w,ax.h); tag(ax.x+ax.w/2-120,ax.y+ax.h/2-11,"停止 — aniを誰も掴んでいません","#c93030"); }
+    var n=s.frames, y0=top+18, bw=(W-80)/n;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText("コマの帯（0 … "+(n-1)+")",52,y0);
+    for(var i=0;i<n;i++){ G.fillStyle=i===f?"#c93030":(i<f?"#e7c08c":"#E6ECEA"); G.fillRect(52+i*bw,y0+22,Math.max(1,bw-(bw>3?1:0)),26); }
+    G.font="11px "+MONO; G.fillStyle="#c93030"; G.textAlign="center"; G.fillText("frame "+f,Math.min(W-60,Math.max(80,52+f*bw)),y0+52);
+  },
+  readout:function(s,f,rt){ return R("要求 fps = 1000/"+s.interval+" =",f2(1000/s.interval,1))+sep()+R("実際の fps",rt.killed?"0":(rt.fps?f2(rt.fps,0):"—"),rt.killed?"r":"v")+sep()+R("一周",f2(s.frames*s.interval/1000,2)+" 秒")+sep()+R("ani",rt.killed?"なし（停止）":"掴まれている",rt.killed?"r":"v"); },
+  check:function(s,f,rt){ return s.interval>=100&&rt.everKilled; },
+  doneMsg:function(s){ return "interval "+s.interval+" ms → 1秒に "+f2(1000/s.interval,1)+" コマを要求。さらに ani を捨てたので止まりました。変数に必ず入れます。"; },
+  stopped:function(s,f,rt){ return rt.killed; }
+};
+/* 5 · 로봇 팔 한 바퀴 */
+LABS.loop={ratio:.56,
+  controls:[{k:"fps",t:"range",label:"fps",min:10,max:60,step:1,v:30,fmt:function(v){return v;}},
+            {k:"N",t:"range",label:"N（コマ数）",min:60,max:240,step:10,v:120,fmt:function(v){return v;}},
+            {k:"end",t:"toggle",label:"終点を含む（linspace）",v:false,cls:"bad"}],
+  frames:function(s){ return s.N; }, interval:function(s){ return 1000/s.fps; },
+  phase:function(s,f){ return s.end?TAU*f/(s.N-1):TAU*f/s.N; },
+  onTick:function(s,f,rt){ if(s.end&&f===s.N-1) rt.sawEnd=true; },
+  draw:function(s,f){
+    clear(); var top=H*.66, r=Math.min(top-74,180)/2, cx=60+r, cy=36+r, ph=this.phase(s,f);
+    G.font="600 12.5px "+FONT; G.fillStyle="#1C2620"; G.textAlign="center"; G.textBaseline="bottom"; G.fillText("Robot arm motor",cx,30);
+    G.strokeStyle="#0b4f57"; G.lineWidth=2; G.fillStyle="#E6F3F5"; G.beginPath(); G.arc(cx,cy,r,0,TAU); G.fill(); G.stroke();
+    var dx=cx+r*Math.cos(-ph), dy=cy+r*Math.sin(-ph); G.strokeStyle="#1C2620"; G.lineWidth=6; G.lineCap="round"; G.beginPath(); G.moveTo(cx,cy); G.lineTo(dx,dy); G.stroke(); G.lineCap="butt";
+    G.fillStyle="#555"; G.beginPath(); G.arc(cx,cy,8,0,TAU); G.fill(); G.fillStyle="#c93030"; G.beginPath(); G.arc(dx,dy,8,0,TAU); G.fill();
+    G.font="12px "+FONT; G.fillStyle="#333"; G.textBaseline="middle"; G.textAlign="left"; G.fillText("0° ≡ 360°",cx+r+8,cy); G.textAlign="center"; G.fillText(f2(ph*180/Math.PI,1)+"°",cx,cy+r+14);
+    var ax=new Ax(cx+r+96,36,W-(cx+r+96)-24,top-70,{xlim:[0,TAU],ylim:[-1.2,1.2],xticks:PI_TICKS,yticks:[[-1,"−1"],[0,"0"],[1,"1"]],title:"Position sensor  sin(x − phase["+f+"])"});
+    ax.frame(); ax.line(X200,sinArr(X200,ph),{c:"#0b7a86",lw:2.6});
+    var n=s.N, y0=top+8, bw=(W-80)/n;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText(n+" コマの帯",52,y0);
+    for(var i=0;i<n;i++){ var dup=s.end&&(i===0||i===n-1); G.fillStyle=i===f?"#0b7a86":(dup?"#F4B9B1":"#E6ECEA"); G.fillRect(52+i*bw,y0+20,Math.max(1,bw-1),24); }
+    if(s.end){ G.font="700 11px "+FONT; G.fillStyle="#c93030"; G.textAlign="right"; G.fillText("最後のコマ = 最初のコマと同じ絵（360° = 0°）",W-28,y0+48); }
+  },
+  readout:function(s,f){ var last=s.end?360:360*(s.N-1)/s.N; return R("動画の長さ N/fps =",f2(s.N/s.fps,2)+" 秒")+sep()+R("t = "+f+"/"+s.fps+" =",f2(f/s.fps,3)+" s")+sep()+R("最後の角度",f2(last,1)+"°",s.end?"r":"v")+sep()+R("コマの間隔",f2(1000/s.fps,1)+" ms"); },
+  check:function(s,f,rt){ return rt.sawEnd; },
+  doneMsg:function(){ return "終点を入れると、最後（360°）と最初（0°）が同じ絵で一瞬止まって見えます。arange(N)/N で終点を外します。"; }
+};
+/* 6 · 생선 길과 꼬리 */
+LABS.trail={ratio:.56,
+  controls:[{k:"tail",t:"select",label:"しっぽ",opts:[["all","最初から全部"],["20","最近20コマ"],["0","なし"]],v:"all"},
+            {k:"bin",t:"select",label:"行き先のマス",opts:[["A","Aのマス"],["B","Bのマス（コードと同じ）"],["C","Cのマス"]],v:"B"},
+            {k:"eq",t:"toggle",label:"比率を同じに（aspect='equal'）",v:true}],
+  frames:function(){ return 120; }, interval:function(){ return 33; },
+  onTick:function(s,f,rt){ if(s.tail==="20"&&!s.eq) rt.ok=true; },
+  BINS:{A:[3.2,4.6],B:[6.8,8.2],C:[8.3,9.0]},
+  path:function(s){ var stop={A:2.4,B:6,C:6}[s.bin], b=this.BINS[s.bin], end=(b[0]+b[1])/2, px=[],py=[];
+    for(var i=0;i<120;i++){ var t=i/119; if(t<0.6){ px.push(t/0.6*stop); py.push(2); } else { var u=(t-0.6)/0.4; px.push(stop+u*(end-stop)); py.push(2-u*u*2); } } return [px,py]; },
+  draw:function(s,f){
+    clear(); var ax, w=W-80, h=H-62, xr=[0,9], yr=[-.6,3];
+    if(s.eq){ var sc=Math.min(w/9,h/3.6); ax=new Ax(56+(w-sc*9)/2,24,sc*9,sc*3.6,{xlim:xr,ylim:yr,nx:9,ny:4,title:"Fish sorting line"}); }
+    else ax=new Ax(56,24,w,h,{xlim:xr,ylim:yr,nx:9,ny:4,title:"Fish sorting line"});
+    ax.frame(); ax.rect(0,1.88,{A:2.4,B:6,C:6}[s.bin],2.12,"rgba(120,120,120,.5)");
+    var BB=this.BINS; ["A","B","C"].forEach(function(k){ var b=BB[k]; ax.rect(b[0],-.5,b[1],.1,k===s.bin?"#9cc3f5":"#e3eefb"); ax.text(((b[0]+b[1])/2)/9,(-.2+.6)/3.6,k,{align:"center",base:"middle",w:"700"}); });
+    var p=this.path(s), lo=s.tail==="all"?0:(s.tail==="20"?Math.max(0,f-19):f);
+    ax.line(p[0],p[1],{c:"#1f6fd6",lw:1,dash:[4,5],a:.4});
+    if(s.tail!=="0") ax.line(p[0].slice(lo,f+1),p[1].slice(lo,f+1),{c:"#1f6fd6",lw:3});
+    ax.dots([p[0][f]],[p[1][f]],{c:"#f28c28",r:9});
+  },
+  readout:function(s,f){ var p=this.path(s); return R("frame",f)+sep()+R("fish.set_data(","["+f2(p[0][f],2)+"], ["+f2(p[1][f],2)+"])")+sep()+R("しっぽ",s.tail==="all"?(f+1)+" 点":(s.tail==="20"?Math.min(20,f+1)+" 点":"0"))+sep()+R("形",s.eq?"本来の形":"横に伸びる",s.eq?"v":"r"); },
+  check:function(s,f,rt){ return rt.ok; },
+  doneMsg:function(){ return "しっぽの長さは切り取る範囲で決まり、比率を外すとすべり台が横に伸びます。道や軌道の図では aspect='equal' が基本！"; }
+};
+/* 7 · 생선 무게 + 등급 글자 */
+LABS.multi={ratio:.5,
+  controls:[{k:"blit",t:"toggle",label:"blit=True",v:true},{k:"drop",t:"toggle",label:"return から label を外す",v:false,cls:"bad"}],
+  frames:function(){ return (DATA().w||[]).length||40; }, interval:function(){ return 180; },
+  reset:function(s,rt){ rt.shown=""; },
+  grade:function(k){ return k>=1.2?"L":(k>=.7?"M":"S"); },
+  onTick:function(s,f,rt){ if(s.blit&&s.drop) rt.froze=true; if(rt.froze&&!s.drop) rt.ok=true; },
+  draw:function(s,f,rt){
+    clear(); var w=DATA().w; if(!w) return; var self=this;
+    var ax=new Ax(64,26,W*.62,H-70,{xlim:[0,40],ylim:[0,2],nx:8,ny:4,xlabel:"fish #",ylabel:"weight (kg)",title:"Fish grading scale"});
+    ax.frame(); ax.hline(1.2,{c:"#c93030"}); ax.hline(.7,{c:"#d98e22"});
+    var xs=[],ys=[]; for(var i=0;i<=f;i++){ xs.push(i); ys.push(w[i]); } ax.line(xs,ys,{c:"#1f6fd6",lw:1.6}); ax.dots(xs,ys,{c:"#1f6fd6",r:3});
+    if(!(s.blit&&s.drop)) rt.shown="fish "+f+": "+w[f]+" kg -> grade "+this.grade(w[f]);
+    ax.text(.02,.95,rt.shown||"",{c:"#c93030",size:14,w:"700",mono:true});
+    var bx=ax.x+ax.w+34, bw=W-bx-20, cnt={S:0,M:0,L:0}; for(i=0;i<=f;i++) cnt[self.grade(w[i])]++;
+    G.fillStyle="#EEF4FD"; G.strokeStyle="#1f6fd6"; G.lineWidth=2; G.beginPath(); if(G.roundRect) G.roundRect(bx,26,bw,110,12); else G.rect(bx,26,bw,110); G.fill(); G.stroke();
+    G.fillStyle="#1C2620"; G.font="700 13px "+FONT; G.textAlign="center"; G.textBaseline="top"; G.fillText("今の秤の上（実際）",bx+bw/2,34);
+    G.fillStyle="#1f6fd6"; G.font="800 44px "+MONO; G.fillText(this.grade(w[f]),bx+bw/2,56); G.font="12px "+MONO; G.fillStyle="#56625B"; G.fillText(w[f]+" kg",bx+bw/2,108);
+    var cols={S:"#9cc3f5",M:"#1f6fd6",L:"#0b3d91"}, by=160, bh=H-by-30, mx=24;
+    ["S","M","L"].forEach(function(g,j){ var x=bx+12+j*(bw-24)/3, ww=(bw-24)/3-10, hh=bh*cnt[g]/mx; G.fillStyle=cols[g]; G.fillRect(x,by+bh-hh,ww,hh); G.fillStyle="#1C2620"; G.font="700 12px "+FONT; G.fillText(g+" "+cnt[g],x+ww/2,by+bh+4); });
+  },
+  readout:function(s,f,rt){ var frozen=s.blit&&s.drop; return R("return",frozen?"line,":"line, label")+sep()+R("文字",rt.shown||"（空の文字）",frozen?"r":"v")+(frozen?' <span class="r">— 一覧にない役者は描き直されません</span>':""); },
+  check:function(s,f,rt){ return rt.ok; },
+  doneMsg:function(){ return "label を return から外すと等級の文字が凍り、戻すと動き出しました。blit は返された役者だけを描き直します。"; }
+};
+/* 8 · 가마 겉면 열화상 */
+LABS.field={ratio:.6,
+  controls:[{k:"speed",t:"range",label:"回転の速さ（0.1 i）",min:.03,max:.3,step:.01,v:.1,fmt:function(v){return f2(v,2);}},
+            {k:"amp",t:"range",label:"熱さの強さ",min:.2,max:1,step:.05,v:1,fmt:function(v){return f2(v,2);}},
+            {k:"fixed",t:"toggle",label:"色の範囲を固定（150〜350 ℃）",v:true}],
+  frames:function(s){ return Math.round(TAU/s.speed); }, interval:function(){ return 50; },
+  draw:function(s,f){
+    clear(); var size=H-66, ax=new Ax(Math.max(80,(W-size)/2-40),28,size*1.15,size,{xlim:[0,60],ylim:[0,360],nx:6,yticks:[[0,"0"],[90,"90"],[180,"180"],[270,"270"],[360,"360"]],nofill:true,xlabel:"kiln length (m)",ylabel:"around (deg)",title:"Kiln shell thermal camera   i = "+f});
+    var sh=s.speed*f, A=s.amp, lo=250-100*A, hi=250+100*A, vmin=s.fixed?150:lo, vmax=s.fixed?350:hi;
+    ax.image(60,function(u,v){ return 250+100*A*Math.sin(u*TAU-sh)*Math.cos(v*TAU); },vmin,vmax); ax.frame();
+    var cx=ax.x+ax.w+22, ch=ax.h*.8, cy=ax.y+ax.h*.1;
+    for(var k=0;k<ch;k++){ var c=coolwarm(1-k/ch); G.fillStyle="rgb("+c.map(Math.round).join(",")+")"; G.fillRect(cx,cy+k,16,1.5); }
+    G.strokeStyle="#222"; G.lineWidth=1; G.strokeRect(cx,cy,16,ch);
+    G.font="11px "+MONO; G.fillStyle="#333"; G.textAlign="left"; G.textBaseline="middle";
+    G.fillText(Math.round(vmax)+" ℃",cx+22,cy); G.fillText(Math.round((vmin+vmax)/2)+" ℃",cx+22,cy+ch/2); G.fillText(Math.round(vmin)+" ℃",cx+22,cy+ch);
+    G.fillStyle="#1C2620"; G.font="800 15px "+FONT; G.textAlign="center"; G.fillText("回る向き →",ax.x+ax.w/2,ax.y+ax.h/2);
+  },
+  readout:function(s){ var lo=250-100*s.amp, hi=250+100*s.amp; return R("表面温度",Math.round(lo)+" ~ "+Math.round(hi)+" ℃")+sep()+R("色の目盛り",s.fixed?"150〜350 ℃（固定）":Math.round(lo)+" ~ "+Math.round(hi)+" ℃（自動）",s.fixed?"v":"r")+sep()+R("一周",this.frames(s)+" コマ"); },
+  check:function(s){ return !s.fixed&&s.amp<=.35; },
+  doneMsg:function(s){ return "熱を "+f2(s.amp,2)+" まで下げると温度差が "+Math.round(200*s.amp)+" ℃ に減りましたが、自動の目盛りがその範囲を新しく決めるので、色は同じように濃いままです。比べるには vmin・vmax を固定！"; }
+};
+/* 9 · 생산일보 저장 */
+var ACT=[95,118,125,110,80,122,128,119];
+LABS.save={ratio:.5,useTime:true,
+  controls:[{k:"frames",t:"range",label:"frames",min:60,max:240,step:10,v:120,fmt:function(v){return v;}},
+            {k:"interval",t:"range",label:"interval（画面）",min:10,max:200,step:1,v:33,fmt:function(v){return v+" ms";}},
+            {k:"fps",t:"range",label:"保存 fps（ファイル）",min:5,max:60,step:1,v:30,fmt:function(v){return v;}}],
+  frames:function(s){ return s.frames; }, interval:function(s){ return s.interval; },
+  draw:function(s,f,rt){
+    clear(); var t=rt.time||0, n=s.frames, f2_=Math.floor(t/(1000/s.fps))%n, gap=40, w=(W-60-24-gap)/2, h=H-104;
+    [[f,"画面の再生（interval "+s.interval+" ms)","#0b7a86"],[f2_,"保存ファイル（fps "+s.fps+")","#7a3fd6"]].forEach(function(p,j){
+      var ax=new Ax(60+j*(w+gap),34,w,h,{xlim:[.4,8.6],ylim:[0,150],xticks:[1,2,3,4,5,6,7,8].map(function(k){return [k,String(k)];}),ny:3,title:p[1]});
+      ax.frame(); ax.hline(120,{c:"#c93030"});
+      var fr=p[0]*120/n; for(var k=0;k<8;k++){ var hh=ACT[k]*Math.max(0,Math.min(1,(fr-k*15)/15)); ax.rect(k+1-.35,0,k+1+.35,hh,p[2]); }
+      ax.text(.97,.95,"Frame "+(p[0]+1)+"/"+n,{align:"right",c:p[2],w:"700",size:12});
+      var pb=ax.y+ax.h+28; G.fillStyle="#E6ECEA"; G.fillRect(ax.x,pb,ax.w,8); G.fillStyle=p[2]; G.fillRect(ax.x,pb,ax.w*(p[0]+1)/n,8);
+    });
+  },
+  readout:function(s){ return R("ファイルの長さ = "+s.frames+" ÷ "+s.fps+" =",f2(s.frames/s.fps,2)+" 秒")+sep()+R("画面の一周 = "+s.frames+" × "+s.interval+" ms =",f2(s.frames*s.interval/1000,2)+" 秒")+sep()+R("実際の report.gif",this.gifkb||"—"); },
+  check:function(s){ return s.fps===15; },
+  doneMsg:function(s){ return "fps 15 → ファイルは "+f2(s.frames/15,1)+" 秒。interval をどれだけ変えても、ファイル内の速さは保存 fps で決まります。"; }
+};
+/* 10 · 고장 다섯 가지 */
+LABS.fix={ratio:.5,
+  controls:[{k:"p1",t:"toggle",label:"① aniに入れない",v:false,cls:"bad"},{k:"p2",t:"toggle",label:"② 毎回 ax.plot",v:false,cls:"bad"},
+            {k:"p3",t:"toggle",label:"③ return を忘れる",v:false,cls:"bad"},{k:"p4",t:"toggle",label:"④ 範囲を固定しない",v:false,cls:"bad"},
+            {k:"p5",t:"toggle",label:"⑤ Colab で静止画",v:false,cls:"bad"},{k:"fixall",t:"button",label:"すべて直す"}],
+  frames:function(){ return 63; }, interval:function(){ return 45; },
+  onButton:function(k,s,rt,setv){ if(k==="fixall") ["p1","p2","p3","p4","p5"].forEach(function(p){ setv(p,false); }); },
+  reset:function(s,rt){ rt.pile=[]; rt.seen={}; },
+  onTick:function(s,f,rt){ rt.seen=rt.seen||{}; ["p1","p2","p3","p4","p5"].forEach(function(p){ if(s[p]) rt.seen[p]=1; }); if(s.p2&&!s.p1&&!s.p5){ rt.pile=rt.pile||[]; rt.pile.push(f); if(rt.pile.length>80) rt.pile.shift(); } if(!s.p2) rt.pile=[]; },
+  draw:function(s,f,rt){
+    clear(); var ff=(s.p1||s.p5)?0:f, amp=s.p4?(0.6+0.5*Math.sin(TAU*f/63)):1, yl=s.p4?[-amp*1.05,amp*1.05]:[-1.2,1.2];
+    var ax=new Ax(56,26,W*.58,H-66,{xlim:[0,6],ylim:yl,nx:3,ny:4,xlabel:"time",title:"Vibration sensor (control room)"}); ax.frame();
+    var xs=lin(0,6,200);
+    if(!s.p1){
+      if(s.p2) (rt.pile||[]).forEach(function(k){ ax.line(xs,sinArr(xs,0.1*k,amp),{c:"#c93030",a:.16,lw:1.2}); });
+      if(s.p3){ var half=xs.filter(function(x){return x<=3;}),rest=xs.filter(function(x){return x>=3;}); ax.line(half,sinArr(half,0.1*ff,amp),{c:"#0b7a86",lw:2.4}); ax.line(rest,sinArr(rest,0,amp),{c:"#9aa5b1",lw:1.6,dash:[6,5]}); }
+      else ax.line(xs,sinArr(xs,0.1*ff,amp),{c:"#0b7a86",lw:2.4});
+    }
+    if(s.p5) tag(ax.x+8,ax.y+8,"静止画1枚（PNG）","#7a3fd6");
+    var lx=ax.x+ax.w+30, names=["① 画面が白い・止まる","② 線が積み重なる","③ 一部しか変わらない","④ 軸が揺れる","⑤ 1コマしか見えない"];
+    G.font="700 13px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="middle"; G.fillText("故障の信号機",lx,ax.y+6);
+    names.forEach(function(nm,i){ var on=s["p"+(i+1)],y=ax.y+34+i*((ax.h-30)/5); G.fillStyle=on?"#c93030":"#2e9e5b"; G.beginPath(); G.arc(lx+8,y,8,0,TAU); G.fill(); G.fillStyle=on?"#A3271B":"#17633A"; G.font=(on?"700 ":"")+"13px "+FONT; G.fillText(nm,lx+24,y); });
+  },
+  readout:function(s,f,rt){ var on=["p1","p2","p3","p4","p5"].filter(function(p){return s[p];}).length, seen=Object.keys(rt.seen||{}).length; return R("点いた故障",on+" / 5",on?"r":"v")+sep()+R("経験した故障",seen+" / 5")+sep()+R("線の数",s.p2?(rt.pile||[]).length+1:1,s.p2?"r":"v"); },
+  check:function(s,f,rt){ return Object.keys(rt.seen||{}).length===5&&!s.p1&&!s.p2&&!s.p3&&!s.p4&&!s.p5; },
+  doneMsg:function(){ return "5つの故障をすべて体験して、5つとも青信号に！ani に入れる・set_data・すべて return・範囲固定・to_jshtml。"; }
+};
+/* 11 · 네 공장 관제실 */
+LABS.control={ratio:.68,
+  controls:[{k:"speed",t:"select",label:"速さ",opts:[["200","ゆっくり（200 ms）"],["80","ふつう（80 ms）"],["30","速く（30 ms）"]],v:"80"}],
+  frames:function(){ return (DATA().vib||[]).length||120; }, interval:function(s){ return +s.speed; },
+  clock:function(i){ return (10+Math.floor(i/60))+":"+("0"+(i%60)).slice(-2); },
+  draw:function(s,i){
+    clear(); var d=DATA(); if(!d.vib) return; var gx=60,gy=28,gw=(W-gx-30-56)/2,gh=(H-gy-38-46)/2;
+    var lo=Math.max(0,i-29), al=d.vib[i]>1, a1=new Ax(gx,gy,gw,gh,{xlim:[0,30],ylim:[-1.5,2.2],ny:4,title:"Smart factory: vibration",edge:al?"#c93030":"#222",edgew:al?3:1.1,bg:al?"#FFF4F2":"#fff"});
+    a1.frame(); a1.hline(1,{c:"#c93030"}); var xs=[],ys=[]; for(var k=lo;k<=i;k++){ xs.push(k-lo); ys.push(d.vib[k]); } a1.line(xs,ys,{c:"#0b7a86",lw:1.8});
+    if(al) a1.text(.03,.95,"ALARM: vibration > 1.0",{c:"#c93030",w:"700",size:12});
+    var a2=new Ax(gx+gw+56,gy,gw,gh,{xlim:[0,120],ylim:[1380,1520],ny:4,title:"Cement: kiln outlet temp (C)"}); a2.frame(); a2.hline(1450,{c:"#9aa5b1",dash:[2,4]});
+    xs=[];ys=[]; for(k=0;k<=i;k++){ xs.push(k); ys.push(d.kiln[k]); } a2.line(xs,ys,{c:"#c2410c",lw:1.6});
+    var y2=gy+gh+46, top=Math.max.apply(null,d.fish[d.fish.length-1])*1.15, a3=new Ax(gx,y2,gw,gh,{xlim:[0,3],ylim:[0,top],ny:4,xticks:[[.5,"S"],[1.5,"M"],[2.5,"L"]],title:"Fish sorting: count by grade"});
+    a3.frame(); ["#9cc3f5","#1f6fd6","#0b3d91"].forEach(function(c,j){ var h=d.fish[i][j]; a3.rect(j+.15,0,j+.85,h,c); G.fillStyle="#1C2620"; G.font="11px "+MONO; G.textAlign="center"; G.textBaseline="bottom"; G.fillText(h,a3.sx(j+.5),a3.sy(h)-2); });
+    var a4=new Ax(gx+gw+56,y2,gw,gh,{xlim:[0,120],ylim:[0,Math.max(d.prod[119],d.plan[119])*1.1],ny:4,title:"Packing line: cumulative units"});
+    a4.frame(); a4.line(d.plan.map(function(v,k){return k;}),d.plan,{c:"#c93030",lw:1,dash:[6,4]}); xs=[];ys=[]; for(k=0;k<=i;k++){ xs.push(k); ys.push(d.prod[k]); } a4.line(xs,ys,{c:"#7a3fd6",lw:2});
+    a4.text(.03,.95,"actual "+d.prod[i]+" / plan "+d.plan[i],{size:11,mono:true});
+  },
+  readout:function(s,i){ var d=DATA(); if(!d.vib) return ""; var al=d.vib[i]>1; return R("時刻",this.clock(i))+sep()+R("振動",f2(d.vib[i],2),al?"r":"v")+(al?' <span class="r">警報！</span>':"")+sep()+R("かま",Math.round(d.kiln[i])+" ℃")+sep()+R("魚 S/M/L",d.fish[i].join("/"))+sep()+R("生産",d.prod[i]+" / "+d.plan[i]); },
+  check:function(s,i,rt){ return rt.everPlayed&&!rt.playing&&DATA().vib&&DATA().vib[i]>1; },
+  doneMsg:function(s,i){ return this.clock(i)+" ("+i+"分）で警報を捕まえました。振動 "+f2(DATA().vib[i],2)+" — 整備担当に知らせるべき瞬間です。"; }
+};
+
+/* ============ 재생기 ============ */
+var STATE={idx:0}, RT={}, S={}, L=null, last=0, acc=0, fpsWin=[];
+function nF(){ return L.frames(S); }
+function setFrame(f){ RT.f=((f%nF())+nF())%nF(); $("fslider").max=nF()-1; $("fslider").value=RT.f; $("fnum").textContent=RT.f; }
+function render(){ if(!L) return; L.draw(S,RT.f,RT); $("readout").innerHTML=L.readout(S,RT.f,RT); evalMission(); }
+function tick(now){
+  requestAnimationFrame(tick); if(!RT.playing) return;
+  var dt=now-last; last=now; if(dt>250) dt=250; RT.time=(RT.time||0)+dt;
+  if(L.stopped&&L.stopped(S,RT.f,RT)){ RT.fps=0; render(); return; }
+  acc+=dt; var iv=L.interval(S), st=false;
+  while(acc>=iv){ acc-=iv; setFrame(RT.f+1); if(L.onTick) L.onTick(S,RT.f,RT); fpsWin.push(now); st=true; }
+  while(fpsWin.length&&now-fpsWin[0]>1000) fpsWin.shift(); RT.fps=fpsWin.length;
+  if(st||L.useTime) render();
+}
+function play(on){ RT.playing=on==null?!RT.playing:on; if(RT.playing){ RT.everPlayed=true; last=performance.now(); acc=0; } $("play").textContent=RT.playing?"❚❚ 一時停止":"▶ 再生"; render(); }
+function setv(k,v){ S[k]=v; var b=$("c_"+k); if(b) b.setAttribute("aria-pressed",v?"true":"false"); }
+function buildControls(){
+  var box=$("ctrls"); box.innerHTML="";
+  L.controls.forEach(function(c){
+    if(c.t==="range"){ var w=el("div","ctl"),id="c_"+c.k; w.innerHTML='<label for="'+id+'">'+esc(c.label)+'</label>';
+      var inp=el("input"); inp.type="range"; inp.id=id; inp.min=c.min; inp.max=c.max; inp.step=c.step; inp.value=S[c.k];
+      var out=el("output"); out.textContent=c.fmt(S[c.k]);
+      inp.addEventListener("input",function(){ S[c.k]=+inp.value; out.textContent=c.fmt(S[c.k]); setFrame(Math.min(RT.f,nF()-1)); render(); });
+      w.appendChild(inp); w.appendChild(out); box.appendChild(w);
+    } else if(c.t==="toggle"){ var b=el("button","tg"+(c.cls?" "+c.cls:""),"<i></i>"+esc(c.label)); b.type="button"; b.id="c_"+c.k; b.setAttribute("aria-pressed",S[c.k]?"true":"false");
+      b.addEventListener("click",function(){ S[c.k]=!S[c.k]; b.setAttribute("aria-pressed",S[c.k]?"true":"false"); if(L.onTick&&!RT.playing) L.onTick(S,RT.f,RT); render(); }); box.appendChild(b);
+    } else if(c.t==="select"){ var w2=el("div","ctl"); w2.innerHTML='<label for="c_'+c.k+'">'+esc(c.label)+'</label>';
+      var sel=el("select"); sel.id="c_"+c.k; c.opts.forEach(function(o){ var op=el("option",null,esc(o[1])); op.value=o[0]; sel.appendChild(op); }); sel.value=S[c.k];
+      sel.addEventListener("change",function(){ S[c.k]=sel.value; if(L.reset&&c.k==="mode") L.reset(S,RT); if(L.onTick&&!RT.playing) L.onTick(S,RT.f,RT); render(); }); w2.appendChild(sel); box.appendChild(w2);
+    } else if(c.t==="button"){ var bt=el("button","btn"+(c.cls?" "+c.cls:""),esc(c.label)); bt.type="button";
+      bt.addEventListener("click",function(){ if(L.onButton) L.onButton(c.k,S,RT,setv); render(); }); box.appendChild(bt); }
+  });
+}
+function evalMission(){
+  var c=window.LAB_CARDS[STATE.idx], m=$("mission"); if(!m) return;
+  if(!RT.done&&L.check(S,RT.f,RT)){ RT.done=true; RT.msg=L.doneMsg(S,RT.f,RT); if(window.onLabDone) window.onLabDone(c,RT.msg); }
+  var g=/시아/.test(c.mission)?"sia":"moa";
+  if(RT.done){ m.classList.add("done"); $("mistag").textContent="成功"; $("mistext").textContent=RT.msg; if($("misimg")) $("misimg").src=BASE+"assets/chars/"+(g==="sia"?"sia_proud":"moa_cheer")+".webp"; }
+  else { m.classList.remove("done"); $("mistag").textContent="やってみよう"; $("mistext").textContent=c.mission; if($("misimg")) $("misimg").src=BASE+"assets/chars/"+(g==="sia"?"sia_think":"moa_report")+".webp"; }
+}
+function openLab(i){
+  var c=window.LAB_CARDS[i]; STATE.idx=i; L=LABS[c.lab]; S={}; RT={f:0,playing:false};
+  L.controls.forEach(function(k){ if(k.v!==undefined) S[k.k]=k.v; }); if(L.reset) L.reset(S,RT);
+  if(c.lab==="save"){ var m=/report\.gif:\s*(\d+)\s*KB/.exec(c.output||""); L.gifkb=m?m[1]+" KB":"—"; }
+  buildControls(); sizeCanvas(L.ratio); setFrame(0); play(false);
+}
+$("play").addEventListener("click",function(){ play(); });
+$("step").addEventListener("click",function(){ play(false); setFrame(RT.f+1); if(L.onTick) L.onTick(S,RT.f,RT); render(); });
+$("rew").addEventListener("click",function(){ play(false); RT.time=0; setFrame(0); if(L.reset) L.reset(S,RT); render(); });
+$("fslider").addEventListener("input",function(){ play(false); setFrame(+this.value); RT.time=RT.f*L.interval(S); render(); });
+document.addEventListener("keydown",function(e){ if(/input|select|textarea|button/i.test(e.target.tagName)) return; if(e.key===" "){ e.preventDefault(); play(); } });
+var rt0; window.addEventListener("resize",function(){ clearTimeout(rt0); rt0=setTimeout(function(){ if(L){ sizeCanvas(L.ratio); render(); } },120); });
+requestAnimationFrame(tick);
+window.LabEngine={open:openLab,render:render,play:play};
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var CARDS=window.LAB_CARDS, META=JSON.parse(document.getElementById("meta").textContent), CASES=META.cases, MOT=META.motion;
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("on"); },1800); }
+var NAMES={doc:"博士",asst:"助手ハル",fly:"ショウジョウバエ研究員",robo:"球算ボット",sia:"インターンのシア",moa:"インターンのモア",x1:"未公開X1",x2:"未公開X2",x3:"未公開X3",team:"研究室の仲間全員"};
+var ORDER=["doc","asst","fly","robo","sia","moa","x1","x2","x3"];
+var FACE={doc:"doc_front",asst:"asst_smile",fly:"fly_point",robo:"robo_smile",sia:"sia_smile",moa:"moa_smile",x1:"x1_smile",x2:"x2_smile",x3:"x3_smile",team:"doc_judge"};
+var MOTION={doc:"D1",asst:"A1",fly:"F1",robo:"R1",sia:"S1",moa:"M1",x1:"X1A",x2:"X2A",x3:"X3A"};
+function ch(k){ return "assets/chars/"+k+".webp"; }
+var DONE={}; try{ DONE=JSON.parse(localStorage.getItem("mfd_done")||"{}")||{}; }catch(e){}
+function updProg(){ var n=CARDS.filter(function(c){ return DONE[c.id]; }).length; $("progn").textContent=n; $("progbar").style.width=(100*n/CARDS.length)+"%"; document.querySelectorAll("nav .ok").forEach(function(o){ o.classList.toggle("on",!!DONE[o.dataset.id]); }); }
+window.onLabDone=function(c){ if(!DONE[c.id]){ DONE[c.id]=1; try{ localStorage.setItem("mfd_done",JSON.stringify(DONE)); }catch(e){} toast("やってみよう完了！ "+CARDS.filter(function(x){return DONE[x.id];}).length+" / "+CARDS.length); updProg(); } };
+
+/* python highlight (빈칸 ___① 은 노란 칸) */
+var KW=/^(import|from|as|for|in|if|else|elif|try|except|with|lambda|and|or|not|True|False|None|def|return|print)$/;
+function hl(src){
+  var out="",i=0,n=src.length;
+  while(i<n){ var c=src[i];
+    if(src.substr(i,3)==="___"){ out+='<span class="blank">'+src.substr(i,4)+"</span>"; i+=4; continue; }
+    if(c==="#"){ var j=src.indexOf("\n",i); if(j<0) j=n; out+='<span class="cm">'+esc(src.slice(i,j))+"</span>"; i=j; continue; }
+    if(c==='"'||c==="'"){ var q=c,s0=i; i++; while(i<n&&src[i]!==q&&src[i]!=="\n"){ if(src[i]==="\\") i++; i++; } i++; out+='<span class="st">'+esc(src.slice(s0,i))+"</span>"; continue; }
+    if(/[A-Za-z_]/.test(c)){ var s=i; while(i<n&&/[A-Za-z0-9_]/.test(src[i])) i++; var w=src.slice(s,i);
+      if(w==="f"&&(src[i]==='"'||src[i]==="'")){ var q2=src[i],s2=i; i++; while(i<n&&src[i]!==q2&&src[i]!=="\n") i++; i++; out+='<span class="st">f'+esc(src.slice(s2,i))+"</span>"; continue; }
+      out+=KW.test(w)?'<span class="kw">'+w+"</span>":esc(w); continue; }
+    if(/[0-9]/.test(c)&&!/[A-Za-z0-9_]/.test(src[i-1]||"")){ var s3=i; while(i<n&&/[0-9.e]/.test(src[i])) i++; out+='<span class="nu">'+src.slice(s3,i)+"</span>"; continue; }
+    out+=esc(c); i++; }
+  return out;
+}
+function sprite(key,h){ var m=MOT[key]; if(!m) return ""; var sc=(h||m.fh)/m.fh; return '<div class="sprite" data-n="'+m.n+'" data-fw="'+(m.fw*sc)+'" style="width:'+(m.fw*sc)+'px;height:'+(m.fh*sc)+'px;background-image:url(assets/motion/'+key+'.webp);background-size:'+(m.fw*m.n*sc)+'px '+(m.fh*sc)+'px" role="img" aria-label="'+esc(m.title)+' 動作"></div>'; }
+var sprT=0; setInterval(function(){ sprT++; document.querySelectorAll(".sprite").forEach(function(s){ var n=+s.dataset.n, fw=+s.dataset.fw; s.style.backgroundPosition=(-(sprT%n)*fw)+"px 0"; }); var t=$("turnimg"); if(t) t.src="assets/3d/sia_turn_"+(sprT%8)+".webp"; var tn=$("turnn"); if(tn) tn.textContent=(sprT%8); },140);
+
+/* hero */
+$("cases").innerHTML=Object.keys(CASES).map(function(k){ var c=CASES[k]; return '<span class="chip" style="--cc:'+c.c+'">'+c.icon+" "+esc(c.name)+"</span>"; }).join("");
+$("teachers").innerHTML=ORDER.map(function(k,i){ return '<figure><img src="assets/3d/'+k+'_idle.webp" alt=""><figcaption>'+(i+1)+". "+esc(NAMES[k].replace("インターン ","").replace("研究員",""))+"</figcaption></figure>"; }).join("");
+
+function caseChip(k){ if(k==="all") return '<span class="chip" style="--cc:#1C2620">🏭 4つの工場すべて</span>'; var c=CASES[k]; return '<span class="chip" style="--cc:'+c.c+'">'+c.icon+" "+esc(c.name)+"</span>"; }
+function hostHTML(c){
+  var cc=c.case==="all"?"#1C2620":CASES[c.case].c, memo=c.case==="all"?'<div class="memo"><span style="--cc:#1C2620">工場メモ</span> スマートファクトリー・セメント工程・魚選別・スマート製造の4か所すべてに登場します。</div>':'<div class="memo"><span style="--cc:'+cc+'">'+CASES[c.case].icon+" "+esc(CASES[c.case].name)+"</span> — "+esc(CASES[c.case].desc)+"</div>";
+  var who;
+  if(c.host==="team"){
+    var imgs=c.id==="fix"?["doc","asst","fly","robo","sia","moa"].map(function(k){ return "assets/factory/"+k+"_P01.webp"; }).concat(["x1","x2","x3"].map(function(k){ return "assets/3d/"+k+"_cheer.webp"; }))
+                        :["assets/factory/asst_P09.webp","assets/factory/doc_P15.webp","assets/factory/fly_P04.webp","assets/factory/robo_P10.webp","assets/factory/sia_P11.webp","assets/factory/moa_P14.webp","assets/3d/x1_think.webp","assets/3d/x2_think.webp","assets/3d/x3_think.webp"];
+    who='<div class="teamrow">'+imgs.map(function(s){ return '<img src="'+s+'" alt="">'; }).join("")+"</div>";
+    return who+'<div class="hb" style="--c:#1C2620"><b>'+NAMES.team+"</b>"+esc(c.hello)+memo+"</div>";
+  }
+  var col="var(--c-"+c.host+")", extra="";
+  if(c.id==="loop") extra='<div class="turn"><img id="turnimg" src="assets/3d/sia_turn_0.webp" alt="シアの3Dモデル 8方向回転"><span>3Dモデル8方向 = 8場面の繰り返し · 現在 <b id="turnn">0</b> 番 (7 の次は 0、端点は重ならない)</span></div>';
+  who='<div class="who"><img class="big" src="assets/'+c.pose+'.webp" alt="'+esc(NAMES[c.host])+'">'+sprite(MOTION[c.host],96)+"</div>";
+  return who+'<div class="hb" style="--c:'+col+'"><b>今日の先生 · '+esc(NAMES[c.host])+(c.host.charAt(0)==="x"?"（名前はまだ秘密）":"")+"</b>"+esc(c.hello)+memo+extra+"</div>";
+}
+function setTab(n){ [1,2,3].forEach(function(k){ $("t"+k).setAttribute("aria-selected",k===n?"true":"false"); $("p"+k).hidden=k!==n; }); }
+[1,2,3].forEach(function(k){ $("t"+k).addEventListener("click",function(){ setTab(k); }); });
+var SCN=[ // 카드 장면 그림의 빈 말풍선: [left, top, width, height](%) 와 대사
+ [[2.6,4.5,15,14.5],"少しずつ描き直すと動きます！"],
+ [[2.5,5,20.5,12.5],"舞台・床・役者、3層に分けて考えよう"],
+ [[32.5,25.5,9,10.5],"数字だけ変えます！"],
+ [[51.5,4,18,11],"aniを必ず掴みます！"],
+ [[75.5,7.5,21,15.5],"終わりと始めをつなげば、途切れず回ります"],
+ [[20.5,5.5,22,12],"通った道はしっぽで残します"],
+ [[67.5,7,14.5,10.5],"線と文字をいっしょに！"],
+ [[79,4,15,18.5],"色の範囲から決めよう"],
+ [[61,8.5,18.5,18.5],"GIFで保存すれば報告書にぴったり！"],
+ [null,""],[null,""]];
+function sceneHTML(i){ var n=String(i+1).padStart(2,"0"), s=SCN[i]||[null,""], b=s[0];
+  return '<img src="assets/scenes/card_'+n+'.webp" alt="カード '+(i+1)+' 場面絵：'+esc(CARDS[i].title)+'" loading="lazy">'+(b?'<div class="bb" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%">'+esc(s[1])+'</div>':''); }
+var IDX=0;
+function openCard(i){
+  var c=CARDS[i]; IDX=i;
+  $("crumb").innerHTML=caseChip(c.case)+'<span>カード <b>'+(i+1)+" / "+CARDS.length+"</b></span><span>"+(c.src==="総合"?"総合実習":"原本カード "+esc(c.src))+"</span>";
+  $("title").textContent=c.title; $("cmd").textContent=c.cmd;
+  $("cscene").innerHTML=sceneHTML(i);
+  $("host").innerHTML=hostHTML(c); $("desc").textContent=c.desc;
+  $("points").innerHTML=c.points.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("");
+  $("words").innerHTML="<b>難しい言葉の解説</b><dl>"+c.words.map(function(w){ return "<dt>"+esc(w[0])+"</dt><dd>"+esc(w[1])+"</dd>"; }).join("")+"</dl>";
+  $("talk").innerHTML=c.talk.map(function(t){ return '<div class="say" style="--c:var(--c-'+t[0]+')"><img src="'+ch(t[1])+'" alt=""><div class="bub"><b>'+NAMES[t[0]]+"</b>"+esc(t[2])+"</div></div>"; }).join("");
+  $("blanks").innerHTML=c.blanks.map(function(h,k){ return '<details><summary><b>___'+"①②③④⑤⑥⑦⑧".charAt(k)+"</b> "+esc(h)+'</summary>答え：<code>'+esc(c.answers[k])+"</code></details>"; }).join("");
+  $("skel").innerHTML=hl(c.skel); $("full").innerHTML=hl(c.code);
+  $("out").textContent=c.output||"（出力なし）";
+  $("resimg").innerHTML=c.img?'<img loading="lazy" src="'+c.img+'" alt="'+esc(c.title)+' 実行結果"><div class="cap">'+(/\.gif$/.test(c.img)?"正解コードを実際に動かして保存したGIF":"正解コードを実際に動かした図")+"</div>":"";
+  $("ph").textContent=c.prompt_html; $("pp").textContent=c.prompt_py;
+  $("dashlink").href="dashboards/"+String(i+1).padStart(2,"0")+"_"+c.id+".html";
+  var saved={}; try{ saved=JSON.parse(localStorage.getItem("mfd_chk_"+c.id)||"{}"); }catch(e){}
+  $("checks").innerHTML=c.check.map(function(t,k){ return '<li><label><input type="checkbox" data-k="'+k+'"'+(saved[k]?" checked":"")+"> <span>"+esc(t)+"</span></label></li>"; }).join("");
+  updChk();
+  $("pgprev").disabled=i===0; $("pgnext").disabled=i===CARDS.length-1;
+  if(i>0) $("pgprev").textContent="◀ "+CARDS[i-1].title; if(i<CARDS.length-1) $("pgnext").textContent=CARDS[i+1].title+" ▶";
+  document.querySelectorAll("nav button").forEach(function(b){ b.setAttribute("aria-current",+b.dataset.i===i?"true":"false"); });
+  $("mobsel").value=i; setTab(1);
+  LabEngine.open(i);
+  try{ history.replaceState(null,"","#"+c.id); }catch(e){}
+}
+function updChk(){ var c=CARDS[IDX], box=$("checks"), all=box.querySelectorAll("input"), n=0, s={}; all.forEach(function(x){ if(x.checked){ n++; s[x.dataset.k]=1; } }); try{ localStorage.setItem("mfd_chk_"+c.id,JSON.stringify(s)); }catch(e){} $("chkn").textContent=n+" / "+all.length+(n===all.length?" ✓ 合格":""); }
+$("checks").addEventListener("change",updChk);
+function buildNav(){
+  var ol=el("ol");
+  CARDS.forEach(function(c,i){
+    var face=c.host==="team"?"doc_judge":FACE[c.host], cs=c.case==="all"?"🏭 4つの工場":CASES[c.case].icon+" "+CASES[c.case].name;
+    var li=el("li"), b=el("button",null,'<span class="n">'+String(i+1).padStart(2,"0")+'</span><img src="'+ch(face)+'" alt=""><span class="t">'+esc(c.title.split(":")[0])+'<span class="cs">'+esc(cs)+" · "+esc(NAMES[c.host])+'</span></span><span class="ok" data-id="'+c.id+'">✓</span>');
+    b.type="button"; b.dataset.i=i; b.addEventListener("click",function(){ openCard(i); window.scrollTo({top:$("crumb").offsetTop-10}); }); li.appendChild(b); ol.appendChild(li);
+    var op=el("option",null,(i+1)+". "+esc(c.title.split(":")[0])); op.value=i; $("mobsel").appendChild(op);
+  });
+  $("nav").appendChild(ol); $("mobsel").addEventListener("change",function(){ openCard(+this.value); });
+}
+function copyText(s,msg){
+  function fb(){ var ta=el("textarea"); ta.value=s; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("コピーできませんでした。ドラッグしてコピーしてください"); } ta.remove(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ toast(msg); },fb); else fb();
+}
+$("copyskel").addEventListener("click",function(){ copyText(CARDS[IDX].skel,"空欄コードをコピーしました。Colab の新しいセルに貼り付けてください"); });
+$("copyfull").addEventListener("click",function(){ copyText(CARDS[IDX].code,"正解コードをコピーしました"); });
+$("copyph").addEventListener("click",function(){ copyText(CARDS[IDX].prompt_html,"プロンプトをコピーしました。AIのチャットに貼り付けてください"); });
+$("copypp").addEventListener("click",function(){ copyText(CARDS[IDX].prompt_py,"プロンプトをコピーしました。AIのチャットに貼り付けてください"); });
+$("copyall").addEventListener("click",function(){ copyText("# 動く工場ダッシュボード — 正解コード集\n# 文: 安相善（(株)M-Robo 代表）, sangsun.ahn@gmail.com\n\n"+CARDS.map(function(c,i){ return "# ==== "+(i+1)+". "+c.title+"\n"+c.code; }).join("\n\n"),"正解コード "+CARDS.length+"個をすべてコピーしました"); });
+$("toalbum").addEventListener("click",function(){ $("album").open=true; $("album").scrollIntoView({behavior:"smooth"}); });
+$("pgprev").addEventListener("click",function(){ if(IDX>0){ openCard(IDX-1); window.scrollTo({top:$("crumb").offsetTop-10}); } });
+$("pgnext").addEventListener("click",function(){ if(IDX<CARDS.length-1){ openCard(IDX+1); window.scrollTo({top:$("crumb").offsetTop-10}); } });
+window.addEventListener("hashchange",function(){ var h=location.hash.slice(1); CARDS.forEach(function(c,i){ if(c.id===h&&i!==IDX) openCard(i); }); });
+
+/* album (열 때 그림을 불러온다) */
+var albumDone=false;
+$("album").addEventListener("toggle",function(){ if(!this.open||albumDone) return; albumDone=true;
+  var fig=function(src,cap){ return '<figure><img loading="lazy" src="'+src+'" alt="'+esc(cap||"")+'">'+(cap?"<figcaption>"+esc(cap)+"</figcaption>":"")+"</figure>"; };
+  var e=[]; for(var k=1;k<=24;k++) e.push(fig("assets/expr/moa_e"+(k<10?"0":"")+k+".webp","E"+(k<10?"0":"")+k)); $("al_expr").innerHTML=e.join("");
+  $("al_motion").innerHTML=Object.keys(MOT).map(function(k){ return "<figure>"+sprite(k,90)+"<figcaption>"+esc(k+" "+MOT[k].title)+"</figcaption></figure>"; }).join("");
+  $("al_3d").innerHTML=ORDER.map(function(k){ return fig("assets/3d/"+k+"_explain.webp",NAMES[k]); }).join("")+[0,1,2,3,4,5,6,7].map(function(d){ return fig("assets/3d/sia_turn_"+d+".webp","d"+d); }).join("");
+  var hh=[]; for(k=0;k<20;k++) hh.push(fig("assets/hair/H"+(k<10?"0":"")+k+".webp","H"+(k<10?"0":"")+k)); $("al_hair").innerHTML=hh.join("");
+  var U=["U00 原本","U01 作業服","U02 防塵服","U03 高温","U04 整備服","U05 検査服","U06 管理者","U07 食品衛生"], ff=U.map(function(u){ return fig("assets/factory/album_haru_"+u.slice(0,3)+".webp",u); });
+  for(k=1;k<=16;k++) ff.push(fig("assets/factory/album_robo_P"+(k<10?"0":"")+k+".webp","P"+(k<10?"0":"")+k)); $("al_fac").innerHTML=ff.join("");
+  $("al_scene").innerHTML=["fs_cover_01","fs_cover_02","fs_prologue_1","fs_prologue_2","fs_prologue_3","fs_thumb"].map(function(n){ return fig("assets/scenes/"+n+".webp",n); }).join("");
+});
+
+buildNav(); updProg();
+var start=0,h=""; try{ h=location.hash.slice(1); }catch(e){} CARDS.forEach(function(c,i){ if(c.id===h) start=i; });
+openCard(start);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ LabEngine.render(); });
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

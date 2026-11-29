@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "moving_factory_dashboard_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta property="og:title" content="动态工厂仪表盘 —— matplotlib 动画实习">
+<meta property="og:description" content="用四家工厂案例学 matplotlib 动画：10 张卡片 + 综合实习">
+<meta property="og:image" content="https://adminmrobo.github.io/moving_factory_dashboard/img/cover.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/moving_factory_dashboard/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>动态工厂仪表盘 —— matplotlib 动画实习</title>
+<meta name="description" content="以智能工厂、水泥工艺、鱼类分拣、智能制造四家工厂为例学习 matplotlib 动画。研究室九位成员各讲一张卡片，并做'Python 填空'、'用提示词做仪表盘'、'用提示词写 Python 代码'实习。">
+<meta name="author" content="安尚善（Ahn, Sang-Sun），sangsun.ahn@gmail.com">
+<meta name="copyright" content="© 2026 安尚善（Ahn, Sang-Sun）。All rights reserved.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --soft:#F5F7F8; --ink:#1C2620; --ink-2:#56625B; --rule:#DCE2DE; --nav:#F7F9F8; --nav-on:#E9EFF0;
+  --teal:#0b7a86; --teal-soft:#DCEFF1; --red:#c93030; --amber:#D98E22; --good:#DDF3E3; --good-ink:#17633A; --bad-ink:#A3271B;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#3d4451; --c-moa:#a8743a; --c-x1:#c2417f; --c-x2:#0f8a8a; --c-x3:#a77a06;
+  --code-bg:#11201A; --code-ink:#DCEAE1; --code-dim:#86AE97; --code-str:#F2C46D; --code-kw:#8FC7FF; --code-num:#F79E86;
+  --sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; --mono:"Nanum Gothic Coding","D2Coding",Consolas,"Courier New",monospace;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+a{color:var(--teal)} code{font-family:var(--mono);font-size:.92em;background:#F1F4F2;border-radius:4px;padding:0 4px}
+.frame{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);border-right:1px solid var(--rule);position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 40px}
+.brand{padding:0 8px 10px}
+.brand h1{font-size:1.14rem;line-height:1.4;margin:0 0 6px;font-weight:800}
+.brand p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.55}
+.prog{margin:8px 8px 14px;font-size:.8rem;color:var(--ink-2)}
+.prog .bar{height:6px;background:#E3E8E5;border-radius:4px;overflow:hidden;margin-top:4px}
+.prog .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:8px;cursor:pointer;line-height:1.35}
+nav button:hover{background:var(--nav-on)}
+nav button[aria-current="true"]{background:#fff;box-shadow:inset 3px 0 0 var(--teal),0 1px 2px rgba(0,0,0,.06)}
+nav .n{font-family:var(--mono);font-size:.74rem;color:var(--teal);width:1.6em;flex:0 0 auto}
+nav img{width:30px;height:30px;object-fit:contain;flex:0 0 auto}
+nav .t{font-size:.85rem;flex:1}
+nav .cs{font-size:.7rem;display:block;color:var(--ink-2)}
+nav .ok{color:var(--good-ink);font-size:.8rem;visibility:hidden}
+nav .ok.on{visibility:visible}
+.side-btn{display:block;width:100%;margin:8px 0 0;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+.credit{font-size:.76rem;color:var(--ink-2);margin:16px 8px 0;line-height:1.55}
+.mob{display:none}
+main{padding:24px 34px 80px;min-width:0;max-width:1200px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--rule);border-radius:16px;padding:16px;margin:0 0 26px;background:#fff}
+.scene{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#f3f3f3}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .bb{position:absolute;font-weight:800;font-size:clamp(.62rem,1.15vw,.9rem);line-height:1.3;text-align:center;color:#1C2620;display:flex;align-items:center;justify-content:center;padding:0 2%}
+.scene .b1{left:2.6%;top:5.5%;width:18%;height:24%}
+.scene .b2{right:2.6%;top:5.5%;width:18%;height:24%}
+.cscene{max-width:820px;margin:0 0 16px}
+.cscene .bb{font-size:clamp(.58rem,1.25vw,.86rem);word-break:keep-all}
+.hero h2{margin:0 0 6px;font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.25;font-weight:800}
+.hero p{margin:0 0 10px;font-size:.92rem;color:var(--ink-2)}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;color:#fff;background:var(--cc,#555)}
+.tracks{display:grid;gap:6px;font-size:.86rem}
+.tracks div{background:var(--soft);border-radius:8px;padding:6px 10px}
+.tracks b{color:var(--teal)}
+.teachers{display:flex;gap:2px;flex-wrap:wrap;margin-top:10px}
+.teachers figure{margin:0;text-align:center;width:58px}
+.teachers img{width:54px;height:62px;object-fit:contain}
+.teachers figcaption{font-size:.66rem;color:var(--ink-2);line-height:1.2}
+
+/* card head */
+.crumb{font-size:.84rem;color:var(--ink-2);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.head h2{font-size:clamp(1.4rem,2.4vw,1.95rem);line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.cmd{display:inline-block;font-family:var(--mono);font-size:.92rem;background:#fff;border:1.5px solid #1C2620;border-radius:6px;padding:3px 10px;margin:0 0 14px;word-break:break-all}
+.host{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:0 0 16px;background:linear-gradient(180deg,#fff, #fafcfb)}
+.host .who{display:flex;align-items:flex-end;gap:6px}
+.host .big{height:150px;width:auto;object-fit:contain}
+.sprite{background-repeat:no-repeat;image-rendering:auto;flex:0 0 auto}
+.host .hb{border:2px solid var(--c);border-radius:14px;padding:10px 14px;background:#fff;position:relative}
+.host .hb b{display:block;color:var(--c);font-size:.82rem}
+.host .memo{font-size:.84rem;color:var(--ink-2);margin-top:8px}
+.host .memo span{font-weight:700;color:var(--cc)}
+.teamrow{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
+.teamrow img{height:96px;width:auto;object-fit:contain}
+.turn{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--ink-2)}
+.turn img{height:84px;width:auto}
+.desc{max-width:76ch;margin:0 0 12px}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.points li{background:var(--teal-soft);color:#0a4f57;border-radius:999px;padding:4px 12px;font-size:.86rem;font-weight:600}
+.points li::before{content:"✓ "}
+.words{border:1px dashed #c9d3cd;border-radius:10px;padding:8px 14px;margin:0 0 16px;font-size:.88rem;max-width:820px}
+.words b{color:var(--teal)}
+.words dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.words dt{font-weight:700} .words dd{margin:0;color:var(--ink-2)}
+.talk{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;max-width:800px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:50px;height:50px;object-fit:contain;flex:0 0 auto;border-radius:10px;background:#fff}
+.say .bub{border:1.5px solid var(--c,#999);border-radius:12px;padding:6px 12px;background:#fff;font-size:.93rem;line-height:1.55}
+.say .bub b{display:block;font-size:.76rem;color:var(--c)}
+
+/* lab */
+h3.sec{font-size:1.08rem;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h3.sec .num{background:var(--teal);color:#fff;border-radius:999px;width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.lab{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.labhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--soft);font-size:.88rem}
+.cvwrap{padding:8px 10px 0}
+canvas.cv{display:block;width:100%;height:auto}
+.transport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px 4px}
+.btn{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.88rem;font-weight:600;line-height:1.2;text-decoration:none;color:inherit;display:inline-block}
+.btn:hover{border-color:#9fb0a8}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.warn{color:var(--bad-ink);border-color:#e6b4ad}
+.fr{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px;font-family:var(--mono);font-size:.82rem;color:var(--ink-2)}
+.fr input{flex:1}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;padding:8px 14px 10px;border-top:1px dashed var(--rule);margin-top:6px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:.86rem}
+.ctl label{font-weight:600}
+.ctl output{font-family:var(--mono);font-size:.82rem;min-width:3.6em;color:var(--teal)}
+.ctl input[type=range]{width:150px}
+.ctl select{border:1px solid var(--rule);border-radius:7px;padding:3px 6px;background:#fff}
+.tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 6px;cursor:pointer;background:#fff;font-size:.85rem;font-weight:600}
+.tg i{width:30px;height:17px;border-radius:999px;background:#cfd6d2;position:relative;transition:background .2s;flex:0 0 auto}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed="true"] i{background:var(--teal)} .tg[aria-pressed="true"] i::after{left:15px}
+.tg.bad[aria-pressed="true"] i{background:var(--red)}
+.readout{padding:8px 14px;font-family:var(--mono);font-size:.84rem;background:#FBFCFC;border-top:1px solid var(--rule);color:#26332c;line-height:1.6;min-height:2.6em}
+.readout .k{color:var(--ink-2)} .readout .v{color:var(--teal);font-weight:700} .readout .r{color:var(--red);font-weight:700}
+.mission{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--rule);background:#FFFBEF;font-size:.9rem}
+.mission img{width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+.mission .tag{font-weight:800;color:var(--amber);margin-right:4px}
+.mission.done{background:var(--good)} .mission.done .tag{color:var(--good-ink)}
+
+/* practice */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--rule);margin:0}
+.tabs button{border:1px solid var(--rule);border-bottom:0;background:var(--soft);border-radius:10px 10px 0 0;padding:8px 14px;cursor:pointer;font-weight:700;font-size:.9rem;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{background:#fff;border-color:var(--teal);border-bottom:2px solid #fff;color:var(--teal)}
+.tabs small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-2)}
+.pane{border:1px solid var(--rule);border-top:0;border-radius:0 0 14px 14px;padding:16px;background:#fff}
+.steps{counter-reset:s;list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.steps li::before{content:counter(s);flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--teal-soft);color:#0a4f57;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:.15em}
+.box{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);font-weight:700;font-size:.9rem;background:var(--soft)}
+.ph small{font-weight:400;color:var(--ink-2);margin-left:6px}
+pre.code{margin:0;padding:14px 16px;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 var(--mono);overflow:auto;max-height:560px;tab-size:4}
+pre.code .cm{color:var(--code-dim)} pre.code .st{color:var(--code-str)} pre.code .kw{color:var(--code-kw)} pre.code .nu{color:var(--code-num)}
+pre.code .blank{background:#F2C46D;color:#11201A;border-radius:3px;padding:0 2px;font-weight:700}
+pre.prompt{margin:0;padding:14px 16px;background:#FFFDF6;font:14px/1.7 var(--sans);white-space:pre-wrap;word-break:keep-all}
+.blanks{display:grid;gap:6px;margin:0 0 14px}
+.blanks details{border:1px solid var(--rule);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.blanks summary{cursor:pointer}
+.blanks summary b{color:#9a6b00;font-family:var(--mono)}
+.blanks code{font-weight:700;color:var(--teal)}
+details.answer{margin:0 0 14px}
+details.answer>summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:6px 0}
+pre.out{margin:0;padding:12px 14px;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;background:#FBFCFC;border-bottom:1px solid var(--rule)}
+.result img{display:block;max-width:100%;height:auto;margin:10px auto}
+.result .cap{font-size:.78rem;color:var(--ink-2);text-align:center;padding:0 10px 10px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;cursor:pointer}
+.checks input{margin-top:.35em;width:18px;height:18px;accent-color:var(--teal)}
+.note{font-size:.84rem;color:var(--ink-2);margin:8px 0 0}
+.ai-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0}
+.pager button{flex:1;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font-size:.88rem}
+.pager button:last-child{text-align:right}
+.pager button[disabled]{visibility:hidden}
+
+/* album */
+details.album{border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:34px 0 0;background:#fff}
+details.album>summary{cursor:pointer;font-weight:800}
+.album h4{margin:16px 0 6px;font-size:.95rem}
+.album h4 small{font-weight:400;color:var(--ink-2);margin-left:6px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.strip img{height:86px;width:auto;object-fit:contain;background:#fafbfa;border-radius:8px}
+.strip.sm img{height:62px}
+.strip.sc img{height:150px}
+.strip figure{margin:0;text-align:center;font-size:.68rem;color:var(--ink-2)}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--ink-2);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1C2620;color:#fff;padding:8px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:980px){
+  .frame{grid-template-columns:1fr} aside{display:none}
+  .mob{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule);padding:8px 12px}
+  .mob strong{font-size:.9rem;white-space:nowrap} .mob select{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;padding:6px;background:#fff}
+  main{padding:16px 12px 60px} .hero{grid-template-columns:1fr}
+  .host{grid-template-columns:1fr} .host .big{height:120px}
+  .ctl input[type=range]{width:120px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="动态工厂仪表盘 —— matplotlib 动画实习">
+<meta name="dc.title" content="动态工厂仪表盘 —— matplotlib 动画实习">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="动态工厂仪表盘 —— matplotlib 动画实习">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="mob"><strong>动态工厂仪表盘</strong><select id="mobsel" aria-label="选择卡片"></select></div>
+<div class="frame">
+<aside>
+  <div class="brand"><h1>动态工厂仪表盘</h1>
+    <p>matplotlib 动画卡片 10 张 + 综合实习。以四家工厂为例，研究室九位成员各讲一张。</p></div>
+  <div class="prog">动手试试完成 <b id="progn">0</b> / 11<div class="bar"><i id="progbar"></i></div></div>
+  <nav id="nav"></nav>
+  <button class="side-btn" id="copyall" type="button">一键复制全部参考代码</button>
+  <button class="side-btn" id="toalbum" type="button">浏览研究室成员相册</button>
+  <div class="credit">文字 · 安尚善（(株)M-Robo 代表）<br><a href="mailto:sangsun.ahn@gmail.com">sangsun.ahn@gmail.com</a><br>© 2026 安尚善。All rights reserved.</div>
+</aside>
+<main id="main">
+  <section class="hero" aria-label="简介">
+    <div class="scene"><img src="assets/scenes/mf_cover.webp" alt="中控室 2×2 显示器前，戴着安全帽的研究室九位成员齐聚。窗外可以看到机器人手臂、水泥窑炉、鱼类分拣线和包装线。"></div>
+    <div>
+      <h2>动态工厂仪表盘</h2>
+      <p>在四家工厂里学习图表如何动起来的原理。为了连初中生也能跟着做，先从按按钮开始，代码只需填空。</p>
+      <div class="cases" id="cases"></div>
+      <div class="tracks">
+        <div><b>① Python 填空</b> —— 粘贴到 Colab，只填 ___ 再运行</div>
+        <div><b>② 用提示词做仪表盘</b> —— 用语言请 AI 帮忙，做出一个 HTML 文件</div>
+        <div><b>③ 用提示词写 Python 代码</b> —— 请 AI 写可视化代码，并用检查表核对</div>
+      </div>
+      <div class="teachers" id="teachers"></div>
+    </div>
+  </section>
+
+  <div class="head">
+    <p class="crumb" id="crumb"></p>
+    <h2 id="title"></h2>
+    <div class="cmd" id="cmd"></div>
+  </div>
+  <figure class="scene cscene" id="cscene"></figure>
+  <section class="host" id="host" aria-label="今日老师"></section>
+  <p class="desc" id="desc"></p>
+  <ul class="points" id="points"></ul>
+  <div class="words" id="words"></div>
+  <div class="talk" id="talk"></div>
+
+  <h3 class="sec"><span class="num">0</span>先在实验台上试按一下</h3>
+  <section class="lab" aria-label="实验台">
+    <div class="labhead"><b>实验台</b><span>按按钮、拉滑杆，画面马上变化 · 空格键 = 播放/暂停</span></div>
+    <div class="cvwrap"><canvas class="cv" id="cv" aria-label="动画实验台"></canvas></div>
+    <div class="transport">
+      <button class="btn primary" id="play" type="button">▶ 播放</button>
+      <button class="btn" id="step" type="button">一帧 ▶</button>
+      <button class="btn" id="rew" type="button">↺ 回到开头</button>
+      <div class="fr">frame <input type="range" id="fslider" min="0" max="1" value="0" aria-label="帧编号"><span id="fnum">0</span></div>
+    </div>
+    <div class="ctrls" id="ctrls"></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="mission" id="mission"><img id="misimg" alt=""><div><span class="tag" id="mistag">动手试试</span><span id="mistext"></span></div></div>
+  </section>
+
+  <h3 class="sec"><span class="num">✎</span>三项实习</h3>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" type="button">① Python 填空<small>仅限 Colab</small></button>
+    <button role="tab" id="t2" aria-selected="false" type="button">② 用提示词做仪表盘<small>一个 HTML 文件</small></button>
+    <button role="tab" id="t3" aria-selected="false" type="button">③ 用提示词写 Python 代码<small>检查 AI 代码</small></button>
+  </div>
+  <div class="pane" id="p1">
+    <ol class="steps">
+      <li><span>打开 <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">Colab 新笔记本</a>（有 Google 账号即可免费使用，无需安装）。</span></li>
+      <li><span>复制下面的<b>填空代码</b>，粘贴到第一个单元格。</span></li>
+      <li><span>根据提示填写黄色的<b>___①</b>处。卡住了就点'看答案'。</span></li>
+      <li><span>按 Shift + Enter 运行！出现带播放按钮的动画就成功了。</span></li>
+    </ol>
+    <div class="blanks" id="blanks"></div>
+    <div class="box"><div class="ph"><span>填空代码 <small>填好 ___ 后运行</small></span><button class="btn" id="copyskel" type="button">复制填空代码</button></div><pre class="code" id="skel"></pre></div>
+    <details class="answer"><summary>查看完整参考代码（填好后对照）</summary>
+      <div class="box"><div class="ph"><span>参考代码</span><button class="btn" id="copyfull" type="button">复制参考代码</button></div><pre class="code" id="full"></pre></div></details>
+    <div class="box result"><div class="ph"><span>运行结果 <small>实际运行参考代码后保存的图</small></span></div><pre class="out" id="out"></pre><div id="resimg"></div></div>
+  </div>
+  <div class="pane" id="p2" hidden>
+    <ol class="steps">
+      <li><span>AI 聊天窗口，任选其一：Qwen、ChatGPT、Gemini、Claude。</span></li>
+      <li><span>复制下面的<b>提示词</b>，原样粘贴后发送。</span></li>
+      <li><span>把 AI 给出的代码（以 <code>&lt;!DOCTYPE html&gt;</code> 开头）粘贴到记事本，另存为 <code>dashboard.html</code>。保存类型选'所有文件'，编码选 UTF-8。</span></li>
+      <li><span>双击文件，就会在浏览器里打开仪表盘。不满意就像'把按钮做大一点'这样，一条一条让它修改。</span></li>
+    </ol>
+    <div class="box"><div class="ph"><span>仪表盘提示词</span><button class="btn" id="copyph" type="button">复制提示词</button></div><pre class="prompt" id="ph"></pre></div>
+    <p><a class="btn primary" id="dashlink" href="#" target="_blank" rel="noopener">打开示例结果（新标签页）↗</a></p>
+    <p class="note">示例是提前按这段提示词做出的独立 HTML 文件。不同 AI 的样式和颜色可能不同，只要确认数字和动作是否符合提示词即可。</p>
+  </div>
+  <div class="pane" id="p3" hidden>
+    <ol class="steps">
+      <li><span>在 AI 聊天窗口粘贴下面的<b>提示词</b>后发送。</span></li>
+      <li><span>把收到的代码粘贴到 Colab 新单元格，按 Shift + Enter。</span></li>
+      <li><span>不要直接相信，用<b>检查表</b>逐条核对。错的地方就请它改，比如'把 ani 存进变量'。</span></li>
+      <li><span>和 ①的参考代码并排对照一下。</span></li>
+    </ol>
+    <div class="box"><div class="ph"><span>Python 代码提示词</span><button class="btn" id="copypp" type="button">复制提示词</button></div><pre class="prompt" id="pp"></pre></div>
+    <div class="box"><div class="ph"><span>AI 代码检查表 <small>全部勾选即通过</small></span><span id="chkn"></span></div><div style="padding:12px 14px"><ul class="checks" id="checks"></ul></div></div>
+  </div>
+
+  <div class="pager"><button id="pgprev" type="button"></button><button id="pgnext" type="button"></button></div>
+
+  <details class="album" id="album">
+    <summary>研究室成员相册 —— 本页使用的七类角色资料</summary>
+    <h4>1. 表情 24 种 <small>小夏 E01~E24 · 所有成员都是同一套 24 种体系</small></h4><div class="strip sm" id="al_expr"></div>
+    <h4>2. 动作帧 <small>每 8 张翻动就能走路、加油——这也是动画！</small></h4><div class="strip" id="al_motion"></div>
+    <h4>3. 3D 设定画面 <small>九位成员的讲解姿态 · 西娅 8 方向旋转</small></h4><div class="strip" id="al_3d"></div>
+    <h4>4. 发型造型 20 种 <small>小夏正面（卡片 1 翻页动画）</small></h4><div class="strip sm" id="al_hair"></div>
+    <h4>5. 工厂服装 8 种 · 动作 16 种 <small>小夏的服装 / 算盘宝的动作</small></h4><div class="strip" id="al_fac"></div>
+    <h4>6. 系列场景图 <small>最优化入门篇</small></h4><div class="strip sc" id="al_scene"></div>
+    <h4>7. 角色数据库 <small>表情和动作的规格由 Excel 数据库（db/ 文件夹）管理</small></h4>
+    <p class="note">原始资料：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/" target="_blank" rel="noopener">果蝇实验室角色表情库</a>（表情 · 动作 · 3D · 发型 · 工厂 · 场景 · 数据库）</p>
+  </details>
+
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页汇集了出现的概念、方法、生物对应、论点和开放问题。可以搜索，点击条目查看相邻关系，并通过“前往查看解释”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页内容（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "zh": "提示词"}, "page": "index", "anchor": "#cases", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "zh": "告诉 AI 要生成什么内容的文字。"}}, {"id": "lab:concept/dashboards", "type": "Concept", "label": {"ko": "대시보드", "en": "Dashboards", "zh": "仪表盘"}, "page": "index", "anchor": "#main", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "dl", "data"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/attitude", "type": "Concept", "label": {"ko": "자세", "en": "Attitude (orientation)", "zh": "姿态"}, "page": "index", "anchor": "#al_motion", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 어느 쪽을 보고 얼마나 기울었는지.", "zh": "物体朝向哪一侧、倾斜了多少。"}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "zh": "提示工程"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dashboards", "type": "Topic", "label": {"ko": "대시보드", "en": "Dashboards", "zh": "仪表盘"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "zh": "微积分与优化数学"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:concept/dashboards", "p": "lab:broader", "o": "lab:topic/dashboards", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/attitude", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#al_motion", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/12","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"움직이는 공장 대시보드 — matplotlib 애니메이션 실습","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"움직이는 공장 대시보드 — matplotlib 애니메이션 실습","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/dashboards"},{"@id":"lab:concept/attitude"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/dashboards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"대시보드","@language":"ko"},{"@value":"Dashboards","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/dashboards"}],"skos:broader":[{"@id":"lab:topic/dashboards"}]},{"@id":"lab:concept/attitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자세","@language":"ko"},{"@value":"Attitude (orientation)","@language":"en"}],"skos:definition":[{"@value":"물체가 어느 쪽을 보고 얼마나 기울었는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#al_motion","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dashboards","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대시보드","@language":"ko"},{"@value":"Dashboards","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "动态工厂仪表盘 —— matplotlib 动画实习", "number": "12", "series": "动态工厂仪表盘 —— matplotlib 动画实习", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/dashboards", "lab:concept/attitude"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/moving_factory_dashboard/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 动态工厂仪表盘——matplotlib 动画实践。动态工厂仪表盘——matplotlib 动画实践，v1.1。", "title_ko": "움직이는 공장 대시보드 — matplotlib 애니메이션 실습", "series_ko": "움직이는 공장 대시보드 — matplotlib 애니메이션 실습", "suggestedCitation_ko": "안상선 (2026). 움직이는 공장 대시보드 — matplotlib 애니메이션 실습. 움직이는 공장 대시보드 — matplotlib 애니메이션 실습, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">
+    文字 · <b>安尚善</b>（(株)M-Robo 代表）· <a href="mailto:sangsun.ahn@gmail.com">sangsun.ahn@gmail.com</a><br>
+    © 2026 安尚善（Ahn, Sang-Sun）。All rights reserved. 禁止未经许可的复制与传播。<br>
+    10 张卡片参考了 @eeanimation 的「Animation with Matplotlib」卡片结构，并以工厂案例重新撰写。工厂数字（振动、温度、重量、产量）均为练习用虚构值。
+    算盘宝是研究室角色，剧中台词只是比喻，不构成投资建议。
+  </footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script id="data" type="application/json">[{"id": "repeat", "src": "01/10", "case": "sf", "host": "doc", "pose": "factory/doc_U01", "motion": "D1", "cmd": "FuncAnimation(fig, update, frames=N)", "title": "动画就是把同一张图一点点修改后反复重画", "hello": "今天第一节课由我来讲。动画的秘密只有一个!", "desc": "想想漫画翻页书吧。每页的画都有一点不同,快速翻动就会动起来。电脑也一样:画布(figure)只画一次,然后每一帧只改线上的数字再显示出来。我们用智能工厂传送带电机上振动传感器的图来做演示。每过一帧,波浪都会向旁边推移 Δ。", "points": ["画布只画一次", "在 update(k) 中只改变线上的数字", "FuncAnimation 会把帧号 0, 1, 2 … 依次传给它"], "words": [["frame(帧)", "翻动书的一页,即一帧画面。"], ["update", "接收帧号、把图改成该帧样子的函数。"], ["振动传感器", "用数字发送电机振动程度的装置。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\n# 传送带电机的振动传感器(练习用的波浪信号)\nt = np.linspace(0, 2*np.pi, 200)                      # 横轴:时间\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)  # 画布只画一次\nax.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Conveyor vibration sensor\",\n       xlabel=\"time\", ylabel=\"vibration\")\n\nN = 40                                 # 帧数\ndelta = 2*np.pi / N                    # 每帧推移的量\ndef update(k):                         # 第 k 帧\n    line.set_ydata(np.sin(t - k*delta))   # 只改变线的数字(y)\n    return line,\n\nani = FuncAnimation(fig, update, frames=N, interval=50, blit=True)\nprint(\"frames:\", N, \"| delta:\", round(delta, 4), \"| one cycle =\", round(N*delta, 4), \"rad\")\n\nplt.close()            # 关闭,避免 Colab 多出一张静止图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["只改变已有线的 y 数字的命令(以 set_ 开头)", "依次传入帧号的工具名称(在最上面的 import 行)", "保存帧数的变量名(一个大写字母)"], "lab": "repeat", "mission": "把 Δ 滑块拉到 0.30 以上，看看波纹要几帧才转一圈，西娅来数一数。", "talk": [["doc", "doc_front", "下面的哈鲁发型 20 张图也是帧。逐张翻看,发型就会变化成动画。"], ["sia", "sia_explain", "画图一次,传入帧号,改变数字。顺序已写好。"], ["moa", "moa_sparkle", "传感器的波浪真的在流动!"]], "prompt_html": "你是亲切的网页开发老师。请按以下条件做一个 HTML 文件。\n- 主题:智能工厂传送带电机的“振动传感器”实时图\n- 画面:白色背景,上方标题,中间一个 canvas 线图,下方有 [播放/暂停] 按钮和“推移量 Δ”滑块(0.05~0.6)\n- 运动:图框只画一次;每 0.05 秒把帧号 k 加 1,用 y = sin(x − k·Δ) 只重画线\n- 在图的右上角大字显示当前帧号 k\n- 不使用外部库,只用 HTML·CSS·JavaScript 做成一个文件\n- 为初中生能读懂,代码加中文注释", "prompt_py": "请写一段可在 Google Colab 直接运行的 Python 代码。\n- 主题:智能工厂传送带电机振动传感器图向旁边流动的动画\n- 使用 matplotlib 的 FuncAnimation,图框(fig, ax, line)只创建一次\n- 在 update(k) 中只用 line.set_ydata 改 y 值。帧数 40,y = sin(t − k·2π/40)\n- 结果存入 ani 变量,最后两行用 plt.close() 和 HTML(ani.to_jshtml())\n- 图表标题与坐标轴文字用英文,代码注释用简单的中文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "是否包含帧数 40 和每帧推移量 2π/40?"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\n# 传送带电机的振动传感器(练习用的波浪信号)\nt = np.linspace(0, 2*np.pi, 200)                      # 横轴:时间\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)  # 画布只画一次\nax.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Conveyor vibration sensor\",\n       xlabel=\"time\", ylabel=\"vibration\")\n\nN = 40                                 # 帧数\ndelta = 2*np.pi / N                    # 每帧推移的量\ndef update(k):                         # 第 k 帧\n    line.___①(np.sin(t - k*delta))   # 只改变线的数字(y)\n    return line,\n\nani = ___②(fig, update, frames=___③, interval=50, blit=True)\nprint(\"frames:\", N, \"| delta:\", round(delta, 4), \"| one cycle =\", round(N*delta, 4), \"rad\")\n\nplt.close()            # 关闭,避免 Colab 多出一张静止图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["set_ydata", "FuncAnimation", "N"], "output": "frames: 40 | delta: 0.1571 | one cycle = 6.2832 rad", "img": "assets/img/repeat.gif", "data": {}}, {"id": "scene", "src": "02/10", "case": "cement", "host": "asst", "pose": "factory/asst_U03", "motion": "A1", "cmd": "fig, ax = plt.subplots() · line, = ax.plot(…)", "title": "舞台只搭一次：Figure · Axes · Line2D", "hello": "我们在水泥窑前。很热,所以穿上了防热服!先从图的三个部分开始了解。", "desc": "把图想象成一个舞台剧。Figure 是整个剧院,Axes 是画有刻度的舞台,Line2D 是在舞台上表演的演员。水泥窑(回转窑)长约 60 m,内部各处温度不同。最热的地方接近 1,450 ℃。ax.plot() 会把演员装进“列表”返回,所以用 line, = 这样的逗号取出一个。舞台大小(坐标轴范围)一开始定好,就不会晃动。", "points": ["Figure = 剧院,Axes = 舞台,Line2D = 演员", "逗号(line, =)从列表中取出一个演员", "定好坐标轴范围,画面就不会晃动"], "words": [["回转窑", "烧制水泥原料的长圆筒窑炉,缓慢转动。"], ["坐标轴范围 (xlim·ylim)", "图上横纵数字的起点和终点。"], ["列表 (list)", "按顺序装多个东西的盒子。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)                           # 窑长 0~60 m\ntemp = 200 + 1250*np.exp(-((x - 45)/10)**2)           # 练习用温度形状(最热处 45 m)\n\nfig, ax = plt.subplots(figsize=(6, 3))                # Figure(剧院)与 Axes(舞台)\nresult = ax.plot(x, temp, color=\"#c2410c\", lw=2)      # 演员装进列表返回\nprint(\"ax.plot ->\", type(result).__name__, \"of\", len(result))\nline, = result                                       # 用逗号取出一个演员\nprint(\"line    ->\", type(line).__name__)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\",\n       ylabel=\"temperature (C)\", title=\"Cement kiln temperature\")\nprint(\"hottest:\", round(x[temp.argmax()], 1), \"m,\", round(temp.max()), \"C\")\nplt.show()", "blanks": ["从列表中取出一个的一个符号", "温度轴的起始数字(从 0 ℃ 开始显示)"], "lab": "scene", "mission": "关掉'范围固定'再播放。如果看到刻度在跳舞，就重新打开并暂停下来看看。", "talk": [["asst", "asst_report", "最热处在 45 m 附近(44.9 m),1,450 ℃。下面的运行结果也一样。"], ["moa", "moa_think", "line 后面的逗号不是打错了吗?"], ["asst", "asst_smile", "没有打错。演员是装在列表里返回的,所以用逗号取出一个。"]], "prompt_html": "请做一个 HTML 文件,实现“水泥窑温度图”页面。\n- 白色背景,标题“水泥窑温度”\n- 在 canvas 上画线图:横轴 0~60 m(窑的位置),纵轴 0~1600 ℃。温度 = 200 + 1250 × exp(−((x−45)/10)²)\n- 用 3 个按钮强调图的三个部分:按 [Figure] 高亮整个画面,[Axes] 高亮带刻度的图框,[Line] 给线加橙色边框和标签\n- 用“燃料量”滑块(0.3~3)改变温度高度,取消“固定坐标轴范围”复选框后纵轴每次自动重新适配\n- 不使用外部库,加中文注释,面向初中生", "prompt_py": "请写一段可在 Colab 直接运行的 matplotlib 代码。\n- 水泥窑(长 0~60 m)的温度图。温度 = 200 + 1250*exp(-((x-45)/10)**2)\n- 用 fig, ax = plt.subplots() 创建,并打印 ax.plot 返回值的类型和长度\n- 用 line, = 这样的逗号取出一条线,并打印其类型\n- 坐标轴范围固定为 x 0~60、y 0~1600,轴名和标题用英文\n- 打印最热位置和温度。注释用简单的中文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "最热处是否显示为 45 m、1,450 ℃?"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)                           # 窑长 0~60 m\ntemp = 200 + 1250*np.exp(-((x - 45)/10)**2)           # 练习用温度形状(最热处 45 m)\n\nfig, ax = plt.subplots(figsize=(6, 3))                # Figure(剧院)与 Axes(舞台)\nresult = ax.plot(x, temp, color=\"#c2410c\", lw=2)      # 演员装进列表返回\nprint(\"ax.plot ->\", type(result).__name__, \"of\", len(result))\nline___① = result                                       # 用逗号取出一个演员\nprint(\"line    ->\", type(line).__name__)\nax.set(xlim=(0, 60), ylim=(___②, 1600), xlabel=\"kiln position (m)\",\n       ylabel=\"temperature (C)\", title=\"Cement kiln temperature\")\nprint(\"hottest:\", round(x[temp.argmax()], 1), \"m,\", round(temp.max()), \"C\")\nplt.show()", "answers": [",", "0"], "output": "ax.plot -> list of 1\nline    -> Line2D\nhottest: 44.9 m, 1450 C", "img": "assets/img/scene.png", "data": {}}, {"id": "update", "src": "03/10", "case": "cement", "host": "fly", "pose": "factory/fly_U04", "motion": "F1", "cmd": "def update(frame): line.set_ydata(…)", "title": "update 函数：演员不变，只换数字", "hello": "我穿着检修服来了。我要画出窑内最热位置来回移动的情况。", "desc": "原料进入速度变化时,窑内最热的位置会前后轻微移动。update(frame) 接收帧号,计算该帧的“最热位置”,再用 set_ydata 只改变已有线的数字。如果每帧都调用 ax.plot,线不会被擦掉,会一直叠加。return line, 是告诉系统“这个演员变了”。", "points": ["frame 编号 → 该帧的状态(最热位置)", "set_ydata 修改已有的线(不画新线)", "用 return 告诉系统哪个对象变了"], "words": [["set_ydata", "只改变线的纵向(y)数字的命令。"], ["return", "函数完成工作并返回结果的语句。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)\ndef kiln(peak):                                       # 最热位置为 peak(m) 时的温度\n    return 200 + 1250*np.exp(-((x - peak)/10)**2)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(x, kiln(45), color=\"#c2410c\", lw=2.5)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\", ylabel=\"temperature (C)\",\n       title=\"Kiln hot zone moving\")\n\ndef update(frame):\n    peak = 45 + 6*np.sin(2*np.pi*frame/120)           # 最热位置在 39~51 m 之间往复\n    line.set_ydata(kiln(peak))                       # 只改变已有线的数字\n    return line,\n\nfor f in (0, 30, 60, 90):\n    print(f\"frame {f:3d} -> hot zone at {45 + 6*np.sin(2*np.pi*f/120):.1f} m\")\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=True)\nprint(\"lines in ax:\", len(ax.lines))\n\nplt.close()            # 关闭,避免 Colab 多出一张静止图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["只改变线的 y 数字的命令", "被改变的线(演员)变量名", "帧数(最热位置往返一次所用的帧数)"], "lab": "update", "mission": "换成'每次 ax.plot（错误）'播放 3 秒，看线条会累积到多少条，小夏会读出来。", "talk": [["fly", "fly_point", "如果每帧调用 ax.plot 会怎样?不擦掉,一直叠加。3 秒就是 90 条线。"], ["sia", "sia_think", "frame 只是个数字,怎么变成帧的?"], ["fly", "fly_type", "update 里有把数字变成“最热位置”的公式。数字 → 状态 → 画面。"]], "prompt_html": "请做一个 HTML 文件,实现“窑内最热位置”移动的图。\n- 白色背景,canvas 线图(横轴 0~60 m,纵轴 0~1600 ℃)\n- 帧号 frame 取 0~119,最热位置 peak = 45 + 6·sin(2π·frame/120),温度 = 200 + 1250·exp(−((x−peak)/10)²)\n- 两个选择框:“只改线(正确)”只重画一条线;“每次新画(错误)”不擦掉旧线,逐渐淡化叠加,并在画面上显示线的条数\n- [播放/暂停]、[单帧] 按钮和帧号滑条\n- 不使用外部库,加中文注释", "prompt_py": "请写一段 Colab 用的 matplotlib 动画代码。\n- 水泥窑温度图(横轴 0~60 m,纵轴 0~1600 C),最热位置 peak 按 45 + 6*sin(2*pi*frame/120) 移动\n- 线只创建一次,update 中只用 line.set_ydata,并 return line,\n- frames=120,interval=33,blit=True。打印帧 0、30、60、90 时的 peak 位置\n- 最后两行是 plt.close() 和 HTML(ani.to_jshtml())。轴文字用英文,注释用简单的中文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "update 里没有 ax.plot 吧?(有的话线会叠加)"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nx = np.linspace(0, 60, 300)\ndef kiln(peak):                                       # 最热位置为 peak(m) 时的温度\n    return 200 + 1250*np.exp(-((x - peak)/10)**2)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(x, kiln(45), color=\"#c2410c\", lw=2.5)\nax.set(xlim=(0, 60), ylim=(0, 1600), xlabel=\"kiln position (m)\", ylabel=\"temperature (C)\",\n       title=\"Kiln hot zone moving\")\n\ndef update(frame):\n    peak = 45 + 6*np.sin(2*np.pi*frame/120)           # 最热位置在 39~51 m 之间往复\n    line.___①(kiln(peak))                       # 只改变已有线的数字\n    return ___②,\n\nfor f in (0, 30, 60, 90):\n    print(f\"frame {f:3d} -> hot zone at {45 + 6*np.sin(2*np.pi*f/120):.1f} m\")\nani = FuncAnimation(fig, update, frames=___③, interval=33, blit=True)\nprint(\"lines in ax:\", len(ax.lines))\n\nplt.close()            # 关闭,避免 Colab 多出一张静止图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["set_ydata", "line", "120"], "output": "frame   0 -> hot zone at 45.0 m\nframe  30 -> hot zone at 51.0 m\nframe  60 -> hot zone at 45.0 m\nframe  90 -> hot zone at 39.0 m\nlines in ax: 1", "img": "assets/img/update.gif", "data": {}}, {"id": "funcanim", "src": "04/10", "case": "mfg", "host": "robo", "pose": "factory/robo_U06", "motion": "R1", "cmd": "ani = FuncAnimation(fig, update, frames=240, interval=33, blit=True)", "title": "用 FuncAnimation 连起来，并一定要接住 ani", "hello": "滴滴。今天穿生产管理背心。我来一帧一格地数包装线上的箱子。", "desc": "FuncAnimation 是连接画布和 update 函数的“导演”。frames=240 时会依次拍摄帧 0 到 239。interval=33 表示帧与帧之间等待 33 毫秒(0.033 秒),相当于每秒约 30 帧(30 fps)。blit=True 只重绘变化的部分,速度更快。另外,一定要把结果存入 ani 之类的变量。不存的话,Python 会把它当作无用对象清理掉,画面就停了。", "points": ["frames=240 → update 接收 0~239", "interval=33 → 每秒请求约 30 帧", "用 ani = … 保存,动画才会持续"], "words": [["fps", "每秒显示的帧数(frames per second)。"], ["毫秒 (ms)", "1초의 1000분의 1이에요. 33 ms ≈ 0.033초."], ["blit", "只重绘变化部分的快速方法。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nspacing, speed = 1.5, 0.05                            # 箱子之间的间距(m),每帧移动的距离(m)\nstart = np.arange(8)*spacing                          # 8 个箱子的初始位置\nfig, ax = plt.subplots(figsize=(6, 2.6))\nax.plot([0, 12], [0, 0], color=\"#555\", lw=8)          # 传送带\nboxes = ax.scatter(start, np.full(8, 0.4), marker=\"s\", s=300, color=\"#d98e22\")\ncount = ax.text(0.02, 0.85, \"\", transform=ax.transAxes, fontsize=12)\nax.set(xlim=(0, 12), ylim=(-1, 1.6), yticks=[], xlabel=\"line position (m)\", title=\"Packing line\")\n\ndef update(frame):\n    pos = start + frame*speed                         # 每帧向右移动\n    boxes.set_offsets(np.c_[pos % 12, np.full(8, 0.4)])\n    count.set_text(f\"packed: {int((pos // 12).sum())}\")    # 越过终点(12 m)的箱子数\n    return boxes, count\n\nani = FuncAnimation(fig, update, frames=240, interval=33, blit=True)   # 一定要存入 ani!\nprint(\"frames 0 ..\", 239, \"| requested fps =\", round(1000/33, 1))\nprint(\"one loop =\", round(240*33/1000, 2), \"s | packed after 240 frames:\", int(((start + 239*speed)//12).sum()))\n\nplt.close()            # 关闭,避免 Colab 多出一张静止图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["连接 update 与图的“导演”名称", "帧数(0~239)", "帧与帧之间的等待时间(毫秒,约 30 fps)"], "lab": "funcanim", "mission": "把 interval 改成 100 ms，看'实际 fps'。然后按'丢掉 ani'，看看会发生什么。", "talk": [["robo", "robo_calc", "滴滴。1000 ÷ 33 = 30.3。每秒请求约 30 张箱子图。"], ["moa", "moa_report", "如果不写 ani =,只写 FuncAnimation(…) 会怎样?"], ["robo", "robo_blush", "……如果没人抓住它,清洁工会把它收走。箱子就会停在原地。"]], "prompt_html": "用一个 HTML 文件做一个“包装线箱子计数”画面。\n- 白色背景，灰色传送带（0~12 m）上有 8 个橙色箱子，间隔 1.5 m，每一帧向右移动 0.05 m。超过 12 m 就回到 0 m，“包装完成”数字加 1。\n- 2 个滑块：frames（30~240）、interval（10~200 ms）。画面上同时显示“请求 fps = 1000 / interval”和实际测得的 fps。\n- 下方画一条帧编号带（frames 个格子），当前帧的格子标成红色。\n- 按 [ani 丢弃] 按钮，画面停止并显示“已停止：没有任何东西在接住它”；按 [重新装入] 恢复。\n- 不使用外部库，注释用韩语。", "prompt_py": "写一段 Colab 用的 matplotlib 动画代码。\n- 包装线：灰色传送带（0~12 m）上 8 个橙色方块（间隔 1.5 m），每一帧向右移动 0.05 m，超过 12 m 时从头开始（取余 %）。\n- 箱子只用 ax.scatter 创建一次，update 里只通过 set_offsets 改位置。\n- 左上角文字显示已经越过 12 m 的箱子数（packed）。\n- ani = FuncAnimation(fig, update, frames=240, interval=33, blit=True)，并 print 请求的 fps。\n- 最后两行是 plt.close() 和 HTML(ani.to_jshtml())。坐标轴文字用英文，注释用简单的韩语。", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "是用 scatter 创建一次箱子，再用 set_offsets 移动吗？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nspacing, speed = 1.5, 0.05                            # 箱子之间的间距(m)，每一帧移动的距离(m)\nstart = np.arange(8)*spacing                          # 8 个箱子的初始位置\nfig, ax = plt.subplots(figsize=(6, 2.6))\nax.plot([0, 12], [0, 0], color=\"#555\", lw=8)          # 传送带\nboxes = ax.scatter(start, np.full(8, 0.4), marker=\"s\", s=300, color=\"#d98e22\")\ncount = ax.text(0.02, 0.85, \"\", transform=ax.transAxes, fontsize=12)\nax.set(xlim=(0, 12), ylim=(-1, 1.6), yticks=[], xlabel=\"line position (m)\", title=\"Packing line\")\n\ndef update(frame):\n    pos = start + frame*speed                         # 每一帧向右移动\n    boxes.set_offsets(np.c_[pos % 12, np.full(8, 0.4)])\n    count.set_text(f\"packed: {int((pos // 12).sum())}\")    # 越过终点(12 m)的箱子数\n    return boxes, count\n\nani = ___①(fig, update, frames=___②, interval=___③, blit=True)   # 要放进 ani 里！\nprint(\"frames 0 ..\", 239, \"| requested fps =\", round(1000/33, 1))\nprint(\"one loop =\", round(240*33/1000, 2), \"s | packed after 240 frames:\", int(((start + 239*speed)//12).sum()))\n\nplt.close()            # 防止 Colab 里多出一张停住的图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["FuncAnimation", "240", "33"], "output": "frames 0 .. 239 | requested fps = 30.3\none loop = 7.92 s | packed after 240 frames: 7", "img": "assets/img/funcanim.gif", "data": {}}, {"id": "loop", "src": "05/10", "case": "sf", "host": "sia", "pose": "factory/sia_U02", "motion": "S1", "cmd": "phase = 2*np.pi*np.arange(N)/N", "title": "时间与循环：无缝转一圈", "hello": "我穿着防护服来了。我按顺序给你整理机械臂电机转一圈的样子。", "desc": "保存的视频长度 = 帧数 ÷ fps。120 帧以每秒 30 帧播放就是 4 秒。把电机角度用 np.arange(N)/N 来分，就会得到从 0° 到 360° 之前的 120 格。最后一帧之后再回到 0° 也会衔接得很自然。np.linspace(0, 2π, N) 会把终点(360°)也包含进去，于是 0° 和 360°（同一个画面）连续出现两次，就会有一次“卡顿”。我那个在右上角 8 个方向旋转的 3D 模型也是同样的道理：8 张 → 回到第 1 张。", "points": ["视频长度 = 帧数 ÷ fps = 120 ÷ 30 = 4 秒", "终点(360°)要去掉，循环才会平滑", "画面间隔目标 = 1000 ÷ fps ms"], "words": [["相位 (phase)", "表示一圈中现在位于哪里的角度。2π = 360°。"], ["np.arange(N)", "生成 0, 1, 2, …, N−1。不包含 N。"], ["np.linspace(a, b, N)", "在 a 到 b（包含 b）之间平均分成 N 份。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nfps, N = 30, 120\nphase = 2*np.pi*np.arange(N) / N                   # 去掉终点(2π)，得到 120 格\nbad = np.linspace(0, 2*np.pi, N)                      # 如果包含终点呢？\nprint(\"duration =\", N/fps, \"s\")\nprint(\"good: last angle =\", round(np.degrees(phase[-1]), 1), \"deg\")\nprint(\"bad : last angle =\", round(np.degrees(bad[-1]), 1), \"deg -> same picture as frame 0\")\n\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 3.2))\nth = np.linspace(0, 2*np.pi, 100)\na1.plot(np.cos(th), np.sin(th), color=\"#0b7a86\")\narm, = a1.plot([], [], lw=4, color=\"#1C2620\")\ntip, = a1.plot([], [], \"o\", ms=10, color=\"#c93030\")\na1.set(xlim=(-1.3, 1.3), ylim=(-1.3, 1.3), aspect=\"equal\", title=\"Robot arm motor\")\nt = np.linspace(0, 2*np.pi, 200)\nwave, = a2.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\na2.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Position sensor\")\nfig.tight_layout()\n\ndef update(frame):\n    p = phase[frame]                               # 这一帧的角度\n    arm.set_data([0, np.cos(p)], [0, np.sin(p)])\n    tip.set_data([np.cos(p)], [np.sin(p)])\n    wave.set_ydata(np.sin(t - p))\n    return arm, tip, wave\n\nani = FuncAnimation(fig, update, frames=N, interval=1000/fps, blit=True)\n\nplt.close()            # 防止 Colab 里多出一张停住的图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["除数：总帧数（要去掉终点的话不是 N−1 吗？）", "update 收到的帧编号", "用 fps 算出每帧的间隔(ms)"], "lab": "loop", "mission": "打开'包含终点（linspace）'再播放。最后一格和第一格画面相同，会被标成红色，数一数。", "talk": [["sia", "sia_explain", "120 格的话每格 3°，最后一格是 357°。"], ["sia", "sia_doze", "4 秒的动画一直循环… 有点犯困…"], ["moa", "moa_cheer", "诗雅，你看那里停顿了一下！原因是终点。"]], "prompt_html": "用一个 HTML 文件做一个“机械臂电机转一圈”画面。\n- 白色背景。左边：在圆上转动的机械臂（从中心到外侧红点的线），右边：位置传感器波形 sin(x − 角度)\n- 滑块：fps（10~60）、N 帧数（60~240）。画面上显示“视频长度 = N ÷ fps 秒”。\n- 勾选“包含终点”后，角度按 linspace(0, 2π, N) 一直到 360°，并在下方帧条中把第一格和最后一格标红，提示“是同一个画面”。取消勾选则用 2π·i/N。\n- [播放/暂停] 按钮，不使用外部库，注释用韩语。", "prompt_py": "写一段 Colab 用的 matplotlib 动画代码。\n- fps=30，N=120。角度 phase = 2*pi*np.arange(N)/N，同时 print 用 linspace(0, 2*pi, N) 时最后一个角度是多少度，以便比较。\n- 两个图：左边是在圆上转动的机械臂（线 + 末端点，aspect='equal'），右边是 sin(t - 角度) 的波形。\n- update(frame) 里使用 phase[frame]，只用 set_data / set_ydata 修改。interval=1000/fps。\n- print 视频长度 N/fps。最后两行 plt.close()、HTML(ani.to_jshtml())。坐标轴文字用英文。", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "角度是用 np.arange(N)/N 做的吗？（如果用 linspace，终点会重叠）"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nfps, N = 30, 120\nphase = 2*np.pi*np.arange(N) / ___①                   # 去掉终点(2π)，得到 120 格\nbad = np.linspace(0, 2*np.pi, N)                      # 如果包含终点呢？\nprint(\"duration =\", N/fps, \"s\")\nprint(\"good: last angle =\", round(np.degrees(phase[-1]), 1), \"deg\")\nprint(\"bad : last angle =\", round(np.degrees(bad[-1]), 1), \"deg -> same picture as frame 0\")\n\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 3.2))\nth = np.linspace(0, 2*np.pi, 100)\na1.plot(np.cos(th), np.sin(th), color=\"#0b7a86\")\narm, = a1.plot([], [], lw=4, color=\"#1C2620\")\ntip, = a1.plot([], [], \"o\", ms=10, color=\"#c93030\")\na1.set(xlim=(-1.3, 1.3), ylim=(-1.3, 1.3), aspect=\"equal\", title=\"Robot arm motor\")\nt = np.linspace(0, 2*np.pi, 200)\nwave, = a2.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\na2.set(xlim=(0, 2*np.pi), ylim=(-1.2, 1.2), title=\"Position sensor\")\nfig.tight_layout()\n\ndef update(frame):\n    p = phase[___②]                               # 这一帧的角度\n    arm.set_data([0, np.cos(p)], [0, np.sin(p)])\n    tip.set_data([np.cos(p)], [np.sin(p)])\n    wave.set_ydata(np.sin(t - p))\n    return arm, tip, wave\n\nani = FuncAnimation(fig, update, frames=N, interval=___③, blit=True)\n\nplt.close()            # 防止 Colab 里多出一张停住的图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["N", "frame", "1000/fps"], "output": "duration = 4.0 s\ngood: last angle = 357.0 deg\nbad : last angle = 360.0 deg -> same picture as frame 0", "img": "assets/img/loop.gif", "data": {}}, {"id": "trail", "src": "06/10", "case": "fish", "host": "moa", "pose": "factory/moa_U07", "motion": "M1", "cmd": "trail.set_data(px[:i+1], py[:i+1]) · fish.set_data([px[i]], [py[i]])", "title": "一个点与尾巴：留下鱼走过的路", "hello": "我穿着卫生服来到了挑选场！一条鱼沿着传送带滑向格子的路线，我来画出来。", "desc": "鱼沿着传送带前进，然后滑下滑梯落入 B 格。每一帧都预先算好鱼的位置(px, py)，frames=len(px) 全部播放。尾巴（走过的路线）是从开头到现在(px[:i+1])，鱼是现在这一个点(px[i])。即使只有一条鱼，set_data 里也要写成 [x]、[y] 这样的列表。要让横纵比例一致(aspect='equal')，滑梯形状才不会变形。", "points": ["提前算好位置 → frames=len(px)", "尾巴 = 开头~i，鱼 = 只有 i 这一个", "即使只有一个，也要写成 [x]、[y] 列表"], "words": [["切片 px[:i+1]", "就是从列表开头截取到第 i 个。"], ["aspect='equal'", "让横向 1 格和纵向 1 格的长度相同的设置。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\ns = np.linspace(0, 1, 120)                            # 从 0 到 1 的进度 (120 帧)\npx = np.where(s < 0.6, s/0.6*6, 6 + (s - 0.6)/0.4*1.5)          # 先到 6 m 的传送带，然后是滑梯\npy = np.where(s < 0.6, 2.0, 2.0 - ((s - 0.6)/0.4)**2*2.0)       # 从传送带高度 2 m 降到 0 m\n\nfig, ax = plt.subplots(figsize=(5.4, 3.4))\nax.plot([0, 6], [2, 2], color=\"#888\", lw=8, alpha=.5)            # 传送带\nfor x0, name in [(3.2, \"A\"), (6.8, \"B\")]:\n    ax.add_patch(plt.Rectangle((x0, -0.5), 1.4, 0.6, color=\"#cfe0f7\"))\n    ax.text(x0 + 0.7, -0.25, name, ha=\"center\", fontsize=12)\ntrail, = ax.plot([], [], lw=2.5, color=\"#1f6fd6\", label=\"trail\")\nfish,  = ax.plot([], [], \"o\", ms=12, color=\"#f28c28\", label=\"fish\")\nax.set(xlim=(0, 9), ylim=(-0.6, 3), aspect=\"equal\", title=\"Fish sorting line\")\nax.legend(loc=\"upper right\", fontsize=8)\n\ndef update(i):\n    trail.set_data(px[:i+1], py[:i+1])                # 从开头到第 i 个\n    fish.set_data([px[i]], [py[i]])                 # 即使一条鱼也用列表\n    return trail, fish\n\nani = FuncAnimation(fig, update, frames=len(px), interval=33, blit=True)\nprint(\"frames =\", len(px), f\"| fish at frame 60 = ({px[60]:.2f}, {py[60]:.2f}) m | end = ({px[-1]:.1f}, {py[-1]:.1f}) m\")\n\nplt.close()            # 防止 Colab 里多出一张停住的图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["让横纵比例一致的值（包括引号）", "以列表形式给出当前鱼的 x 位置", "与预先计算的位置个数相同的帧数"], "lab": "trail", "mission": "把尾巴改成'最近 20 格'，关掉'等比例'。看看滑梯怎么变形，西娅来确认。", "talk": [["moa", "moa_report", "一条鱼 120 帧的位置都提前收集好了。所以 frames=len(px)。"], ["fly", "fly_point", "只有一条鱼，为什么要加方括号？直接写数字不行吗？"], ["moa", "moa_smile", "set_data 是接收“多个点的列表”的函数，所以即使只有一个点，也要作为一个列表传入。"]], "prompt_html": "用一个 HTML 文件做一个“鱼类挑选线”动画。\n- 白色背景，横向 0~9 m、纵向 −0.6~3 m 坐标。灰色传送带（高度 2 m，0~6 m），下方有 A、B、C 三个格子（浅蓝色方块）。\n- 橙色圆点鱼在 120 帧内沿传送带走到 6 m，然后通过抛物线滑梯落入选中的格子。走过的路线是蓝色线（尾巴）。\n- 选择框：尾巴长度（全部 / 最近 20 格 / 无），目的格子（A/B/C）。复选框“比例一致”关闭时，图形会在画面横向被拉伸而变形。\n- [播放/暂停]，并在下方用文字显示当前鱼的坐标。不使用外部库，注释用韩语。", "prompt_py": "写一段 Colab 用的 matplotlib 动画代码。\n- 一条鱼沿传送带（高度 2 m，0~6 m）前进，然后通过滑梯落到 B 格（x 6.8~8.2 m，底部 0 m）。120 帧的路线预先算好（px、py）。\n- A、B 格用 Rectangle，尾巴用线（trail），鱼用橙色点（fish）。两者都只用空列表创建一次。\n- update(i): trail.set_data(px[:i+1], py[:i+1])，fish.set_data([px[i]], [py[i]])\n- aspect='equal'，frames=len(px)。最后两行 plt.close()、HTML(ani.to_jshtml())。坐标轴文字用英文。", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "鱼是否写成了 [px[i]]、[py[i]] 这样的列表？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\ns = np.linspace(0, 1, 120)                            # 从 0 到 1 的进度 (120 帧)\npx = np.where(s < 0.6, s/0.6*6, 6 + (s - 0.6)/0.4*1.5)          # 先到 6 m 的传送带，然后是滑梯\npy = np.where(s < 0.6, 2.0, 2.0 - ((s - 0.6)/0.4)**2*2.0)       # 从传送带高度 2 m 降到 0 m\n\nfig, ax = plt.subplots(figsize=(5.4, 3.4))\nax.plot([0, 6], [2, 2], color=\"#888\", lw=8, alpha=.5)            # 传送带\nfor x0, name in [(3.2, \"A\"), (6.8, \"B\")]:\n    ax.add_patch(plt.Rectangle((x0, -0.5), 1.4, 0.6, color=\"#cfe0f7\"))\n    ax.text(x0 + 0.7, -0.25, name, ha=\"center\", fontsize=12)\ntrail, = ax.plot([], [], lw=2.5, color=\"#1f6fd6\", label=\"trail\")\nfish,  = ax.plot([], [], \"o\", ms=12, color=\"#f28c28\", label=\"fish\")\nax.set(xlim=(0, 9), ylim=(-0.6, 3), aspect=___①, title=\"Fish sorting line\")\nax.legend(loc=\"upper right\", fontsize=8)\n\ndef update(i):\n    trail.set_data(px[:i+1], py[:i+1])                # 从开头到第 i 个\n    fish.set_data(___②, [py[i]])                 # 即使一条鱼也用列表\n    return trail, fish\n\nani = FuncAnimation(fig, update, frames=___③, interval=33, blit=True)\nprint(\"frames =\", len(px), f\"| fish at frame 60 = ({px[60]:.2f}, {py[60]:.2f}) m | end = ({px[-1]:.1f}, {py[-1]:.1f}) m\")\n\nplt.close()            # 防止 Colab 里多出一张停住的图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["\"equal\"", "[px[i]]", "len(px)"], "output": "frames = 120 | fish at frame 60 = (5.04, 2.00) m | end = (7.5, 0.0) m", "img": "assets/img/trail.gif", "data": {}}, {"id": "multi", "src": "07/10", "case": "fish", "host": "x1", "pose": "3d/x1_explain", "motion": "X1A", "cmd": "label = ax.text(…, transform=ax.transAxes) · init_func=init", "title": "多个演员：重量曲线和等级文字一起", "hello": "(闪光) 第一次见面。名字还是秘密，不过今天我也来解释。秤前面就是我的位置。", "desc": "挑选场的秤依次称 40 条鱼的重量。1.2 kg 以上为 L 级，0.7 kg 以上为 M 级，比这更轻则为 S 级。在一个 update 里同时更新重量线和“第几条鱼、多少 kg、什么等级”的文字。文字用 ax.text 创建，并设置 transform=ax.transAxes，这样坐标系左下角是 (0,0)、右上角是 (1,1)，位置固定。blit=True 时，必须 return 所有变化的对象。漏掉任何一个，那个对象就会在屏幕上保持不动。", "points": ["用一个 update 同时修改线和文字", "blit=True 时要把变化的对象全部 return", "用 init_func 把开始画面弄干净"], "words": [["transAxes", "以图的坐标系为基准的 (0,0)~(1,1)。与数据数值无关，始终在同一位置。"], ["init_func", "第一帧之前只调用一次的“准备”函数。"], ["等级", "按重量划分的大小等级 S·M·L。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(3)\nw = rng.normal(0.9, 0.35, 40).clip(0.2, 1.8).round(2)   # 40 条鱼的重量 (kg, 练习用的编造数值)\ndef grade(kg):\n    return \"L\" if kg >= 1.2 else (\"M\" if kg >= 0.7 else \"S\")\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.axhline(1.2, color=\"#c93030\", ls=\"--\", lw=1); ax.axhline(0.7, color=\"#d98e22\", ls=\"--\", lw=1)\nline, = ax.plot([], [], \"o-\", ms=4, color=\"#1f6fd6\")\nlabel = ax.text(0.02, 0.88, \"\", transform=ax.transAxes, fontsize=12, color=\"#c93030\")\nax.set(xlim=(0, 40), ylim=(0, 2), xlabel=\"fish #\", ylabel=\"weight (kg)\", title=\"Fish grading scale\")\n\ndef init():\n    label.set_text(\"\")\n    return line, label\n\ndef update(i):\n    line.set_data(np.arange(i+1), w[:i+1])\n    label.set_text(f\"fish {i}: {w[i]} kg -> grade {grade(w[i])}\")\n    return line, label                               # 把所有变化的演员都返回\n\nani = FuncAnimation(fig, update, frames=40, init_func=init, interval=150, blit=True)\ng = [grade(k) for k in w]\nprint(\"S:\", g.count(\"S\"), \"| M:\", g.count(\"M\"), \"| L:\", g.count(\"L\"), \"| heaviest:\", w.max(), \"kg\")\n\nplt.close()            # 关掉 Colab 里停住的图，免得多出一张\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["图表格子的位置 (ax 的什么?)", "第二个变化的演员 (文字)", "准备函数的名字"], "lab": "multi", "export": ["w"], "mission": "打开'return 里去掉 label'。文字冻住了吗？再关掉看看会不会恢复，茉雅来确认。", "talk": [["x1", "x1_smile", "线和文字，两个演员。两个都要放在出席名单(return)里，才会上台。"], ["asst", "asst_shock", "咦？把 label 从 return 里拿掉，等级文字就不动了！"], ["x1", "x1_joy", "(闪光) 对。不在名单上，就不会再重画它。"]], "prompt_html": "用一个 HTML 文件做一个\"鱼的等级秤\"仪表板。\n- 白色背景，折线图(横轴鱼号 0~40，纵轴重量 0~2 kg)。1.2 kg(红)、0.7 kg(橙)处画虚线基准线\n- 40 条鱼的重量按平均 0.9、波动 0.35 左右编造(0.2~1.8 kg)，每个场景增加一条鱼的点和线\n- 图表左上角显示\"鱼 12: 1.31 kg → L 等级\"之类的文字，右边显示 S·M·L 数量的柱状图\n- 复选框\"停止更新文字(从 return 中移除)\"开启后，图表继续移动但文字冻结，用来演示 blit 的错误\n- 不使用外部库，中文注释", "prompt_py": "请写一段 Colab 用的 matplotlib 动画代码。\n- rng = np.random.default_rng(3) 用 normal(0.9, 0.35) 生成 40 条鱼的重量，裁剪到 0.2~1.8 后保留两位小数\n- 等级：1.2 及以上为 L，0.7 及以上为 M，其余为 S。两条基准线用 axhline 虚线\n- 线(line)和文字(label = ax.text(..., transform=ax.transAxes))只创建一次，在 init 和 update 函数中都更新后返回 return line, label\n- FuncAnimation(..., frames=40, init_func=init, interval=150, blit=True)。打印 S·M·L 数量\n- 最后两行 plt.close()、HTML(ani.to_jshtml())。图表文字用英文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "update 的 return 里 line 和 label 都有吗？"], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(3)\nw = rng.normal(0.9, 0.35, 40).clip(0.2, 1.8).round(2)   # 40 条鱼的重量 (kg, 练习用的编造数值)\ndef grade(kg):\n    return \"L\" if kg >= 1.2 else (\"M\" if kg >= 0.7 else \"S\")\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.axhline(1.2, color=\"#c93030\", ls=\"--\", lw=1); ax.axhline(0.7, color=\"#d98e22\", ls=\"--\", lw=1)\nline, = ax.plot([], [], \"o-\", ms=4, color=\"#1f6fd6\")\nlabel = ax.text(0.02, 0.88, \"\", transform=___①, fontsize=12, color=\"#c93030\")\nax.set(xlim=(0, 40), ylim=(0, 2), xlabel=\"fish #\", ylabel=\"weight (kg)\", title=\"Fish grading scale\")\n\ndef init():\n    label.set_text(\"\")\n    return line, label\n\ndef update(i):\n    line.set_data(np.arange(i+1), w[:i+1])\n    label.set_text(f\"fish {i}: {w[i]} kg -> grade {grade(w[i])}\")\n    return line, ___②                               # 把所有变化的演员都返回\n\nani = FuncAnimation(fig, update, frames=40, init_func=___③, interval=150, blit=True)\ng = [grade(k) for k in w]\nprint(\"S:\", g.count(\"S\"), \"| M:\", g.count(\"M\"), \"| L:\", g.count(\"L\"), \"| heaviest:\", w.max(), \"kg\")\n\nplt.close()            # 关掉 Colab 里停住的图，免得多出一张\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["ax.transAxes", "label", "init"], "output": "S: 9 | M: 23 | L: 8 | heaviest: 1.8 kg", "img": "assets/img/multi.gif", "data": {"w": [1.61, 0.2, 1.05, 0.7, 0.74, 0.82, 0.2, 0.82, 0.6, 1.8, 0.98, 0.78, 0.8, 0.67, 0.53, 0.76, 1.07, 0.82, 1.24, 0.83, 0.91, 1.44, 1.09, 0.72, 0.84, 1.09, 1.58, 0.81, 0.81, 1.25, 0.59, 0.8, 1.21, 1.1, 0.93, 1.13, 0.2, 1.26, 0.56, 0.32]}}, {"id": "field", "src": "08/10", "case": "cement", "host": "x2", "pose": "3d/x2_explain", "motion": "X2A", "cmd": "im = ax.imshow(…, vmin=150, vmax=350) · im.set_data(…)", "title": "整张色图动起来：窑炉外壁热成像", "hello": "(…) 眼镜反光的那位是我。我用热成像相机看窑炉的外壳。", "desc": "窑炉(回转窑)会慢慢转动。用热成像相机拍外壳，热的地方显示为红色，不那么热的地方显示为蓝色。我们不用线，而是用一张色块图(imshow)作为演员，每个场景用 im.set_data 只替换数字表。用 vmin=150、vmax=350 固定颜色范围，这样\"红 = 350 ℃ 附近\"在每个场景都一致。如果不固定范围，那个场景里最高的值总会是最深的红色，温度下降了颜色也不变，很容易被误导。", "points": ["imshow 一次，用 set_data 只替换数字表", "窑炉转动时，热的带子会向侧面流动", "固定 vmin·vmax = 各场景之间可以比较颜色"], "words": [["热成像", "用颜色显示温度的照片。"], ["imshow", "把数字表(二维数组)画成色块的命令。"], ["vmin·vmax", "对应最蓝颜色和最红颜色的数值。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nu = np.linspace(0, 2*np.pi, 100)\nX, Y = np.meshgrid(u, u)                              # 横轴: 窑炉长度方向, 纵轴: 圆周方向\ndef shell(i):                                         # 外壳温度 (C, 练习用的形状)\n    return 250 + 100*np.sin(X - 0.1*i)*np.cos(Y)\n\nfig, ax = plt.subplots(figsize=(4.6, 4))\nim = ax.imshow(shell(0), origin=\"lower\", cmap=\"coolwarm\", vmin=150, vmax=350,\n               extent=(0, 60, 0, 360))\nfig.colorbar(im, ax=ax, shrink=.8, label=\"C\")\nax.set(xlabel=\"kiln length (m)\", ylabel=\"around the shell (deg)\", title=\"Kiln shell thermal camera\")\nax.set_aspect(\"auto\")\n\ndef update(i):\n    im.set_data(shell(i))                            # 只替换数字表\n    return im,\n\nani = FuncAnimation(fig, update, frames=63, interval=40, blit=True)\nprint(\"grid:\", X.shape, \"| frame 0 min/max:\", round(shell(0).min()), round(shell(0).max()), \"C\")\n\nplt.close()            # 关掉 Colab 里停住的图，免得多出一张\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["对应最蓝颜色的温度", "对应最红颜色的温度", "替换色块图数字表的命令"], "lab": "field", "gif_dpi": 32, "mission": "关掉'颜色范围固定'，把热风强度降到 0.3。温度降下来了，颜色还是那么浓？果蝇研究员会问为什么。", "talk": [["x2", "x2_think", "(…) 我把火力降低了，颜色却没变，是不是没固定范围？"], ["fly", "fly_magnify", "温度降了 100 度，还是红色？这太容易误判了。"], ["robo", "robo_smile", "嘀。颜色刻度 150 ~ 350 ℃ 已固定。"]], "prompt_html": "用一个 HTML 文件做一个\"水泥窑热成像\"画面。\n- 白色背景，正方形 canvas 上 60×60 格的色块图。数值 = 250 + 火力强度×100×sin(x − 速度·场景)×cos(y)  (x, y 为 0~2π)\n- 颜色为蓝(低)–灰–红(高)。右侧显示色条和数字刻度\n- 滑块：速度(0.03~0.3)、火力强度(0.2~1)。复选框\"固定颜色范围(150~350 ℃)\"关闭时，用该场景的最低、最高值重新设定颜色范围\n- 用文字显示当前最低、最高温度。[播放/暂停]。不使用外部库，中文注释", "prompt_py": "请写一段 Colab 用的 matplotlib 动画代码。\n- 用 meshgrid 生成 100×100 网格，外壳温度 shell(i) = 250 + 100*sin(X - 0.1*i)*cos(Y)\n- imshow(cmap='coolwarm', vmin=150, vmax=350, origin='lower', extent=(0, 60, 0, 360)) 只一次，色条(colorbar)标签为 'C'\n- update(i) 中只做 im.set_data(shell(i))，并 return im,\n- frames=63, interval=40, blit=True。打印第一个场景的最低、最高温度\n- 最后两行 plt.close()、HTML(ani.to_jshtml())。图表文字用英文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "imshow 里加了 vmin·vmax 吗？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nu = np.linspace(0, 2*np.pi, 100)\nX, Y = np.meshgrid(u, u)                              # 横轴: 窑炉长度方向, 纵轴: 圆周方向\ndef shell(i):                                         # 外壳温度 (C, 练习用的形状)\n    return 250 + 100*np.sin(X - 0.1*i)*np.cos(Y)\n\nfig, ax = plt.subplots(figsize=(4.6, 4))\nim = ax.imshow(shell(0), origin=\"lower\", cmap=\"coolwarm\", vmin=___①, vmax=___②,\n               extent=(0, 60, 0, 360))\nfig.colorbar(im, ax=ax, shrink=.8, label=\"C\")\nax.set(xlabel=\"kiln length (m)\", ylabel=\"around the shell (deg)\", title=\"Kiln shell thermal camera\")\nax.set_aspect(\"auto\")\n\ndef update(i):\n    im.___③(shell(i))                            # 只替换数字表\n    return im,\n\nani = FuncAnimation(fig, update, frames=63, interval=40, blit=True)\nprint(\"grid:\", X.shape, \"| frame 0 min/max:\", round(shell(0).min()), round(shell(0).max()), \"C\")\n\nplt.close()            # 关掉 Colab 里停住的图，免得多出一张\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["150", "350", "set_data"], "output": "grid: (100, 100) | frame 0 min/max: 150 350 C", "img": "assets/img/field.gif", "data": {}}, {"id": "save", "src": "09/10", "case": "mfg", "host": "x3", "pose": "3d/x3_explain", "motion": "X3A", "cmd": "ani.save('report.gif', writer=PillowWriter(fps=30))", "title": "存成 GIF·MP4 贴到生产日报上", "hello": "(叮铃) 黄色铃铛是我。我要把动图存成文件，放进报告里。", "desc": "把 8 小时班次中每小时的产量用柱子逐渐增长显示，并存成 GIF 文件。GIF 可以直接贴到聊天软件或报告里。GIF 用 Pillow 生成，MP4 视频用一个叫 FFmpeg 的程序生成(Colab 里两者都已安装)。文件里的播放速度不由 interval 决定，而是由保存时的 fps 决定。120 个场景 ÷ 30 fps = 4 秒。", "points": ["GIF = Pillow, MP4 = FFmpeg", "文件里的速度由保存的 fps 决定 (120 ÷ 30 = 4 秒)", "先保存，再 plt.show()"], "words": [["GIF", "动图文件。没有声音，到处都能贴。"], ["MP4", "视频文件。比 GIF 小得多。"], ["生产日报", "记录每日产量的报告。"]], "code": "import os\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib import animation\nfrom matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter\n\nhours = np.arange(1, 9)                               # 第 1~8 小时\nactual = np.array([95, 118, 125, 110, 80, 122, 128, 119])   # 每小时产量 (练习用数值)\nfig, ax = plt.subplots(figsize=(5, 2.8))\nbars = ax.bar(hours, np.zeros(8), color=\"#7a3fd6\")\nax.axhline(120, color=\"#c93030\", ls=\"--\", lw=1, label=\"plan 120 / h\")\nax.set(ylim=(0, 150), xlabel=\"hour\", ylabel=\"units\", title=\"Shift production report\")\nax.legend(loc=\"upper left\", fontsize=8)\n\ndef update(frame):                                    # 每 15 个场景增长一个小时\n    for k, b in enumerate(bars):\n        b.set_height(actual[k]*np.clip((frame - k*15)/15, 0, 1))\n    return bars\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=False)\n\nani.save(\"report.gif\", writer=PillowWriter(fps=30), dpi=60)          # 保存 GIF\nprint(\"report.gif:\", round(os.path.getsize(\"report.gif\")/1024), \"KB\")\nif animation.writers.is_available(\"ffmpeg\"):                             # 保存 MP4\n    ani.save(\"report.mp4\", writer=FFMpegWriter(fps=30), dpi=60)\n    print(\"report.mp4:\", round(os.path.getsize(\"report.mp4\")/1024), \"KB\")\nprint(\"duration =\", 120/30, \"s | total =\", actual.sum(), \"units | plan =\", 120*8)\nplt.close()\n# 在 Colab 左侧文件夹图标(文件窗口)里下载 report.gif", "blanks": ["生成 GIF 的保存工具名称 (在最上面的 import 里)", "保存 fps (要变成 4 秒，就是 120 ÷ ? = 4)"], "lab": "save", "mission": "把保存 fps 改成 15。interval 没变，文件长度变成几秒？算盘宝来算。", "talk": [["x3", "x3_proud", "(叮铃) 先保存，看画面放后面。文件名是 report.gif。"], ["robo", "robo_calc", "嘀。120 ÷ 30 = 4 秒。120 ÷ 15 = 8 秒。总共 897 个，计划 960 个。"], ["moa", "moa_ok", "GIF 可以直接发到群聊里，很方便。"]], "prompt_html": "用一个 HTML 文件做一个\"班次生产日报预览\"画面。\n- 白色背景，两个柱状图并排：左边\"屏幕播放(interval)\"，右边\"保存文件(fps)\"\n- 8 小时产量 [95, 118, 125, 110, 80, 122, 128, 119] 在 120 个场景中每 15 个场景增长一个小时，120 处有红色虚线(计划)\n- 滑块：frames(60~240)、interval(10~200 ms)、保存 fps(5~60)。两个区域以不同速度运动，并用文字显示\"文件长度 = frames ÷ fps 秒\"和\"屏幕一圈 = frames × interval ÷ 1000 秒\"\n- 不使用外部库，中文注释", "prompt_py": "请写一段 Colab 用的 matplotlib 代码。\n- 8 小时产量 [95, 118, 125, 110, 80, 122, 128, 119] 的柱子在 120 个场景中每 15 个场景增长一个小时的动画，计划 120 用红色虚线\n- 柱子用 ax.bar 只创建一次，在 update 中只用 set_height\n- ani.save('report.gif', writer=PillowWriter(fps=30), dpi=60) 保存，并打印文件大小(KB)。如果有 FFmpeg 也保存 report.mp4\n- 打印视频长度(120/30)、总产量和计划量(960)。图表文字用英文\n- 最后加一条注释说明\"在左侧文件窗口下载\"", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "ani.save 是否在 plt.show() 或 HTML(…) 之前执行？"], "export": [], "skel": "import os\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib import animation\nfrom matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter\n\nhours = np.arange(1, 9)                               # 第 1~8 小时\nactual = np.array([95, 118, 125, 110, 80, 122, 128, 119])   # 每小时产量 (练习用数值)\nfig, ax = plt.subplots(figsize=(5, 2.8))\nbars = ax.bar(hours, np.zeros(8), color=\"#7a3fd6\")\nax.axhline(120, color=\"#c93030\", ls=\"--\", lw=1, label=\"plan 120 / h\")\nax.set(ylim=(0, 150), xlabel=\"hour\", ylabel=\"units\", title=\"Shift production report\")\nax.legend(loc=\"upper left\", fontsize=8)\n\ndef update(frame):                                    # 每 15 个场景增长一个小时\n    for k, b in enumerate(bars):\n        b.set_height(actual[k]*np.clip((frame - k*15)/15, 0, 1))\n    return bars\nani = FuncAnimation(fig, update, frames=120, interval=33, blit=False)\n\nani.save(\"report.gif\", writer=___①(fps=___②), dpi=60)          # 保存 GIF\nprint(\"report.gif:\", round(os.path.getsize(\"report.gif\")/1024), \"KB\")\nif animation.writers.is_available(\"ffmpeg\"):                             # 保存 MP4\n    ani.save(\"report.mp4\", writer=FFMpegWriter(fps=30), dpi=60)\n    print(\"report.mp4:\", round(os.path.getsize(\"report.mp4\")/1024), \"KB\")\nprint(\"duration =\", 120/30, \"s | total =\", actual.sum(), \"units | plan =\", 120*8)\nplt.close()\n# 在 Colab 左侧文件夹图标(文件窗口)里下载 report.gif", "answers": ["PillowWriter", "30"], "output": "report.gif: 98 KB\nreport.mp4: 12 KB\nduration = 4.0 s | total = 897 units | plan = 960", "img": "assets/img/save.gif", "data": {}}, {"id": "fix", "src": "10/10", "case": "all", "host": "team", "pose": "factory/doc_P01", "motion": "S14", "cmd": "ani = … · set_data · return · set_xlim/ylim · to_jshtml()", "title": "四家工厂的五种画面故障，一起修好", "hello": "这次大家都到齐了。就像开工前的安全会议(TBM)，我们一条一条检查故障信号吧！", "desc": "① 画面白屏或卡住 → 把 ani 存到变量里保留。② 线不断堆积 → 演员只创建一次，用 set_data 修改。③ 只有一部分在变 → 把所有变化的演员都 return，或设 blit=False。④ 坐标轴抖动 → 固定坐标轴范围。⑤ Colab 中只显示一个场景 → 用 HTML(ani.to_jshtml()) 显示(文件可能会变大)。下面的代码用数字检查 ②。", "points": ["卡住 → 保留 ani · 堆积 → set_data", "不变 → 全部 return 或 blit=False", "抖动 → 固定范围 · 只一个场景 → to_jshtml"], "words": [["TBM", "Tool Box Meeting。开工前简短检查风险的车间会议。"], ["症状", "从外表看到的故障现象。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nt = np.linspace(0, 6, 300)\n\n# ② 错误：每一帧都 ax.plot → 线条不断堆叠\nfig, ax = plt.subplots()\nfor i in range(30):\n    ax.plot(t, np.sin(t - 0.1*i), color=\"#c93030\", alpha=.3)\nprint(\"bad  : lines in ax =\", len(ax.lines))\nplt.close(fig)\n\n# 修正版：一个演员 + set_data + 固定范围 + return + 用 ani 保存\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\nax.set_xlim(0, 6); ax.set_ylim(-1.2, 1.2)                     # ④ 固定范围\nax.set_title(\"Vibration sensor (fixed)\")\ndef update(i):\n    line.set_data(t, np.sin(t - 0.1*i))                      # ② 修改\n    return line,                                              # ③ 返回变化的演员\nani = FuncAnimation(fig, update, frames=63, interval=33, blit=True)   # ① 保存引用\nfor i in range(30): update(i)\nprint(\"good : lines in ax =\", len(ax.lines))\n\nplt.close()            # 关闭，避免 Colab 多出一张静态图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["纵轴下端 (−1.2)", "同时修改线条 x、y 数据的命令", "要返回的演员名称", "保存引用的变量名"], "lab": "fix", "mission": "逐个打开五个问题，看看症状，然后按'全部修好'，让五个都变绿灯。", "talk": [["doc", "doc_judge", "症状 → 原因 → 对策。今天所学用五行总结如下。"], ["sia", "sia_shock", "监控画面一片空白…我哪里做错了？"], ["fly", "fly_point", "白屏说明没有保存 ani。对策 ①。"], ["x1", "x1_joy", "（闪烁）坐标轴在跳舞？看 ④！"], ["x2", "x2_proud", "（…）线条越来越多？看 ②。"], ["x3", "x3_joy", "（叮）只显示一帧？看 ⑤。"], ["moa", "moa_cheer", "五个都亮绿灯，今天的实习就完成啦！"]], "prompt_html": "请用一个 HTML 文件制作“动画故障诊断练习台”。\n- 白色背景，左侧是波浪线图动画，右侧有 5 个信号灯（① 画面停止 ② 线条堆叠 ③ 只更新部分 ④ 坐标轴抖动 ⑤ 只显示一帧）\n- 5 个问题开关：打开后模拟对应故障（① 画面停止 ② 不清除旧线而不断堆叠 ③ 线的右半部分没有变成灰色虚线 ④ 纵轴范围每帧变化 ⑤ 显示“静态图 1 张”并停止）—— 打开的故障信号灯变红\n- [全部修复] 按钮；五个都打开过一次且现在全部关闭时，显示“诊断完成！”消息\n- 不使用外部库，中文注释", "prompt_py": "请为 Colab 编写 matplotlib 代码，用于教学，展示动画的 5 种常见错误。\n- 先是“错误”示例：在帧中调用 30 次 ax.plot，print 出堆叠了多少条线\n- 然后是“修正”示例：一条线（line,），固定坐标轴范围（set_xlim 0~6，set_ylim -1.2~1.2），update 中用 line.set_data 与 return line,，并把结果存入 ani 变量\n- 调用 30 次 update 后 print 确认仍只有 1 条线\n- 每行用中文注释说明防止的是 ①~⑤ 中的哪个错误。最后两行是 plt.close() 和 HTML(ani.to_jshtml())", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "错误示例会得到 30 条线，修正示例得到 1 条线吗？"], "export": [], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nt = np.linspace(0, 6, 300)\n\n# ② 错误：每一帧都 ax.plot → 线条不断堆叠\nfig, ax = plt.subplots()\nfor i in range(30):\n    ax.plot(t, np.sin(t - 0.1*i), color=\"#c93030\", alpha=.3)\nprint(\"bad  : lines in ax =\", len(ax.lines))\nplt.close(fig)\n\n# 修正版：一个演员 + set_data + 固定范围 + return + 用 ani 保存\nfig, ax = plt.subplots(figsize=(6, 3))\nline, = ax.plot(t, np.sin(t), color=\"#0b7a86\", lw=2)\nax.set_xlim(0, 6); ax.set_ylim(___①, 1.2)                     # ④ 固定范围\nax.set_title(\"Vibration sensor (fixed)\")\ndef update(i):\n    line.___②(t, np.sin(t - 0.1*i))                      # ② 修改\n    return ___③,                                              # ③ 返回变化的演员\n___④ = FuncAnimation(fig, update, frames=63, interval=33, blit=True)   # ① 保存引用\nfor i in range(30): update(i)\nprint(\"good : lines in ax =\", len(ax.lines))\n\nplt.close()            # 关闭，避免 Colab 多出一张静态图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["-1.2", "set_data", "line", "ani"], "output": "bad  : lines in ax = 30\ngood : lines in ax = 1", "img": "assets/img/fix.gif", "data": {}}, {"id": "control", "src": "综合", "case": "all", "host": "team", "pose": "factory/asst_P09", "motion": "M14", "cmd": "fig, axs = plt.subplots(2, 2) · 一个 update 驱动四个工厂", "title": "综合实习：四家工厂的中控室仪表盘", "hello": "最后是控制室。把四个工厂的画面合到一张图里，一起动起来吧！", "desc": "把今天学过的内容整合成 2×2 仪表盘。120 分钟里，每 1 分钟是一帧（数字都是为练习虚构的）。左上：智能工厂振动传感器（最近 30 分钟）；右上：水泥窑出口温度；左下：鱼类 S·M·L 累计数量；右下：包装线累计产量与计划线。振动超过 1.0 时，报警文字变红。一个 update 同时修改四个格子的演员，坐标轴范围在开始时固定。因为柱子和文字很多，设 blit=False。", "points": ["subplots(2, 2) → 四个格子，每个格子一个演员", "一个 update 修改线条、柱子和文字", "固定范围 + blit=False 保证稳定"], "words": [["控制室", "可以在一个地方同时查看多个工厂画面的房间。"], ["报警 (alarm)", "超过设定值时亮起的提示。"], ["累计", "从开始到现在一共加了多少。"]], "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(11)                       # 为练习虚构的 120 分钟数据\nM = 120\nm = np.arange(M)\nvib = 0.5*np.sin(2*np.pi*m/12) + rng.normal(0, 0.15, M)\nvib[80:86] += 1.3                                     # 80~85 分钟：振动突然变大\nkiln = 1450 + 15*np.sin(2*np.pi*m/60) + rng.normal(0, 5, M)\nfish = np.array([rng.multinomial(5, [.3, .5, .2]) for _ in m]).cumsum(axis=0)   # S, M, L 累计\nprod = rng.poisson(10, M).cumsum()                    # 包装线累计产量\nplan = 10*(m + 1)\n\nfig, axs = plt.subplots(2, 2, figsize=(9, 5.6))\n(a1, a2), (a3, a4) = axs\nv_line, = a1.plot([], [], color=\"#0b7a86\")\nalarm = a1.text(0.02, 0.85, \"\", transform=a1.transAxes, color=\"#c93030\", fontsize=11)\na1.axhline(1.0, color=\"#c93030\", ls=\"--\", lw=1)\na1.set(xlim=(0, 30), ylim=(-1.5, 2.2), title=\"Smart factory: vibration (last 30 min)\")\nk_line, = a2.plot([], [], color=\"#c2410c\")\na2.set(xlim=(0, M), ylim=(1380, 1520), title=\"Cement: kiln outlet temp (C)\")\nbars = a3.bar([\"S\", \"M\", \"L\"], [0, 0, 0], color=[\"#9cc3f5\", \"#1f6fd6\", \"#0b3d91\"])\na3.set(ylim=(0, fish[-1].max()*1.15), title=\"Fish sorting: count by grade\")\np_line, = a4.plot([], [], color=\"#7a3fd6\", label=\"actual\")\na4.plot(m, plan, \"--\", color=\"#c93030\", lw=1, label=\"plan\")\na4.set(xlim=(0, M), ylim=(0, max(prod[-1], plan[-1])*1.1), title=\"Packing line: cumulative units\")\na4.legend(loc=\"upper left\", fontsize=8)\nfig.tight_layout()\n\ndef update(i):\n    lo = max(0, i - 29)\n    v_line.set_data(m[lo:i+1] - lo, vib[lo:i+1])\n    alarm.set_text(\"ALARM: vibration > 1.0\" if vib[i] > 1.0 else \"\")\n    k_line.set_data(m[:i+1], kiln[:i+1])\n    for b, h in zip(bars, fish[i]):\n        b.set_height(h)\n    p_line.set_data(m[:i+1], prod[:i+1])\n    return [v_line, alarm, k_line, p_line, *bars]\n\nani = FuncAnimation(fig, update, frames=M, interval=80, blit=False)\nprint(\"alarm minutes:\", [int(k) for k in m[vib > 1.0]])\nprint(\"kiln min/max:\", round(kiln.min()), round(kiln.max()), \"C | fish S/M/L:\", fish[-1].tolist())\nprint(\"units:\", prod[-1], \"| plan:\", plan[-1])\n\nplt.close()            # 关闭，避免 Colab 多出一张静态图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "blanks": ["帧数 = 保存 120 分钟的变量", "柱子和文字多时稳定的 blit 值"], "lab": "control", "export": ["vib", "kiln", "fish", "prod", "plan"], "mission": "播放时在振动报警（ALARM）亮起的瞬间按'暂停'。那是第几分钟？小夏会读出来。", "talk": [["asst", "asst_report", "报警在 83~85 分钟亮起，与下方运行结果的 alarm minutes 一致。"], ["doc", "doc_magic", "即使是四个格子，原理也一样：一个舞台，一个 update。"], ["x3", "x3_joy", "（叮）这个画面也可以像第 9 张卡片那样保存为 GIF。"]], "prompt_html": "请用一个 HTML 文件制作“四座工厂控制室”仪表盘。数字都是为练习虚构的，并在画面上标注“练习用数据”。\n- 白色背景，2×2 canvas，120 分钟逐分钟播放（1 分钟 = 一帧）\n  1) 智能工厂振动传感器：最近 30 分钟的线，1.0 处画红色虚线。80~85 分钟振动明显跳高。超过 1.0 时格子边框变红并显示“报警！”文字\n  2) 水泥窑出口温度：在 1450 ℃ 附近起伏的线（纵轴 1380~1520）\n  3) 鱼类分拣：S·M·L 累计数量柱状图（每分钟 5 条，比例 3:5:2）\n  4) 包装线：累计产量线与计划（每分钟 10 个）红色虚线\n- 上方用数字卡片显示时间（10:00 开始）、报警次数、相对计划的百分比\n- [播放/暂停]，速度选择（慢/普通/快）。不使用外部库，中文注释，适合初中生理解", "prompt_py": "请为 Colab 编写 matplotlib 动画代码。数据用 np.random.default_rng(11) 生成，为练习虚构。\n- 120 分钟，2×2 subplots：① 振动传感器（最近 30 分钟窗口，80~85 分钟突增 +1.0，超过 1.0 显示 'ALARM' 文字） ② 水泥窑出口温度（1450 附近） ③ 鱼类 S·M·L 累计柱状图（每分钟 5 条，比例 .3/.5/.2） ④ 包装线累计产量（poisson 10）与计划线（每分钟 10）\n- 所有线、柱、文字只创建一次，在 update(i) 中用 set_data / set_height / set_text 修改\n- 坐标轴范围开始时固定，FuncAnimation(frames=120, interval=80, blit=False)\n- print 报警发生的分钟、窑温的最低和最高、最终产量。最后两行是 plt.close() 和 HTML(ani.to_jshtml())。图上的文字用英文", "check": ["结果是否存入了 ani = FuncAnimation(…) 这样的变量?(不存会停止)", "每帧是否用 set_… 修改,而不是用 ax.plot 画新线?", "是否固定了 xlim·ylim(坐标轴范围)?", "最后一行是否是 HTML(ani.to_jshtml())?(让 Colab 中可以动)", "图表标题和坐标轴文字是英文吗?(中文在 Colab 中会显示成方块)", "四个格子都在一个 update 里修改吗？"], "skel": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\nfrom IPython.display import HTML\n\nrng = np.random.default_rng(11)                       # 为练习虚构的 120 分钟数据\nM = 120\nm = np.arange(M)\nvib = 0.5*np.sin(2*np.pi*m/12) + rng.normal(0, 0.15, M)\nvib[80:86] += 1.3                                     # 80~85 分钟：振动突然变大\nkiln = 1450 + 15*np.sin(2*np.pi*m/60) + rng.normal(0, 5, M)\nfish = np.array([rng.multinomial(5, [.3, .5, .2]) for _ in m]).cumsum(axis=0)   # S, M, L 累计\nprod = rng.poisson(10, M).cumsum()                    # 包装线累计产量\nplan = 10*(m + 1)\n\nfig, axs = plt.subplots(2, 2, figsize=(9, 5.6))\n(a1, a2), (a3, a4) = axs\nv_line, = a1.plot([], [], color=\"#0b7a86\")\nalarm = a1.text(0.02, 0.85, \"\", transform=a1.transAxes, color=\"#c93030\", fontsize=11)\na1.axhline(1.0, color=\"#c93030\", ls=\"--\", lw=1)\na1.set(xlim=(0, 30), ylim=(-1.5, 2.2), title=\"Smart factory: vibration (last 30 min)\")\nk_line, = a2.plot([], [], color=\"#c2410c\")\na2.set(xlim=(0, M), ylim=(1380, 1520), title=\"Cement: kiln outlet temp (C)\")\nbars = a3.bar([\"S\", \"M\", \"L\"], [0, 0, 0], color=[\"#9cc3f5\", \"#1f6fd6\", \"#0b3d91\"])\na3.set(ylim=(0, fish[-1].max()*1.15), title=\"Fish sorting: count by grade\")\np_line, = a4.plot([], [], color=\"#7a3fd6\", label=\"actual\")\na4.plot(m, plan, \"--\", color=\"#c93030\", lw=1, label=\"plan\")\na4.set(xlim=(0, M), ylim=(0, max(prod[-1], plan[-1])*1.1), title=\"Packing line: cumulative units\")\na4.legend(loc=\"upper left\", fontsize=8)\nfig.tight_layout()\n\ndef update(i):\n    lo = max(0, i - 29)\n    v_line.set_data(m[lo:i+1] - lo, vib[lo:i+1])\n    alarm.set_text(\"ALARM: vibration > 1.0\" if vib[i] > 1.0 else \"\")\n    k_line.set_data(m[:i+1], kiln[:i+1])\n    for b, h in zip(bars, fish[i]):\n        b.set_height(h)\n    p_line.set_data(m[:i+1], prod[:i+1])\n    return [v_line, alarm, k_line, p_line, *bars]\n\nani = FuncAnimation(fig, update, frames=___①, interval=80, blit=___②)\nprint(\"alarm minutes:\", [int(k) for k in m[vib > 1.0]])\nprint(\"kiln min/max:\", round(kiln.min()), round(kiln.max()), \"C | fish S/M/L:\", fish[-1].tolist())\nprint(\"units:\", prod[-1], \"| plan:\", plan[-1])\n\nplt.close()            # 关闭，避免 Colab 多出一张静态图\nHTML(ani.to_jshtml())  # 以带播放按钮的动画显示", "answers": ["M", "False"], "output": "alarm minutes: [83, 84, 85]\nkiln min/max: 1424 1474 C | fish S/M/L: [180, 302, 118]\nunits: 1079 | plan: 1200", "img": "assets/img/control.gif", "data": {"vib": [0.0051, 0.454, 0.6167, 0.4235, 0.3883, 0.1709, 0.0855, -0.2584, -0.321, -0.7771, -0.198, -0.2645, 0.1021, 0.2295, 0.3761, 0.5695, 0.5567, 0.2196, -0.0229, -0.1471, -0.5636, -0.7272, -0.3738, -0.3506, -0.2881, 0.1279, 0.3629, 0.321, 0.2091, 0.2555, 0.1346, -0.285, -0.5446, -0.4423, -0.3254, -0.295, 0.0817, 0.4064, 0.402, 0.378, 0.4852, 0.2871, 0.1648, -0.4427, -0.5323, -0.6257, -0.6931, -0.231, 0.0792, 0.1392, 0.6409, 0.6233, 0.5271, 0.3103, 0.1434, -0.4498, -0.3409, -0.4096, -0.6982, -0.1979, -0.0376, 0.3672, 0.3672, 0.4973, 0.4844, 0.1186, 0.0898, -0.2657, -0.3591, -0.5783, -0.2701, -0.1592, -0.0267, 0.3448, 0.622, 0.7687, 0.197, 0.3825, 0.0698, -0.2641, 0.716, 0.9886, 0.6777, 1.135, 1.4953, 1.31, 0.3876, 0.3036, 0.4696, 0.4772, 0.3035, -0.5167, -0.5193, -0.3945, -0.1961, -0.1868, -0.1119, 0.2946, 0.4305, 0.4694, 0.3228, 0.3081, 0.0462, -0.2639, -0.4663, -0.6927, -0.5059, -0.069, -0.0286, 0.034, 0.6332, 0.5795, 0.7492, 0.2594, -0.0692, -0.4671, -0.2344, -0.1146, -0.5562, -0.3471], "kiln": [1452.9809, 1447.4162, 1451.7659, 1452.8861, 1457.0608, 1462.9741, 1458.9271, 1464.6315, 1459.0477, 1463.7742, 1452.2993, 1456.4534, 1468.2454, 1461.7215, 1467.8174, 1467.7117, 1471.5292, 1468.7315, 1469.3508, 1463.1448, 1459.499, 1458.4775, 1458.707, 1454.3878, 1456.0796, 1457.0372, 1457.3591, 1452.9408, 1443.5003, 1451.2065, 1451.1267, 1453.8545, 1449.7706, 1442.1469, 1440.2801, 1452.553, 1444.9664, 1449.1202, 1449.5001, 1433.7743, 1438.936, 1438.5877, 1438.5322, 1438.0373, 1436.0924, 1435.8706, 1427.5697, 1434.5008, 1431.9961, 1436.9273, 1434.6719, 1440.9573, 1442.9482, 1441.5065, 1442.7641, 1442.9647, 1441.66, 1444.5422, 1444.4031, 1450.372, 1450.0706, 1454.4744, 1446.4754, 1459.0741, 1452.2876, 1453.8286, 1457.8296, 1457.22, 1462.6028, 1459.2644, 1457.643, 1459.4742, 1470.8258, 1464.8935, 1459.0802, 1465.0419, 1457.1381, 1473.62, 1456.6435, 1466.0969, 1465.7085, 1454.8852, 1462.6486, 1465.0228, 1461.1547, 1458.8051, 1460.8465, 1455.4398, 1454.8008, 1450.9344, 1453.159, 1443.7252, 1450.8401, 1442.8382, 1438.4457, 1444.3262, 1449.648, 1444.7714, 1436.2746, 1441.355, 1434.7386, 1435.6767, 1436.1818, 1423.7417, 1436.0402, 1429.852, 1431.5952, 1427.9558, 1428.1514, 1431.5805, 1441.1376, 1446.195, 1438.7268, 1445.422, 1439.8633, 1432.9401, 1444.6485, 1447.593, 1444.7382, 1449.9432], "fish": [[0, 4, 1], [3, 5, 2], [4, 7, 4], [7, 9, 4], [9, 11, 5], [9, 14, 7], [9, 17, 9], [11, 18, 11], [12, 22, 11], [15, 23, 12], [18, 24, 13], [20, 26, 14], [21, 29, 15], [23, 32, 15], [25, 34, 16], [26, 35, 19], [26, 39, 20], [26, 41, 23], [27, 44, 24], [28, 47, 25], [29, 51, 25], [29, 55, 26], [31, 57, 27], [34, 58, 28], [37, 59, 29], [38, 62, 30], [39, 65, 31], [39, 68, 33], [40, 72, 33], [41, 74, 35], [42, 77, 36], [44, 80, 36], [44, 83, 38], [46, 84, 40], [47, 86, 42], [47, 91, 42], [49, 94, 42], [49, 99, 42], [50, 102, 43], [52, 103, 45], [53, 107, 45], [55, 110, 45], [56, 113, 46], [57, 117, 46], [59, 119, 47], [61, 120, 49], [62, 123, 50], [63, 127, 50], [66, 128, 51], [69, 129, 52], [72, 131, 52], [72, 135, 53], [73, 137, 55], [74, 140, 56], [76, 143, 56], [78, 146, 56], [79, 148, 58], [81, 150, 59], [82, 152, 61], [83, 156, 61], [84, 160, 61], [86, 163, 61], [90, 164, 61], [91, 167, 62], [92, 170, 63], [92, 174, 64], [92, 178, 65], [95, 180, 65], [96, 182, 67], [99, 184, 67], [100, 186, 69], [102, 188, 70], [103, 192, 70], [105, 194, 71], [108, 195, 72], [109, 199, 72], [112, 200, 73], [114, 202, 74], [115, 205, 75], [117, 207, 76], [119, 208, 78], [122, 210, 78], [123, 211, 81], [124, 213, 83], [124, 217, 84], [125, 219, 86], [128, 221, 86], [130, 223, 87], [130, 226, 89], [132, 227, 91], [133, 230, 92], [134, 233, 93], [136, 235, 94], [137, 238, 95], [138, 240, 97], [139, 243, 98], [140, 247, 98], [143, 249, 98], [146, 250, 99], [150, 251, 99], [153, 252, 100], [155, 254, 101], [157, 256, 102], [159, 259, 102], [159, 262, 104], [160, 264, 106], [161, 266, 108], [165, 266, 109], [168, 268, 109], [168, 272, 110], [169, 276, 110], [169, 281, 110], [172, 283, 110], [174, 285, 111], [176, 286, 113], [177, 289, 114], [177, 293, 115], [178, 296, 116], [179, 299, 117], [180, 302, 118]], "prod": [14, 28, 35, 42, 45, 56, 71, 77, 88, 100, 110, 119, 127, 132, 144, 149, 159, 170, 184, 189, 205, 213, 221, 228, 238, 252, 260, 261, 269, 280, 291, 298, 308, 319, 323, 331, 343, 352, 369, 373, 380, 384, 391, 402, 408, 416, 426, 438, 440, 449, 461, 468, 479, 494, 501, 507, 515, 521, 534, 543, 554, 561, 567, 572, 582, 590, 600, 605, 614, 628, 636, 645, 657, 671, 676, 685, 693, 701, 707, 715, 729, 740, 753, 764, 772, 779, 793, 806, 813, 825, 833, 840, 853, 859, 871, 879, 888, 894, 900, 911, 922, 927, 931, 935, 940, 953, 965, 973, 977, 988, 999, 1007, 1017, 1024, 1035, 1046, 1054, 1059, 1068, 1079], "plan": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800, 810, 820, 830, 840, 850, 860, 870, 880, 890, 900, 910, 920, 930, 940, 950, 960, 970, 980, 990, 1000, 1010, 1020, 1030, 1040, 1050, 1060, 1070, 1080, 1090, 1100, 1110, 1120, 1130, 1140, 1150, 1160, 1170, 1180, 1190, 1200]}}]</script>
+<script id="meta" type="application/json">{"cases": {"sf": {"name": "智能工厂", "en": "Smart factory", "c": "#0b7a86", "icon": "🤖", "desc": "传送带和机器人自己工作的自动化工厂。传感器不停地发送数字。"}, "cement": {"name": "水泥工艺", "en": "Cement kiln", "c": "#c2410c", "icon": "🔥", "desc": "在长 60 m 的回转窑（窑炉）中把原料烧到 1,450 ℃。关键是盯着温度。"}, "fish": {"name": "鱼类分拣", "en": "Fish sorting", "c": "#1f6fd6", "icon": "🐟", "desc": "水产品分拣场。称量传送带上鱼的重量，送到 S·M·L 等级的格子里。"}, "mfg": {"name": "智能制造", "en": "Smart manufacturing", "c": "#7a3fd6", "icon": "📊", "desc": "生产管理办公室。把包装线产量和生产日报做成画面和文件。"}}, "motion": {"D1": {"who": "doc", "title": "基本 A · 走路·行走", "n": 8, "fw": 57, "fh": 128}, "A1": {"who": "asst", "title": "基本 A · 走路·行走", "n": 8, "fw": 64, "fh": 128}, "F1": {"who": "fly", "title": "裁判 A · 待机·开始信号", "n": 8, "fw": 111, "fh": 128}, "R1": {"who": "robo", "title": "记分牌 A · 待机·算盘计算", "n": 8, "fw": 82, "fh": 128}, "S1": {"who": "sia", "title": "基本 A · 走路·行走", "n": 8, "fw": 65, "fh": 128}, "M1": {"who": "moa", "title": "基本 A · 走路·行走", "n": 8, "fw": 71, "fh": 128}, "X1A": {"who": "x1", "title": "观众 · 待机·欢呼", "n": 8, "fw": 79, "fh": 128}, "X2A": {"who": "x2", "title": "观众 · 待机·欢呼", "n": 8, "fw": 100, "fh": 128}, "X3A": {"who": "x3", "title": "观众 · 待机·欢呼", "n": 8, "fw": 114, "fh": 128}, "S14": {"who": "sia", "title": "观众 A · 待机·鼓掌", "n": 8, "fw": 65, "fh": 128}, "M14": {"who": "moa", "title": "观众 A · 待机·鼓掌", "n": 8, "fw": 68, "fh": 128}}}</script>
+<script>
+window.LAB_CARDS=JSON.parse(document.getElementById("data").textContent);
+window.ASSET_BASE="";
+</script>
+<script>
+/* ============ 실험대 엔진: 작은 matplotlib 흉내(캔버스) + 카드별 실험 + 재생기 ============
+   페이지가 먼저 정해 둘 것: window.LAB_CARDS(카드 목록), window.ASSET_BASE(그림 경로 앞부분), window.onLabDone(card, msg)(선택)
+   필요한 요소 id: cv, play, step, rew, fslider, fnum, ctrls, readout, (mission, mistag, mistext, misimg 는 없어도 됨) */
+(function(){
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+var TAU=Math.PI*2, BASE=window.ASSET_BASE||"";
+var CV=$("cv"), G=CV.getContext("2d"), W=800, H=380;
+function sizeCanvas(ratio){
+  var w=Math.max(300,CV.parentNode.clientWidth-20), dpr=Math.min(2,window.devicePixelRatio||1);
+  W=w; H=Math.round(w*ratio); if(W<560) H=Math.round(w*Math.min(ratio*1.4,1.1));
+  CV.width=Math.round(W*dpr); CV.height=Math.round(H*dpr); CV.style.height=H+"px"; G.setTransform(dpr,0,0,dpr,0,0);
+}
+var FONT='"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif', MONO='"Nanum Gothic Coding",Consolas,monospace';
+function niceStep(r,n){ var raw=r/(n||5),p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p; return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p; }
+function fmtT(v,st){ var d=st>=1?0:Math.min(3,Math.ceil(-Math.log10(st))); return (Math.abs(v)<1e-12?0:v).toFixed(d).replace("-","−"); }
+function autoTicks(a,b,n){ var st=niceStep(b-a,n||5),t=[],v=Math.ceil(a/st-1e-9)*st; for(;v<=b+1e-9;v+=st) t.push([+v.toFixed(10),fmtT(v,st)]); return t; }
+var PI_TICKS=[[0,"0"],[Math.PI/2,"π/2"],[Math.PI,"π"],[1.5*Math.PI,"3π/2"],[TAU,"2π"]];
+function Ax(x,y,w,h,o){ this.x=x; this.y=y; this.w=w; this.h=h; this.o=o||{}; this.xl=this.o.xlim||[0,1]; this.yl=this.o.ylim||[0,1]; }
+Ax.prototype.sx=function(v){ return this.x+(v-this.xl[0])/(this.xl[1]-this.xl[0])*this.w; };
+Ax.prototype.sy=function(v){ return this.y+this.h-(v-this.yl[0])/(this.yl[1]-this.yl[0])*this.h; };
+Ax.prototype.frame=function(){
+  var o=this.o,g=G,self=this;
+  if(!o.nofill){ g.fillStyle=o.bg||"#fff"; g.fillRect(this.x,this.y,this.w,this.h); }
+  g.font="11px "+FONT; g.fillStyle="#333"; g.strokeStyle="#333"; g.lineWidth=1;
+  var xt=o.xticks||autoTicks(this.xl[0],this.xl[1],o.nx||5), yt=o.yticks||autoTicks(this.yl[0],this.yl[1],o.ny||4);
+  if(!o.noticks){
+    g.textAlign="center"; g.textBaseline="top";
+    xt.forEach(function(t){ var X=self.sx(t[0]); if(X<self.x-1||X>self.x+self.w+1) return; g.beginPath(); g.moveTo(X,self.y+self.h); g.lineTo(X,self.y+self.h+4); g.stroke(); g.fillText(t[1],X,self.y+self.h+6); });
+    if(!o.noy){ g.textAlign="right"; g.textBaseline="middle";
+      yt.forEach(function(t){ var Y=self.sy(t[0]); if(Y<self.y-1||Y>self.y+self.h+1) return; g.beginPath(); g.moveTo(self.x,Y); g.lineTo(self.x-4,Y); g.stroke(); g.fillText(t[1],self.x-6,Y); }); }
+  }
+  if(o.zero){ g.save(); g.setLineDash([4,4]); g.strokeStyle="#9aa5b1"; var Z=this.sy(0); g.beginPath(); g.moveTo(this.x,Z); g.lineTo(this.x+this.w,Z); g.stroke(); g.restore(); }
+  g.strokeStyle=o.edge||"#222"; g.lineWidth=o.edgew||1.1; g.strokeRect(this.x+.5,this.y+.5,this.w,this.h);
+  if(o.title){ g.font="600 12.5px "+FONT; g.fillStyle="#1C2620"; g.textAlign="center"; g.textBaseline="bottom"; g.fillText(o.title,this.x+this.w/2,this.y-6); }
+  if(o.xlabel){ g.font="12px "+FONT; g.fillStyle="#333"; g.textAlign="center"; g.textBaseline="top"; g.fillText(o.xlabel,this.x+this.w/2,this.y+this.h+21); }
+  if(o.ylabel){ g.save(); g.translate(this.x-44,this.y+this.h/2); g.rotate(-Math.PI/2); g.font="12px "+FONT; g.fillStyle="#333"; g.textAlign="center"; g.textBaseline="middle"; g.fillText(o.ylabel,0,0); g.restore(); }
+};
+Ax.prototype.clip=function(fn){ G.save(); G.beginPath(); G.rect(this.x,this.y,this.w,this.h); G.clip(); fn.call(this); G.restore(); };
+Ax.prototype.line=function(xs,ys,st){
+  st=st||{}; var self=this;
+  this.clip(function(){
+    G.strokeStyle=st.c||"#0b7a86"; G.lineWidth=st.lw||2; G.globalAlpha=st.a==null?1:st.a; G.setLineDash(st.dash||[]); G.lineJoin="round";
+    G.beginPath(); var pen=false;
+    for(var i=0;i<xs.length;i++){ var v=ys[i]; if(v==null||isNaN(v)){ pen=false; continue; } var X=self.sx(xs[i]),Y=self.sy(v); if(pen) G.lineTo(X,Y); else { G.moveTo(X,Y); pen=true; } }
+    G.stroke(); G.globalAlpha=1; G.setLineDash([]);
+  });
+};
+Ax.prototype.dots=function(xs,ys,st){ st=st||{}; var self=this; this.clip(function(){ G.fillStyle=st.c||"#c93030"; for(var i=0;i<xs.length;i++){ if(ys[i]==null) continue; G.beginPath(); G.arc(self.sx(xs[i]),self.sy(ys[i]),st.r||5,0,TAU); G.fill(); } }); };
+Ax.prototype.rect=function(x0,y0,x1,y1,c){ G.fillStyle=c; var X=this.sx(x0),Y=this.sy(y1); G.fillRect(X,Y,this.sx(x1)-X,this.sy(y0)-Y); };
+Ax.prototype.text=function(fx,fy,s,st){ st=st||{}; G.font=(st.w||"")+" "+(st.size||13)+"px "+(st.mono?MONO:FONT); G.fillStyle=st.c||"#1C2620"; G.textAlign=st.align||"left"; G.textBaseline=st.base||"top"; var X=this.x+fx*this.w,Y=this.y+(1-fy)*this.h; String(s).split("\n").forEach(function(l,i){ G.fillText(l,X,Y+i*(st.lh||(st.size||13)*1.35)); }); };
+Ax.prototype.hline=function(y,st){ st=st||{}; this.line([this.xl[0],this.xl[1]],[y,y],{c:st.c||"#c93030",lw:st.lw||1.2,dash:st.dash||[6,4]}); };
+var CW=[[59,76,192],[98,130,234],[141,176,254],[184,208,249],[221,221,221],[245,196,173],[244,154,123],[222,96,77],[180,4,38]];
+function coolwarm(t){ t=Math.max(0,Math.min(1,t)); var p=t*(CW.length-1),i=Math.min(CW.length-2,Math.floor(p)),f=p-i,a=CW[i],b=CW[i+1]; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+var OFF=document.createElement("canvas"), OG=OFF.getContext("2d");
+Ax.prototype.image=function(n,fn,vmin,vmax){
+  OFF.width=n; OFF.height=n; var im=OG.createImageData(n,n);
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){ var v=fn(c/(n-1),r/(n-1)),col=coolwarm((v-vmin)/(vmax-vmin)),k=((n-1-r)*n+c)*4; im.data[k]=col[0]; im.data[k+1]=col[1]; im.data[k+2]=col[2]; im.data[k+3]=255; }
+  OG.putImageData(im,0,0); G.imageSmoothingEnabled=true; G.drawImage(OFF,this.x,this.y,this.w,this.h);
+};
+function tag(x,y,s,c){ G.font="700 12px "+FONT; var w=G.measureText(s).width+14; G.fillStyle=c; G.beginPath(); if(G.roundRect) G.roundRect(x,y,w,22,6); else G.rect(x,y,w,22); G.fill(); G.fillStyle="#fff"; G.textAlign="left"; G.textBaseline="middle"; G.fillText(s,x+7,y+11); return w; }
+function clear(){ G.fillStyle="#fff"; G.fillRect(0,0,W,H); }
+function lin(a,b,n,end){ var r=[],d=end===false?n:n-1; for(var i=0;i<n;i++) r.push(a+(b-a)*i/d); return r; }
+function f2(v,d){ return (+v).toFixed(d==null?2:d); }
+function R(k,v,cls){ return '<span class="k">'+k+'</span> <span class="'+(cls||"v")+'">'+v+'</span>'; }
+function sep(){ return " &nbsp;·&nbsp; "; }
+var IMGS={}; function img(src){ if(!IMGS[src]){ var im=new Image(); im.onload=function(){ if(window.LabEngine) LabEngine.render(); }; im.src=BASE+src; IMGS[src]=im; } return IMGS[src]; }
+function drawImg(src,x,y,h){ var im=img(src); if(!im.complete||!im.naturalWidth){ G.strokeStyle="#cfd6d2"; G.strokeRect(x,y,h*.8,h); return h*.8; } var w=im.naturalWidth*h/im.naturalHeight; G.drawImage(im,x,y,w,h); return w; }
+var X200=lin(0,TAU,200), KX=lin(0,60,240);
+function sinArr(xs,ph,amp){ amp=amp==null?1:amp; return xs.map(function(x){ return amp*Math.sin(x-ph); }); }
+function kiln(peak,fuel){ fuel=fuel==null?1:fuel; return KX.map(function(x){ return 200+1250*fuel*Math.exp(-Math.pow((x-peak)/10,2)); }); }
+function DATA(){ return (window.LAB_CARDS[STATE.idx]||{}).data||{}; }
+
+var LABS={};
+/* 1 · 진동 센서 + 헤어 플립북 */
+LABS.repeat={ratio:.6,
+  controls:[{k:"delta",t:"range",label:"Δ（每帧推进量）",min:.05,max:.6,step:.01,v:+(TAU/40).toFixed(4),fmt:function(v){return f2(v,2)+" rad";}}],
+  frames:function(s){ return Math.max(2,Math.ceil(TAU/s.delta-1e-9)); }, interval:function(){ return 50; },
+  draw:function(s,f){
+    clear(); var top=H*.56, ax=new Ax(56,26,W-84,top-50,{xlim:[0,TAU],ylim:[-1.2,1.2],xticks:PI_TICKS,yticks:[[-1,"−1"],[0,"0"],[1,"1"]],zero:true,title:"Conveyor vibration sensor   y = sin(x − k·Δ)   k = "+f});
+    ax.frame(); ax.line(X200,sinArr(X200,f*s.delta),{c:"#0b7a86",lw:2.6});
+    var y0=top+18, h=H-y0-10, n=20;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText("翻页动画：小夏的 20 张发型图（一帧 = 一张图）",56,y0-2);
+    var x=56; for(var j=-2;j<=2;j++){ var k=((f+j)%n+n)%n, hh=h-30; G.globalAlpha=j===0?1:.35; var w=drawImg("assets/hair/H"+(k<10?"0":"")+k+".webp",x,y0+24,hh); G.globalAlpha=1;
+      if(j===0){ G.strokeStyle="#0b7a86"; G.lineWidth=3; G.strokeRect(x-3,y0+21,w+6,hh+6); }
+      G.font=(j===0?"700 ":"")+"11px "+MONO; G.fillStyle=j===0?"#0b7a86":"#9aa5b1"; G.textAlign="center"; G.fillText("Frame "+k,x+w/2,y0+24+hh+2); x+=w+18; }
+  },
+  readout:function(s,f){ return R("frame k",f)+sep()+R("y =","sin(x − "+f+"×"+f2(s.delta,2)+")")+sep()+R("转一圈 =",this.frames(s)+" 帧")+sep()+R("图表框",1+" 个"); },
+  check:function(s){ return s.delta>=.3; },
+  doneMsg:function(s){ return "Δ = "+f2(s.delta,2)+" 时，"+this.frames(s)+" 帧就转一圈。推得越大越快，但会一顿一顿的。"; }
+};
+/* 2 · 킬른 온도 무대 */
+LABS.scene={ratio:.52,
+  controls:[{k:"hl",t:"select",label:"指代",opts:[["none","无"],["fig","Figure（剧场）"],["ax","Axes（舞台）"],["line","Line2D（演员）"]],v:"none"},
+            {k:"fixed",t:"toggle",label:"范围固定（ylim 0~1600）",v:true},
+            {k:"fuel",t:"range",label:"燃料量",min:.3,max:1.2,step:.05,v:1,fmt:function(v){return f2(v,2);}}],
+  frames:function(){ return 120; }, interval:function(){ return 40; },
+  amp:function(s,f){ return s.fuel*(0.75+0.25*Math.sin(TAU*f/120)); },
+  ylim:function(s,f){ if(s.fixed) return [0,1600]; var m=200+1250*this.amp(s,f); return [150,m*1.05]; },
+  draw:function(s,f,rt){
+    clear(); var yl=this.ylim(s,f), ax=new Ax(76,28,W-104,H-72,{xlim:[0,60],ylim:yl,ny:4,xlabel:"kiln position (m)",ylabel:"temperature (C)"});
+    ax.frame(); var y=kiln(45,this.amp(s,f)); ax.line(KX,y,{c:"#c2410c",lw:2.8});
+    if(!s.fixed) rt.sawUnfixed=rt.sawUnfixed||rt.playing;
+    if(s.hl==="fig"){ G.strokeStyle="#D98E22"; G.lineWidth=4; G.strokeRect(4,4,W-8,H-8); tag(12,8,"Figure —— 整个剧场（画布）","#D98E22"); }
+    if(s.hl==="ax"){ G.strokeStyle="#0b7a86"; G.lineWidth=4; G.strokeRect(ax.x-2,ax.y-2,ax.w+4,ax.h+4); tag(ax.x+8,ax.y+8,"Axes —— 带刻度的舞台","#0b7a86"); }
+    if(s.hl==="line"){ var X=ax.sx(30),Y=ax.sy(y[120]); G.strokeStyle="#c93030"; G.lineWidth=2; G.beginPath(); G.moveTo(X,Y); G.lineTo(X-60,Y-40); G.stroke(); tag(Math.max(ax.x+4,X-250),Y-62,"Line2D —— 会动的演员（line）","#c93030"); }
+  },
+  readout:function(s,f){ var yl=this.ylim(s,f), mx=200+1250*this.amp(s,f); return R("最高温度",Math.round(mx)+" ℃")+sep()+R("ylim =","("+Math.round(yl[0])+", "+Math.round(yl[1])+")",s.fixed?"v":"r")+sep()+R("范围",s.fixed?"固定 —— 刻度保持不变":"自动 —— 每帧重新调整",s.fixed?"v":"r"); },
+  check:function(s,f,rt){ return rt.sawUnfixed&&s.fixed; },
+  doneMsg:function(){ return "自动范围时刻度每帧都在变，固定后就停住了。做动态图表，先定好范围。"; }
+};
+/* 3 · 뜨거운 자리 update */
+LABS.update={ratio:.5,
+  controls:[{k:"mode",t:"select",label:"在 update 里面",opts:[["set","line.set_ydata（正确）"],["plot","每次 ax.plot（错误）"]],v:"set"}],
+  frames:function(){ return 120; }, interval:function(){ return 33; },
+  reset:function(s,rt){ rt.pile=[]; },
+  onTick:function(s,f,rt){ if(s.mode==="plot"){ rt.pile=rt.pile||[]; rt.pile.push(45+6*Math.sin(TAU*f/120)); } },
+  draw:function(s,f,rt){
+    clear(); var ax=new Ax(76,24,W-104,H-66,{xlim:[0,60],ylim:[0,1600],ny:4,xlabel:"kiln position (m)",ylabel:"temperature (C)"}), pk=45+6*Math.sin(TAU*f/120);
+    ax.frame(); ax.rect(39,0,51,1600,"rgba(194,65,12,.06)");
+    if(s.mode==="plot") (rt.pile||[]).forEach(function(p){ ax.line(KX,kiln(p),{c:"#c93030",a:.14,lw:1.1}); });
+    ax.line(KX,kiln(pk),{c:"#c2410c",lw:2.8}); ax.line([pk,pk],[0,1450],{c:"#c2410c",lw:1,dash:[3,3]});
+    ax.text(.985,.97,"hot zone "+f2(pk,1)+" m",{align:"right",c:"#c2410c",w:"700",mono:true});
+  },
+  readout:function(s,f,rt){ var n=s.mode==="plot"?(rt.pile||[]).length+1:1; return R("frame",f)+sep()+R("热点位置 = 45 + 6·sin(2π·"+f+"/120) =",f2(45+6*Math.sin(TAU*f/120),1)+" m")+sep()+R("线条数量",n,n>1?"r":"v")+(n>1?' <span class="r">（会不断累积）</span>':""); },
+  check:function(s,f,rt){ return s.mode==="plot"&&(rt.pile||[]).length>=90; },
+  doneMsg:function(s,f,rt){ return "3 秒内线条累积到 "+((rt.pile||[]).length+1)+" 条。用 set_ydata 修改，永远只有 1 条。"; }
+};
+/* 4 · 포장 라인 FuncAnimation */
+LABS.funcanim={ratio:.56,
+  controls:[{k:"frames",t:"range",label:"frames",min:30,max:240,step:10,v:240,fmt:function(v){return v;}},
+            {k:"interval",t:"range",label:"interval",min:10,max:200,step:1,v:33,fmt:function(v){return v+" ms";}},
+            {k:"blit",t:"toggle",label:"blit=True",v:true},
+            {k:"kill",t:"button",label:"丢掉 ani",cls:"warn"},{k:"revive",t:"button",label:"ani = FuncAnimation(…) 重新接住"}],
+  frames:function(s){ return s.frames; }, interval:function(s){ return s.interval; },
+  onButton:function(k,s,rt){ if(k==="kill"){ rt.killed=true; rt.everKilled=true; } if(k==="revive") rt.killed=false; },
+  packed:function(f){ var n=0; for(var b=0;b<8;b++) n+=Math.floor((b*1.5+f*.05)/12); return n; },
+  draw:function(s,f,rt){
+    clear(); var top=H*.6, ax=new Ax(40,30,W-68,top-56,{xlim:[0,12],ylim:[-1,1.6],noy:true,xlabel:"line position (m)",title:"Packing line"});
+    ax.frame(); ax.rect(0,-.12,12,.12,"#777");
+    for(var b=0;b<8;b++){ var x=(b*1.5+f*.05)%12; ax.rect(x-.35,.12,x+.35,.82,"#d98e22"); G.strokeStyle="#8a5212"; G.lineWidth=1; var X=ax.sx(x-.35),Y=ax.sy(.82); G.strokeRect(X,Y,ax.sx(x+.35)-X,ax.sy(.12)-Y); }
+    ax.text(.02,.95,"packed: "+this.packed(f),{size:14,w:"700",mono:true});
+    if(rt.playing&&!rt.killed){ G.save(); G.setLineDash([5,4]); G.strokeStyle="#D98E22"; G.lineWidth=2; if(s.blit) G.strokeRect(ax.x+3,ax.y+3,ax.w-6,ax.h-6); else G.strokeRect(3,3,W-6,top-6); G.restore();
+      tag(s.blit?ax.x+ax.w-200:W-240,s.blit?ax.y+8:8,s.blit?"blit：只重画变化的部分":"关闭 blit：全部重画","#D98E22"); }
+    if(rt.killed){ G.fillStyle="rgba(255,255,255,.72)"; G.fillRect(ax.x,ax.y,ax.w,ax.h); tag(ax.x+ax.w/2-120,ax.y+ax.h/2-11,"停住了 —— 没有人接住 ani","#c93030"); }
+    var n=s.frames, y0=top+18, bw=(W-80)/n;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText("帧条（0 … "+(n-1)+")",52,y0);
+    for(var i=0;i<n;i++){ G.fillStyle=i===f?"#c93030":(i<f?"#e7c08c":"#E6ECEA"); G.fillRect(52+i*bw,y0+22,Math.max(1,bw-(bw>3?1:0)),26); }
+    G.font="11px "+MONO; G.fillStyle="#c93030"; G.textAlign="center"; G.fillText("frame "+f,Math.min(W-60,Math.max(80,52+f*bw)),y0+52);
+  },
+  readout:function(s,f,rt){ return R("请求 fps = 1000/"+s.interval+" =",f2(1000/s.interval,1))+sep()+R("实际 fps",rt.killed?"0":(rt.fps?f2(rt.fps,0):"—"),rt.killed?"r":"v")+sep()+R("一圈",f2(s.frames*s.interval/1000,2)+" 秒")+sep()+R("ani",rt.killed?"无（停住）":"被接住",rt.killed?"r":"v"); },
+  check:function(s,f,rt){ return s.interval>=100&&rt.everKilled; },
+  doneMsg:function(s){ return "interval "+s.interval+" ms → 每秒 "+f2(1000/s.interval,1)+" 帧请求。而且丢掉 ani 后就停住了。务必存进变量。"; },
+  stopped:function(s,f,rt){ return rt.killed; }
+};
+/* 5 · 로봇 팔 한 바퀴 */
+LABS.loop={ratio:.56,
+  controls:[{k:"fps",t:"range",label:"fps",min:10,max:60,step:1,v:30,fmt:function(v){return v;}},
+            {k:"N",t:"range",label:"N（帧数）",min:60,max:240,step:10,v:120,fmt:function(v){return v;}},
+            {k:"end",t:"toggle",label:"包含终点（linspace）",v:false,cls:"bad"}],
+  frames:function(s){ return s.N; }, interval:function(s){ return 1000/s.fps; },
+  phase:function(s,f){ return s.end?TAU*f/(s.N-1):TAU*f/s.N; },
+  onTick:function(s,f,rt){ if(s.end&&f===s.N-1) rt.sawEnd=true; },
+  draw:function(s,f){
+    clear(); var top=H*.66, r=Math.min(top-74,180)/2, cx=60+r, cy=36+r, ph=this.phase(s,f);
+    G.font="600 12.5px "+FONT; G.fillStyle="#1C2620"; G.textAlign="center"; G.textBaseline="bottom"; G.fillText("Robot arm motor",cx,30);
+    G.strokeStyle="#0b4f57"; G.lineWidth=2; G.fillStyle="#E6F3F5"; G.beginPath(); G.arc(cx,cy,r,0,TAU); G.fill(); G.stroke();
+    var dx=cx+r*Math.cos(-ph), dy=cy+r*Math.sin(-ph); G.strokeStyle="#1C2620"; G.lineWidth=6; G.lineCap="round"; G.beginPath(); G.moveTo(cx,cy); G.lineTo(dx,dy); G.stroke(); G.lineCap="butt";
+    G.fillStyle="#555"; G.beginPath(); G.arc(cx,cy,8,0,TAU); G.fill(); G.fillStyle="#c93030"; G.beginPath(); G.arc(dx,dy,8,0,TAU); G.fill();
+    G.font="12px "+FONT; G.fillStyle="#333"; G.textBaseline="middle"; G.textAlign="left"; G.fillText("0° ≡ 360°",cx+r+8,cy); G.textAlign="center"; G.fillText(f2(ph*180/Math.PI,1)+"°",cx,cy+r+14);
+    var ax=new Ax(cx+r+96,36,W-(cx+r+96)-24,top-70,{xlim:[0,TAU],ylim:[-1.2,1.2],xticks:PI_TICKS,yticks:[[-1,"−1"],[0,"0"],[1,"1"]],title:"Position sensor  sin(x − phase["+f+"])"});
+    ax.frame(); ax.line(X200,sinArr(X200,ph),{c:"#0b7a86",lw:2.6});
+    var n=s.N, y0=top+8, bw=(W-80)/n;
+    G.font="600 12px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="top"; G.fillText(n+" 帧条",52,y0);
+    for(var i=0;i<n;i++){ var dup=s.end&&(i===0||i===n-1); G.fillStyle=i===f?"#0b7a86":(dup?"#F4B9B1":"#E6ECEA"); G.fillRect(52+i*bw,y0+20,Math.max(1,bw-1),24); }
+    if(s.end){ G.font="700 11px "+FONT; G.fillStyle="#c93030"; G.textAlign="right"; G.fillText("最后一格与第一格画面相同（360° = 0°）",W-28,y0+48); }
+  },
+  readout:function(s,f){ var last=s.end?360:360*(s.N-1)/s.N; return R("视频长度 N/fps =",f2(s.N/s.fps,2)+" 秒")+sep()+R("t = "+f+"/"+s.fps+" =",f2(f/s.fps,3)+" s")+sep()+R("最后角度",f2(last,1)+"°",s.end?"r":"v")+sep()+R("帧间隔",f2(1000/s.fps,1)+" ms"); },
+  check:function(s,f,rt){ return rt.sawEnd; },
+  doneMsg:function(){ return "包含终点时，最后一帧（360°）和第一帧（0°）画面相同，会卡顿一下。改用 arange(N)/N 去掉终点。"; }
+};
+/* 6 · 생선 길과 꼬리 */
+LABS.trail={ratio:.56,
+  controls:[{k:"tail",t:"select",label:"尾巴",opts:[["all","从头全部"],["20","最近 20 格"],["0","无"]],v:"all"},
+            {k:"bin",t:"select",label:"目标格",opts:[["A","A 格"],["B","B 格（与代码相同）"],["C","C 格"]],v:"B"},
+            {k:"eq",t:"toggle",label:"等比例（aspect='equal'）",v:true}],
+  frames:function(){ return 120; }, interval:function(){ return 33; },
+  onTick:function(s,f,rt){ if(s.tail==="20"&&!s.eq) rt.ok=true; },
+  BINS:{A:[3.2,4.6],B:[6.8,8.2],C:[8.3,9.0]},
+  path:function(s){ var stop={A:2.4,B:6,C:6}[s.bin], b=this.BINS[s.bin], end=(b[0]+b[1])/2, px=[],py=[];
+    for(var i=0;i<120;i++){ var t=i/119; if(t<0.6){ px.push(t/0.6*stop); py.push(2); } else { var u=(t-0.6)/0.4; px.push(stop+u*(end-stop)); py.push(2-u*u*2); } } return [px,py]; },
+  draw:function(s,f){
+    clear(); var ax, w=W-80, h=H-62, xr=[0,9], yr=[-.6,3];
+    if(s.eq){ var sc=Math.min(w/9,h/3.6); ax=new Ax(56+(w-sc*9)/2,24,sc*9,sc*3.6,{xlim:xr,ylim:yr,nx:9,ny:4,title:"Fish sorting line"}); }
+    else ax=new Ax(56,24,w,h,{xlim:xr,ylim:yr,nx:9,ny:4,title:"Fish sorting line"});
+    ax.frame(); ax.rect(0,1.88,{A:2.4,B:6,C:6}[s.bin],2.12,"rgba(120,120,120,.5)");
+    var BB=this.BINS; ["A","B","C"].forEach(function(k){ var b=BB[k]; ax.rect(b[0],-.5,b[1],.1,k===s.bin?"#9cc3f5":"#e3eefb"); ax.text(((b[0]+b[1])/2)/9,(-.2+.6)/3.6,k,{align:"center",base:"middle",w:"700"}); });
+    var p=this.path(s), lo=s.tail==="all"?0:(s.tail==="20"?Math.max(0,f-19):f);
+    ax.line(p[0],p[1],{c:"#1f6fd6",lw:1,dash:[4,5],a:.4});
+    if(s.tail!=="0") ax.line(p[0].slice(lo,f+1),p[1].slice(lo,f+1),{c:"#1f6fd6",lw:3});
+    ax.dots([p[0][f]],[p[1][f]],{c:"#f28c28",r:9});
+  },
+  readout:function(s,f){ var p=this.path(s); return R("frame",f)+sep()+R("fish.set_data(","["+f2(p[0][f],2)+"], ["+f2(p[1][f],2)+"])")+sep()+R("尾巴",s.tail==="all"?(f+1)+" 点":(s.tail==="20"?Math.min(20,f+1)+" 点":"0"))+sep()+R("形状",s.eq?"保持原形":"横向拉伸",s.eq?"v":"r"); },
+  check:function(s,f,rt){ return rt.ok; },
+  doneMsg:function(){ return "尾巴长度由截取范围决定，比例不固定时滑梯会横向拉伸。路线、轨道图默认用 aspect='equal'！"; }
+};
+/* 7 · 생선 무게 + 등급 글자 */
+LABS.multi={ratio:.5,
+  controls:[{k:"blit",t:"toggle",label:"blit=True",v:true},{k:"drop",t:"toggle",label:"return 里去掉 label",v:false,cls:"bad"}],
+  frames:function(){ return (DATA().w||[]).length||40; }, interval:function(){ return 180; },
+  reset:function(s,rt){ rt.shown=""; },
+  grade:function(k){ return k>=1.2?"L":(k>=.7?"M":"S"); },
+  onTick:function(s,f,rt){ if(s.blit&&s.drop) rt.froze=true; if(rt.froze&&!s.drop) rt.ok=true; },
+  draw:function(s,f,rt){
+    clear(); var w=DATA().w; if(!w) return; var self=this;
+    var ax=new Ax(64,26,W*.62,H-70,{xlim:[0,40],ylim:[0,2],nx:8,ny:4,xlabel:"fish #",ylabel:"weight (kg)",title:"Fish grading scale"});
+    ax.frame(); ax.hline(1.2,{c:"#c93030"}); ax.hline(.7,{c:"#d98e22"});
+    var xs=[],ys=[]; for(var i=0;i<=f;i++){ xs.push(i); ys.push(w[i]); } ax.line(xs,ys,{c:"#1f6fd6",lw:1.6}); ax.dots(xs,ys,{c:"#1f6fd6",r:3});
+    if(!(s.blit&&s.drop)) rt.shown="fish "+f+": "+w[f]+" kg -> grade "+this.grade(w[f]);
+    ax.text(.02,.95,rt.shown||"",{c:"#c93030",size:14,w:"700",mono:true});
+    var bx=ax.x+ax.w+34, bw=W-bx-20, cnt={S:0,M:0,L:0}; for(i=0;i<=f;i++) cnt[self.grade(w[i])]++;
+    G.fillStyle="#EEF4FD"; G.strokeStyle="#1f6fd6"; G.lineWidth=2; G.beginPath(); if(G.roundRect) G.roundRect(bx,26,bw,110,12); else G.rect(bx,26,bw,110); G.fill(); G.stroke();
+    G.fillStyle="#1C2620"; G.font="700 13px "+FONT; G.textAlign="center"; G.textBaseline="top"; G.fillText("现在秤上（实际）",bx+bw/2,34);
+    G.fillStyle="#1f6fd6"; G.font="800 44px "+MONO; G.fillText(this.grade(w[f]),bx+bw/2,56); G.font="12px "+MONO; G.fillStyle="#56625B"; G.fillText(w[f]+" kg",bx+bw/2,108);
+    var cols={S:"#9cc3f5",M:"#1f6fd6",L:"#0b3d91"}, by=160, bh=H-by-30, mx=24;
+    ["S","M","L"].forEach(function(g,j){ var x=bx+12+j*(bw-24)/3, ww=(bw-24)/3-10, hh=bh*cnt[g]/mx; G.fillStyle=cols[g]; G.fillRect(x,by+bh-hh,ww,hh); G.fillStyle="#1C2620"; G.font="700 12px "+FONT; G.fillText(g+" "+cnt[g],x+ww/2,by+bh+4); });
+  },
+  readout:function(s,f,rt){ var frozen=s.blit&&s.drop; return R("return",frozen?"line,":"line, label")+sep()+R("文字",rt.shown||"（空文字）",frozen?"r":"v")+(frozen?' <span class="r">—— 不在名单里的演员不会被重画</span>':""); },
+  check:function(s,f,rt){ return rt.ok; },
+  doneMsg:function(){ return "return 里去掉 label 后等级文字冻住了，加回去又活了。blit 只重画被返回的演员。"; }
+};
+/* 8 · 가마 겉면 열화상 */
+LABS.field={ratio:.6,
+  controls:[{k:"speed",t:"range",label:"旋转速度（0.1 i）",min:.03,max:.3,step:.01,v:.1,fmt:function(v){return f2(v,2);}},
+            {k:"amp",t:"range",label:"热风强度",min:.2,max:1,step:.05,v:1,fmt:function(v){return f2(v,2);}},
+            {k:"fixed",t:"toggle",label:"颜色范围固定（150~350 ℃）",v:true}],
+  frames:function(s){ return Math.round(TAU/s.speed); }, interval:function(){ return 50; },
+  draw:function(s,f){
+    clear(); var size=H-66, ax=new Ax(Math.max(80,(W-size)/2-40),28,size*1.15,size,{xlim:[0,60],ylim:[0,360],nx:6,yticks:[[0,"0"],[90,"90"],[180,"180"],[270,"270"],[360,"360"]],nofill:true,xlabel:"kiln length (m)",ylabel:"around (deg)",title:"Kiln shell thermal camera   i = "+f});
+    var sh=s.speed*f, A=s.amp, lo=250-100*A, hi=250+100*A, vmin=s.fixed?150:lo, vmax=s.fixed?350:hi;
+    ax.image(60,function(u,v){ return 250+100*A*Math.sin(u*TAU-sh)*Math.cos(v*TAU); },vmin,vmax); ax.frame();
+    var cx=ax.x+ax.w+22, ch=ax.h*.8, cy=ax.y+ax.h*.1;
+    for(var k=0;k<ch;k++){ var c=coolwarm(1-k/ch); G.fillStyle="rgb("+c.map(Math.round).join(",")+")"; G.fillRect(cx,cy+k,16,1.5); }
+    G.strokeStyle="#222"; G.lineWidth=1; G.strokeRect(cx,cy,16,ch);
+    G.font="11px "+MONO; G.fillStyle="#333"; G.textAlign="left"; G.textBaseline="middle";
+    G.fillText(Math.round(vmax)+" ℃",cx+22,cy); G.fillText(Math.round((vmin+vmax)/2)+" ℃",cx+22,cy+ch/2); G.fillText(Math.round(vmin)+" ℃",cx+22,cy+ch);
+    G.fillStyle="#1C2620"; G.font="800 15px "+FONT; G.textAlign="center"; G.fillText("旋转方向 →",ax.x+ax.w/2,ax.y+ax.h/2);
+  },
+  readout:function(s){ var lo=250-100*s.amp, hi=250+100*s.amp; return R("外壁温度",Math.round(lo)+" ~ "+Math.round(hi)+" ℃")+sep()+R("色阶",s.fixed?"150 ~ 350 ℃（固定）":Math.round(lo)+" ~ "+Math.round(hi)+" ℃（自动）",s.fixed?"v":"r")+sep()+R("一圈",this.frames(s)+" 帧"); },
+  check:function(s){ return !s.fixed&&s.amp<=.35; },
+  doneMsg:function(s){ return "把热风降到 "+f2(s.amp,2)+" 时，温差缩小到 "+Math.round(200*s.amp)+" ℃，但自动刻度会重新定范围，颜色依然一样浓。要比较请固定 vmin·vmax！"; }
+};
+/* 9 · 생산일보 저장 */
+var ACT=[95,118,125,110,80,122,128,119];
+LABS.save={ratio:.5,useTime:true,
+  controls:[{k:"frames",t:"range",label:"frames",min:60,max:240,step:10,v:120,fmt:function(v){return v;}},
+            {k:"interval",t:"range",label:"interval（屏幕）",min:10,max:200,step:1,v:33,fmt:function(v){return v+" ms";}},
+            {k:"fps",t:"range",label:"保存 fps（文件）",min:5,max:60,step:1,v:30,fmt:function(v){return v;}}],
+  frames:function(s){ return s.frames; }, interval:function(s){ return s.interval; },
+  draw:function(s,f,rt){
+    clear(); var t=rt.time||0, n=s.frames, f2_=Math.floor(t/(1000/s.fps))%n, gap=40, w=(W-60-24-gap)/2, h=H-104;
+    [[f,"屏幕播放（interval "+s.interval+" ms)","#0b7a86"],[f2_,"保存文件（fps "+s.fps+")","#7a3fd6"]].forEach(function(p,j){
+      var ax=new Ax(60+j*(w+gap),34,w,h,{xlim:[.4,8.6],ylim:[0,150],xticks:[1,2,3,4,5,6,7,8].map(function(k){return [k,String(k)];}),ny:3,title:p[1]});
+      ax.frame(); ax.hline(120,{c:"#c93030"});
+      var fr=p[0]*120/n; for(var k=0;k<8;k++){ var hh=ACT[k]*Math.max(0,Math.min(1,(fr-k*15)/15)); ax.rect(k+1-.35,0,k+1+.35,hh,p[2]); }
+      ax.text(.97,.95,"Frame "+(p[0]+1)+"/"+n,{align:"right",c:p[2],w:"700",size:12});
+      var pb=ax.y+ax.h+28; G.fillStyle="#E6ECEA"; G.fillRect(ax.x,pb,ax.w,8); G.fillStyle=p[2]; G.fillRect(ax.x,pb,ax.w*(p[0]+1)/n,8);
+    });
+  },
+  readout:function(s){ return R("文件长度 = "+s.frames+" ÷ "+s.fps+" =",f2(s.frames/s.fps,2)+" 秒")+sep()+R("屏幕一圈 = "+s.frames+" × "+s.interval+" ms =",f2(s.frames*s.interval/1000,2)+" 秒")+sep()+R("实际 report.gif",this.gifkb||"—"); },
+  check:function(s){ return s.fps===15; },
+  doneMsg:function(s){ return "fps 15 时文件是 "+f2(s.frames/15,1)+" 秒。interval 怎么改，文件里的速度都由保存 fps 决定。"; }
+};
+/* 10 · 고장 다섯 가지 */
+LABS.fix={ratio:.5,
+  controls:[{k:"p1",t:"toggle",label:"① 没接住 ani",v:false,cls:"bad"},{k:"p2",t:"toggle",label:"② 每次 ax.plot",v:false,cls:"bad"},
+            {k:"p3",t:"toggle",label:"③ return 漏写",v:false,cls:"bad"},{k:"p4",t:"toggle",label:"④ 范围没固定",v:false,cls:"bad"},
+            {k:"p5",t:"toggle",label:"⑤ Colab 静态图",v:false,cls:"bad"},{k:"fixall",t:"button",label:"全部修好"}],
+  frames:function(){ return 63; }, interval:function(){ return 45; },
+  onButton:function(k,s,rt,setv){ if(k==="fixall") ["p1","p2","p3","p4","p5"].forEach(function(p){ setv(p,false); }); },
+  reset:function(s,rt){ rt.pile=[]; rt.seen={}; },
+  onTick:function(s,f,rt){ rt.seen=rt.seen||{}; ["p1","p2","p3","p4","p5"].forEach(function(p){ if(s[p]) rt.seen[p]=1; }); if(s.p2&&!s.p1&&!s.p5){ rt.pile=rt.pile||[]; rt.pile.push(f); if(rt.pile.length>80) rt.pile.shift(); } if(!s.p2) rt.pile=[]; },
+  draw:function(s,f,rt){
+    clear(); var ff=(s.p1||s.p5)?0:f, amp=s.p4?(0.6+0.5*Math.sin(TAU*f/63)):1, yl=s.p4?[-amp*1.05,amp*1.05]:[-1.2,1.2];
+    var ax=new Ax(56,26,W*.58,H-66,{xlim:[0,6],ylim:yl,nx:3,ny:4,xlabel:"time",title:"Vibration sensor (control room)"}); ax.frame();
+    var xs=lin(0,6,200);
+    if(!s.p1){
+      if(s.p2) (rt.pile||[]).forEach(function(k){ ax.line(xs,sinArr(xs,0.1*k,amp),{c:"#c93030",a:.16,lw:1.2}); });
+      if(s.p3){ var half=xs.filter(function(x){return x<=3;}),rest=xs.filter(function(x){return x>=3;}); ax.line(half,sinArr(half,0.1*ff,amp),{c:"#0b7a86",lw:2.4}); ax.line(rest,sinArr(rest,0,amp),{c:"#9aa5b1",lw:1.6,dash:[6,5]}); }
+      else ax.line(xs,sinArr(xs,0.1*ff,amp),{c:"#0b7a86",lw:2.4});
+    }
+    if(s.p5) tag(ax.x+8,ax.y+8,"静态图 1 张（PNG）","#7a3fd6");
+    var lx=ax.x+ax.w+30, names=["① 画面空白或卡住","② 线条累积","③ 只有部分在变","④ 坐标轴晃动","⑤ 只看到一帧"];
+    G.font="700 13px "+FONT; G.fillStyle="#1C2620"; G.textAlign="left"; G.textBaseline="middle"; G.fillText("故障信号灯",lx,ax.y+6);
+    names.forEach(function(nm,i){ var on=s["p"+(i+1)],y=ax.y+34+i*((ax.h-30)/5); G.fillStyle=on?"#c93030":"#2e9e5b"; G.beginPath(); G.arc(lx+8,y,8,0,TAU); G.fill(); G.fillStyle=on?"#A3271B":"#17633A"; G.font=(on?"700 ":"")+"13px "+FONT; G.fillText(nm,lx+24,y); });
+  },
+  readout:function(s,f,rt){ var on=["p1","p2","p3","p4","p5"].filter(function(p){return s[p];}).length, seen=Object.keys(rt.seen||{}).length; return R("亮起的故障",on+" / 5",on?"r":"v")+sep()+R("遇到过的故障",seen+" / 5")+sep()+R("线条数量",s.p2?(rt.pile||[]).length+1:1,s.p2?"r":"v"); },
+  check:function(s,f,rt){ return Object.keys(rt.seen||{}).length===5&&!s.p1&&!s.p2&&!s.p3&&!s.p4&&!s.p5; },
+  doneMsg:function(){ return "五个故障都体验一遍，然后五个都变绿灯！接住 ani · set_data · 全部 return · 范围固定 · to_jshtml。"; }
+};
+/* 11 · 네 공장 관제실 */
+LABS.control={ratio:.68,
+  controls:[{k:"speed",t:"select",label:"速度",opts:[["200","慢（200 ms）"],["80","中（80 ms）"],["30","快（30 ms）"]],v:"80"}],
+  frames:function(){ return (DATA().vib||[]).length||120; }, interval:function(s){ return +s.speed; },
+  clock:function(i){ return (10+Math.floor(i/60))+":"+("0"+(i%60)).slice(-2); },
+  draw:function(s,i){
+    clear(); var d=DATA(); if(!d.vib) return; var gx=60,gy=28,gw=(W-gx-30-56)/2,gh=(H-gy-38-46)/2;
+    var lo=Math.max(0,i-29), al=d.vib[i]>1, a1=new Ax(gx,gy,gw,gh,{xlim:[0,30],ylim:[-1.5,2.2],ny:4,title:"Smart factory: vibration",edge:al?"#c93030":"#222",edgew:al?3:1.1,bg:al?"#FFF4F2":"#fff"});
+    a1.frame(); a1.hline(1,{c:"#c93030"}); var xs=[],ys=[]; for(var k=lo;k<=i;k++){ xs.push(k-lo); ys.push(d.vib[k]); } a1.line(xs,ys,{c:"#0b7a86",lw:1.8});
+    if(al) a1.text(.03,.95,"ALARM: vibration > 1.0",{c:"#c93030",w:"700",size:12});
+    var a2=new Ax(gx+gw+56,gy,gw,gh,{xlim:[0,120],ylim:[1380,1520],ny:4,title:"Cement: kiln outlet temp (C)"}); a2.frame(); a2.hline(1450,{c:"#9aa5b1",dash:[2,4]});
+    xs=[];ys=[]; for(k=0;k<=i;k++){ xs.push(k); ys.push(d.kiln[k]); } a2.line(xs,ys,{c:"#c2410c",lw:1.6});
+    var y2=gy+gh+46, top=Math.max.apply(null,d.fish[d.fish.length-1])*1.15, a3=new Ax(gx,y2,gw,gh,{xlim:[0,3],ylim:[0,top],ny:4,xticks:[[.5,"S"],[1.5,"M"],[2.5,"L"]],title:"Fish sorting: count by grade"});
+    a3.frame(); ["#9cc3f5","#1f6fd6","#0b3d91"].forEach(function(c,j){ var h=d.fish[i][j]; a3.rect(j+.15,0,j+.85,h,c); G.fillStyle="#1C2620"; G.font="11px "+MONO; G.textAlign="center"; G.textBaseline="bottom"; G.fillText(h,a3.sx(j+.5),a3.sy(h)-2); });
+    var a4=new Ax(gx+gw+56,y2,gw,gh,{xlim:[0,120],ylim:[0,Math.max(d.prod[119],d.plan[119])*1.1],ny:4,title:"Packing line: cumulative units"});
+    a4.frame(); a4.line(d.plan.map(function(v,k){return k;}),d.plan,{c:"#c93030",lw:1,dash:[6,4]}); xs=[];ys=[]; for(k=0;k<=i;k++){ xs.push(k); ys.push(d.prod[k]); } a4.line(xs,ys,{c:"#7a3fd6",lw:2});
+    a4.text(.03,.95,"actual "+d.prod[i]+" / plan "+d.plan[i],{size:11,mono:true});
+  },
+  readout:function(s,i){ var d=DATA(); if(!d.vib) return ""; var al=d.vib[i]>1; return R("时刻",this.clock(i))+sep()+R("振动",f2(d.vib[i],2),al?"r":"v")+(al?' <span class="r">报警！</span>':"")+sep()+R("窑炉",Math.round(d.kiln[i])+" ℃")+sep()+R("鱼 S/M/L",d.fish[i].join("/"))+sep()+R("产量",d.prod[i]+" / "+d.plan[i]); },
+  check:function(s,i,rt){ return rt.everPlayed&&!rt.playing&&DATA().vib&&DATA().vib[i]>1; },
+  doneMsg:function(s,i){ return this.clock(i)+" ("+i+"分）时抓到了报警。振动 "+f2(DATA().vib[i],2)+" —— 这就是要通知维修负责人的时刻。"; }
+};
+
+/* ============ 재생기 ============ */
+var STATE={idx:0}, RT={}, S={}, L=null, last=0, acc=0, fpsWin=[];
+function nF(){ return L.frames(S); }
+function setFrame(f){ RT.f=((f%nF())+nF())%nF(); $("fslider").max=nF()-1; $("fslider").value=RT.f; $("fnum").textContent=RT.f; }
+function render(){ if(!L) return; L.draw(S,RT.f,RT); $("readout").innerHTML=L.readout(S,RT.f,RT); evalMission(); }
+function tick(now){
+  requestAnimationFrame(tick); if(!RT.playing) return;
+  var dt=now-last; last=now; if(dt>250) dt=250; RT.time=(RT.time||0)+dt;
+  if(L.stopped&&L.stopped(S,RT.f,RT)){ RT.fps=0; render(); return; }
+  acc+=dt; var iv=L.interval(S), st=false;
+  while(acc>=iv){ acc-=iv; setFrame(RT.f+1); if(L.onTick) L.onTick(S,RT.f,RT); fpsWin.push(now); st=true; }
+  while(fpsWin.length&&now-fpsWin[0]>1000) fpsWin.shift(); RT.fps=fpsWin.length;
+  if(st||L.useTime) render();
+}
+function play(on){ RT.playing=on==null?!RT.playing:on; if(RT.playing){ RT.everPlayed=true; last=performance.now(); acc=0; } $("play").textContent=RT.playing?"❚❚ 暂停":"▶ 播放"; render(); }
+function setv(k,v){ S[k]=v; var b=$("c_"+k); if(b) b.setAttribute("aria-pressed",v?"true":"false"); }
+function buildControls(){
+  var box=$("ctrls"); box.innerHTML="";
+  L.controls.forEach(function(c){
+    if(c.t==="range"){ var w=el("div","ctl"),id="c_"+c.k; w.innerHTML='<label for="'+id+'">'+esc(c.label)+'</label>';
+      var inp=el("input"); inp.type="range"; inp.id=id; inp.min=c.min; inp.max=c.max; inp.step=c.step; inp.value=S[c.k];
+      var out=el("output"); out.textContent=c.fmt(S[c.k]);
+      inp.addEventListener("input",function(){ S[c.k]=+inp.value; out.textContent=c.fmt(S[c.k]); setFrame(Math.min(RT.f,nF()-1)); render(); });
+      w.appendChild(inp); w.appendChild(out); box.appendChild(w);
+    } else if(c.t==="toggle"){ var b=el("button","tg"+(c.cls?" "+c.cls:""),"<i></i>"+esc(c.label)); b.type="button"; b.id="c_"+c.k; b.setAttribute("aria-pressed",S[c.k]?"true":"false");
+      b.addEventListener("click",function(){ S[c.k]=!S[c.k]; b.setAttribute("aria-pressed",S[c.k]?"true":"false"); if(L.onTick&&!RT.playing) L.onTick(S,RT.f,RT); render(); }); box.appendChild(b);
+    } else if(c.t==="select"){ var w2=el("div","ctl"); w2.innerHTML='<label for="c_'+c.k+'">'+esc(c.label)+'</label>';
+      var sel=el("select"); sel.id="c_"+c.k; c.opts.forEach(function(o){ var op=el("option",null,esc(o[1])); op.value=o[0]; sel.appendChild(op); }); sel.value=S[c.k];
+      sel.addEventListener("change",function(){ S[c.k]=sel.value; if(L.reset&&c.k==="mode") L.reset(S,RT); if(L.onTick&&!RT.playing) L.onTick(S,RT.f,RT); render(); }); w2.appendChild(sel); box.appendChild(w2);
+    } else if(c.t==="button"){ var bt=el("button","btn"+(c.cls?" "+c.cls:""),esc(c.label)); bt.type="button";
+      bt.addEventListener("click",function(){ if(L.onButton) L.onButton(c.k,S,RT,setv); render(); }); box.appendChild(bt); }
+  });
+}
+function evalMission(){
+  var c=window.LAB_CARDS[STATE.idx], m=$("mission"); if(!m) return;
+  if(!RT.done&&L.check(S,RT.f,RT)){ RT.done=true; RT.msg=L.doneMsg(S,RT.f,RT); if(window.onLabDone) window.onLabDone(c,RT.msg); }
+  var g=/시아/.test(c.mission)?"sia":"moa";
+  if(RT.done){ m.classList.add("done"); $("mistag").textContent="成功"; $("mistext").textContent=RT.msg; if($("misimg")) $("misimg").src=BASE+"assets/chars/"+(g==="sia"?"sia_proud":"moa_cheer")+".webp"; }
+  else { m.classList.remove("done"); $("mistag").textContent="动手试试"; $("mistext").textContent=c.mission; if($("misimg")) $("misimg").src=BASE+"assets/chars/"+(g==="sia"?"sia_think":"moa_report")+".webp"; }
+}
+function openLab(i){
+  var c=window.LAB_CARDS[i]; STATE.idx=i; L=LABS[c.lab]; S={}; RT={f:0,playing:false};
+  L.controls.forEach(function(k){ if(k.v!==undefined) S[k.k]=k.v; }); if(L.reset) L.reset(S,RT);
+  if(c.lab==="save"){ var m=/report\.gif:\s*(\d+)\s*KB/.exec(c.output||""); L.gifkb=m?m[1]+" KB":"—"; }
+  buildControls(); sizeCanvas(L.ratio); setFrame(0); play(false);
+}
+$("play").addEventListener("click",function(){ play(); });
+$("step").addEventListener("click",function(){ play(false); setFrame(RT.f+1); if(L.onTick) L.onTick(S,RT.f,RT); render(); });
+$("rew").addEventListener("click",function(){ play(false); RT.time=0; setFrame(0); if(L.reset) L.reset(S,RT); render(); });
+$("fslider").addEventListener("input",function(){ play(false); setFrame(+this.value); RT.time=RT.f*L.interval(S); render(); });
+document.addEventListener("keydown",function(e){ if(/input|select|textarea|button/i.test(e.target.tagName)) return; if(e.key===" "){ e.preventDefault(); play(); } });
+var rt0; window.addEventListener("resize",function(){ clearTimeout(rt0); rt0=setTimeout(function(){ if(L){ sizeCanvas(L.ratio); render(); } },120); });
+requestAnimationFrame(tick);
+window.LabEngine={open:openLab,render:render,play:play};
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var CARDS=window.LAB_CARDS, META=JSON.parse(document.getElementById("meta").textContent), CASES=META.cases, MOT=META.motion;
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("on"); },1800); }
+var NAMES={doc:"博士",asst:"助手小夏",fly:"果蝇研究员",robo:"算盘宝",sia:"实习生西娅",moa:"实习生茉雅",x1:"未公开 X1",x2:"未公开 X2",x3:"未公开 X3",team:"研究室全体成员"};
+var ORDER=["doc","asst","fly","robo","sia","moa","x1","x2","x3"];
+var FACE={doc:"doc_front",asst:"asst_smile",fly:"fly_point",robo:"robo_smile",sia:"sia_smile",moa:"moa_smile",x1:"x1_smile",x2:"x2_smile",x3:"x3_smile",team:"doc_judge"};
+var MOTION={doc:"D1",asst:"A1",fly:"F1",robo:"R1",sia:"S1",moa:"M1",x1:"X1A",x2:"X2A",x3:"X3A"};
+function ch(k){ return "assets/chars/"+k+".webp"; }
+var DONE={}; try{ DONE=JSON.parse(localStorage.getItem("mfd_done")||"{}")||{}; }catch(e){}
+function updProg(){ var n=CARDS.filter(function(c){ return DONE[c.id]; }).length; $("progn").textContent=n; $("progbar").style.width=(100*n/CARDS.length)+"%"; document.querySelectorAll("nav .ok").forEach(function(o){ o.classList.toggle("on",!!DONE[o.dataset.id]); }); }
+window.onLabDone=function(c){ if(!DONE[c.id]){ DONE[c.id]=1; try{ localStorage.setItem("mfd_done",JSON.stringify(DONE)); }catch(e){} toast("动手试试完成！"+CARDS.filter(function(x){return DONE[x.id];}).length+" / "+CARDS.length); updProg(); } };
+
+/* python highlight (빈칸 ___① 은 노란 칸) */
+var KW=/^(import|from|as|for|in|if|else|elif|try|except|with|lambda|and|or|not|True|False|None|def|return|print)$/;
+function hl(src){
+  var out="",i=0,n=src.length;
+  while(i<n){ var c=src[i];
+    if(src.substr(i,3)==="___"){ out+='<span class="blank">'+src.substr(i,4)+"</span>"; i+=4; continue; }
+    if(c==="#"){ var j=src.indexOf("\n",i); if(j<0) j=n; out+='<span class="cm">'+esc(src.slice(i,j))+"</span>"; i=j; continue; }
+    if(c==='"'||c==="'"){ var q=c,s0=i; i++; while(i<n&&src[i]!==q&&src[i]!=="\n"){ if(src[i]==="\\") i++; i++; } i++; out+='<span class="st">'+esc(src.slice(s0,i))+"</span>"; continue; }
+    if(/[A-Za-z_]/.test(c)){ var s=i; while(i<n&&/[A-Za-z0-9_]/.test(src[i])) i++; var w=src.slice(s,i);
+      if(w==="f"&&(src[i]==='"'||src[i]==="'")){ var q2=src[i],s2=i; i++; while(i<n&&src[i]!==q2&&src[i]!=="\n") i++; i++; out+='<span class="st">f'+esc(src.slice(s2,i))+"</span>"; continue; }
+      out+=KW.test(w)?'<span class="kw">'+w+"</span>":esc(w); continue; }
+    if(/[0-9]/.test(c)&&!/[A-Za-z0-9_]/.test(src[i-1]||"")){ var s3=i; while(i<n&&/[0-9.e]/.test(src[i])) i++; out+='<span class="nu">'+src.slice(s3,i)+"</span>"; continue; }
+    out+=esc(c); i++; }
+  return out;
+}
+function sprite(key,h){ var m=MOT[key]; if(!m) return ""; var sc=(h||m.fh)/m.fh; return '<div class="sprite" data-n="'+m.n+'" data-fw="'+(m.fw*sc)+'" style="width:'+(m.fw*sc)+'px;height:'+(m.fh*sc)+'px;background-image:url(assets/motion/'+key+'.webp);background-size:'+(m.fw*m.n*sc)+'px '+(m.fh*sc)+'px" role="img" aria-label="'+esc(m.title)+' 动作"></div>'; }
+var sprT=0; setInterval(function(){ sprT++; document.querySelectorAll(".sprite").forEach(function(s){ var n=+s.dataset.n, fw=+s.dataset.fw; s.style.backgroundPosition=(-(sprT%n)*fw)+"px 0"; }); var t=$("turnimg"); if(t) t.src="assets/3d/sia_turn_"+(sprT%8)+".webp"; var tn=$("turnn"); if(tn) tn.textContent=(sprT%8); },140);
+
+/* hero */
+$("cases").innerHTML=Object.keys(CASES).map(function(k){ var c=CASES[k]; return '<span class="chip" style="--cc:'+c.c+'">'+c.icon+" "+esc(c.name)+"</span>"; }).join("");
+$("teachers").innerHTML=ORDER.map(function(k,i){ return '<figure><img src="assets/3d/'+k+'_idle.webp" alt=""><figcaption>'+(i+1)+". "+esc(NAMES[k].replace("实习生 ","").replace("研究员",""))+"</figcaption></figure>"; }).join("");
+
+function caseChip(k){ if(k==="all") return '<span class="chip" style="--cc:#1C2620">🏭 四家工厂全部</span>'; var c=CASES[k]; return '<span class="chip" style="--cc:'+c.c+'">'+c.icon+" "+esc(c.name)+"</span>"; }
+function hostHTML(c){
+  var cc=c.case==="all"?"#1C2620":CASES[c.case].c, memo=c.case==="all"?'<div class="memo"><span style="--cc:#1C2620">工厂备注</span> 智能工厂 · 水泥工艺 · 鱼类分拣 · 智能制造，四家全部出场。</div>':'<div class="memo"><span style="--cc:'+cc+'">'+CASES[c.case].icon+" "+esc(CASES[c.case].name)+"</span> — "+esc(CASES[c.case].desc)+"</div>";
+  var who;
+  if(c.host==="team"){
+    var imgs=c.id==="fix"?["doc","asst","fly","robo","sia","moa"].map(function(k){ return "assets/factory/"+k+"_P01.webp"; }).concat(["x1","x2","x3"].map(function(k){ return "assets/3d/"+k+"_cheer.webp"; }))
+                        :["assets/factory/asst_P09.webp","assets/factory/doc_P15.webp","assets/factory/fly_P04.webp","assets/factory/robo_P10.webp","assets/factory/sia_P11.webp","assets/factory/moa_P14.webp","assets/3d/x1_think.webp","assets/3d/x2_think.webp","assets/3d/x3_think.webp"];
+    who='<div class="teamrow">'+imgs.map(function(s){ return '<img src="'+s+'" alt="">'; }).join("")+"</div>";
+    return who+'<div class="hb" style="--c:#1C2620"><b>'+NAMES.team+"</b>"+esc(c.hello)+memo+"</div>";
+  }
+  var col="var(--c-"+c.host+")", extra="";
+  if(c.id==="loop") extra='<div class="turn"><img id="turnimg" src="assets/3d/sia_turn_0.webp" alt="西娅 3D 模型 8 方向旋转"><span>3D 模型 8 方向 = 8 个画面循环 · 当前 <b id="turnn">0</b> 次（7 之后回到 0，首尾不重复）</span></div>';
+  who='<div class="who"><img class="big" src="assets/'+c.pose+'.webp" alt="'+esc(NAMES[c.host])+'">'+sprite(MOTION[c.host],96)+"</div>";
+  return who+'<div class="hb" style="--c:'+col+'"><b>今日老师 · '+esc(NAMES[c.host])+(c.host.charAt(0)==="x"?"（名字还是秘密）":"")+"</b>"+esc(c.hello)+memo+extra+"</div>";
+}
+function setTab(n){ [1,2,3].forEach(function(k){ $("t"+k).setAttribute("aria-selected",k===n?"true":"false"); $("p"+k).hidden=k!==n; }); }
+[1,2,3].forEach(function(k){ $("t"+k).addEventListener("click",function(){ setTab(k); }); });
+var SCN=[ // 카드 장면 그림의 빈 말풍선: [left, top, width, height](%) 와 대사
+ [[2.6,4.5,15,14.5],"慢慢修改、反复重画，就能动起来！"],
+ [[2.5,5,20.5,12.5],"舞台、地面、演员，分成三层来看"],
+ [[32.5,25.5,9,10.5],"只改数字！"],
+ [[51.5,4,18,11],"一定要接住 ani！"],
+ [[75.5,7.5,21,15.5],"首尾相接，就能无缝循环"],
+ [[20.5,5.5,22,12],"走过的路用尾巴留下"],
+ [[67.5,7,14.5,10.5],"线条和文字一起！"],
+ [[79,4,15,18.5],"先定好色彩范围"],
+ [[61,8.5,18.5,18.5],"存成 GIF 就能贴进报告！"],
+ [null,""],[null,""]];
+function sceneHTML(i){ var n=String(i+1).padStart(2,"0"), s=SCN[i]||[null,""], b=s[0];
+  return '<img src="assets/scenes/card_'+n+'.webp" alt="卡片 '+(i+1)+' 场景图：'+esc(CARDS[i].title)+'" loading="lazy">'+(b?'<div class="bb" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%">'+esc(s[1])+'</div>':''); }
+var IDX=0;
+function openCard(i){
+  var c=CARDS[i]; IDX=i;
+  $("crumb").innerHTML=caseChip(c.case)+'<span>卡片 <b>'+(i+1)+" / "+CARDS.length+"</b></span><span>"+(c.src==="综合"?"综合实习":"原始卡片 "+esc(c.src))+"</span>";
+  $("title").textContent=c.title; $("cmd").textContent=c.cmd;
+  $("cscene").innerHTML=sceneHTML(i);
+  $("host").innerHTML=hostHTML(c); $("desc").textContent=c.desc;
+  $("points").innerHTML=c.points.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("");
+  $("words").innerHTML="<b>难词解释</b><dl>"+c.words.map(function(w){ return "<dt>"+esc(w[0])+"</dt><dd>"+esc(w[1])+"</dd>"; }).join("")+"</dl>";
+  $("talk").innerHTML=c.talk.map(function(t){ return '<div class="say" style="--c:var(--c-'+t[0]+')"><img src="'+ch(t[1])+'" alt=""><div class="bub"><b>'+NAMES[t[0]]+"</b>"+esc(t[2])+"</div></div>"; }).join("");
+  $("blanks").innerHTML=c.blanks.map(function(h,k){ return '<details><summary><b>___'+"①②③④⑤⑥⑦⑧".charAt(k)+"</b> "+esc(h)+'</summary>答：<code>'+esc(c.answers[k])+"</code></details>"; }).join("");
+  $("skel").innerHTML=hl(c.skel); $("full").innerHTML=hl(c.code);
+  $("out").textContent=c.output||"（无输出）";
+  $("resimg").innerHTML=c.img?'<img loading="lazy" src="'+c.img+'" alt="'+esc(c.title)+' 运行结果"><div class="cap">'+(/\.gif$/.test(c.img)?"实际运行参考代码后保存的 GIF":"实际运行参考代码后的图")+"</div>":"";
+  $("ph").textContent=c.prompt_html; $("pp").textContent=c.prompt_py;
+  $("dashlink").href="dashboards/"+String(i+1).padStart(2,"0")+"_"+c.id+".html";
+  var saved={}; try{ saved=JSON.parse(localStorage.getItem("mfd_chk_"+c.id)||"{}"); }catch(e){}
+  $("checks").innerHTML=c.check.map(function(t,k){ return '<li><label><input type="checkbox" data-k="'+k+'"'+(saved[k]?" checked":"")+"> <span>"+esc(t)+"</span></label></li>"; }).join("");
+  updChk();
+  $("pgprev").disabled=i===0; $("pgnext").disabled=i===CARDS.length-1;
+  if(i>0) $("pgprev").textContent="◀ "+CARDS[i-1].title; if(i<CARDS.length-1) $("pgnext").textContent=CARDS[i+1].title+" ▶";
+  document.querySelectorAll("nav button").forEach(function(b){ b.setAttribute("aria-current",+b.dataset.i===i?"true":"false"); });
+  $("mobsel").value=i; setTab(1);
+  LabEngine.open(i);
+  try{ history.replaceState(null,"","#"+c.id); }catch(e){}
+}
+function updChk(){ var c=CARDS[IDX], box=$("checks"), all=box.querySelectorAll("input"), n=0, s={}; all.forEach(function(x){ if(x.checked){ n++; s[x.dataset.k]=1; } }); try{ localStorage.setItem("mfd_chk_"+c.id,JSON.stringify(s)); }catch(e){} $("chkn").textContent=n+" / "+all.length+(n===all.length?" ✓ 通过":""); }
+$("checks").addEventListener("change",updChk);
+function buildNav(){
+  var ol=el("ol");
+  CARDS.forEach(function(c,i){
+    var face=c.host==="team"?"doc_judge":FACE[c.host], cs=c.case==="all"?"🏭 四家工厂":CASES[c.case].icon+" "+CASES[c.case].name;
+    var li=el("li"), b=el("button",null,'<span class="n">'+String(i+1).padStart(2,"0")+'</span><img src="'+ch(face)+'" alt=""><span class="t">'+esc(c.title.split(":")[0])+'<span class="cs">'+esc(cs)+" · "+esc(NAMES[c.host])+'</span></span><span class="ok" data-id="'+c.id+'">✓</span>');
+    b.type="button"; b.dataset.i=i; b.addEventListener("click",function(){ openCard(i); window.scrollTo({top:$("crumb").offsetTop-10}); }); li.appendChild(b); ol.appendChild(li);
+    var op=el("option",null,(i+1)+". "+esc(c.title.split(":")[0])); op.value=i; $("mobsel").appendChild(op);
+  });
+  $("nav").appendChild(ol); $("mobsel").addEventListener("change",function(){ openCard(+this.value); });
+}
+function copyText(s,msg){
+  function fb(){ var ta=el("textarea"); ta.value=s; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("复制失败。请拖选后手动复制"); } ta.remove(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ toast(msg); },fb); else fb();
+}
+$("copyskel").addEventListener("click",function(){ copyText(CARDS[IDX].skel,"已复制填空代码。请粘贴到 Colab 新单元格"); });
+$("copyfull").addEventListener("click",function(){ copyText(CARDS[IDX].code,"已复制参考代码"); });
+$("copyph").addEventListener("click",function(){ copyText(CARDS[IDX].prompt_html,"已复制提示词。请粘贴到 AI 聊天窗口"); });
+$("copypp").addEventListener("click",function(){ copyText(CARDS[IDX].prompt_py,"已复制提示词。请粘贴到 AI 聊天窗口"); });
+$("copyall").addEventListener("click",function(){ copyText("# 动态工厂仪表盘 —— 参考代码合集\n# 文字：安尚善（(株)M-Robo 代表），sangsun.ahn@gmail.com\n\n"+CARDS.map(function(c,i){ return "# ==== "+(i+1)+". "+c.title+"\n"+c.code; }).join("\n\n"),"参考代码 "+CARDS.length+" 个已全部复制"); });
+$("toalbum").addEventListener("click",function(){ $("album").open=true; $("album").scrollIntoView({behavior:"smooth"}); });
+$("pgprev").addEventListener("click",function(){ if(IDX>0){ openCard(IDX-1); window.scrollTo({top:$("crumb").offsetTop-10}); } });
+$("pgnext").addEventListener("click",function(){ if(IDX<CARDS.length-1){ openCard(IDX+1); window.scrollTo({top:$("crumb").offsetTop-10}); } });
+window.addEventListener("hashchange",function(){ var h=location.hash.slice(1); CARDS.forEach(function(c,i){ if(c.id===h&&i!==IDX) openCard(i); }); });
+
+/* album (열 때 그림을 불러온다) */
+var albumDone=false;
+$("album").addEventListener("toggle",function(){ if(!this.open||albumDone) return; albumDone=true;
+  var fig=function(src,cap){ return '<figure><img loading="lazy" src="'+src+'" alt="'+esc(cap||"")+'">'+(cap?"<figcaption>"+esc(cap)+"</figcaption>":"")+"</figure>"; };
+  var e=[]; for(var k=1;k<=24;k++) e.push(fig("assets/expr/moa_e"+(k<10?"0":"")+k+".webp","E"+(k<10?"0":"")+k)); $("al_expr").innerHTML=e.join("");
+  $("al_motion").innerHTML=Object.keys(MOT).map(function(k){ return "<figure>"+sprite(k,90)+"<figcaption>"+esc(k+" "+MOT[k].title)+"</figcaption></figure>"; }).join("");
+  $("al_3d").innerHTML=ORDER.map(function(k){ return fig("assets/3d/"+k+"_explain.webp",NAMES[k]); }).join("")+[0,1,2,3,4,5,6,7].map(function(d){ return fig("assets/3d/sia_turn_"+d+".webp","d"+d); }).join("");
+  var hh=[]; for(k=0;k<20;k++) hh.push(fig("assets/hair/H"+(k<10?"0":"")+k+".webp","H"+(k<10?"0":"")+k)); $("al_hair").innerHTML=hh.join("");
+  var U=["U00 原版","U01 工作服","U02 防尘服","U03 耐高温","U04 维修服","U05 检验服","U06 管理者","U07 食品卫生"], ff=U.map(function(u){ return fig("assets/factory/album_haru_"+u.slice(0,3)+".webp",u); });
+  for(k=1;k<=16;k++) ff.push(fig("assets/factory/album_robo_P"+(k<10?"0":"")+k+".webp","P"+(k<10?"0":"")+k)); $("al_fac").innerHTML=ff.join("");
+  $("al_scene").innerHTML=["fs_cover_01","fs_cover_02","fs_prologue_1","fs_prologue_2","fs_prologue_3","fs_thumb"].map(function(n){ return fig("assets/scenes/"+n+".webp",n); }).join("");
+});
+
+buildNav(); updProg();
+var start=0,h=""; try{ h=location.hash.slice(1); }catch(e){} CARDS.forEach(function(c,i){ if(c.id===h) start=i; });
+openCard(start);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ LabEngine.render(); });
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
